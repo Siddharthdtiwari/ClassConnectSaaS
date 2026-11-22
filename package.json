@@ -15,20 +15,20 @@
     "compression": "^1.8.1",
     "cors": "^2.8.6",
     "dotenv": "^16.4.5",
-    "express": "^4.19.2",
+    "express": "^4.22.3",
     "express-mongo-sanitize": "^2.2.0",
     "express-rate-limit": "^8.5.2",
     "helmet": "^8.2.0",
     "mongoose": "^9.7.3",
     "multer": "^2.2.0",
     "multer-storage-cloudinary": "^4.0.0",
-    "nodemailer": "^9.0.3",
+    "nodemailer": "^10.6.1",
     "sanitize-html": "^2.17.5"
   },
   "devDependencies": {
     "nodemon": "^3.1.0"
   },
   "overrides": {
-    "cloudinary": "^2.10.0"
+    "htmlparser2": "10.1.0"
   }
 }

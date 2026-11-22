@@ -177,7 +177,18 @@ function buildSolutionDescription(sol) {
 
 // Sends the React shell; when a solution is provided, its title/description/canonical/OG
 // tags replace the shell's defaults and JSON-LD + the resolved id are injected.
-async function renderAppShell(res, solution) {
+// Per-page SEO for the non-solution routes. Without this every route shipped the home
+// page's canonical/title, so /solutions told Google it was a duplicate of "/", and
+// unknown URLs (served 200 with the landing page) were indexable duplicates.
+const PAGE_META = {
+  solutions: {
+    title: 'Free Textbook Solutions by Class & Subject - ClassConnect',
+    description: 'Free chapter-wise textbook solutions for Maharashtra State Board, Class 5 to 10. Browse by class and subject and download instantly on ClassConnect.',
+    canonical: '/solutions'
+  }
+};
+
+async function renderAppShell(res, solution, page) {
   let html = await fs.promises.readFile(CLIENT_INDEX_PATH, 'utf8');
 
   if (solution) {
@@ -206,6 +217,24 @@ async function renderAppShell(res, solution) {
       .replace('</head>', `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n<script>window.__SOLUTION_ID__ = ${JSON.stringify(solution._id.toString())};</script>\n</head>`);
   }
 
+  const pageMeta = !solution && PAGE_META[page];
+  if (pageMeta) {
+    const t = escapeHtml(pageMeta.title);
+    const d = escapeHtml(pageMeta.description);
+    const c = escapeHtml(SITE_URL + pageMeta.canonical);
+    html = html
+      .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${t}</title>`)
+      .replace(/<meta name="description" content="[^"]*"/, () => `<meta name="description" content="${d}"`)
+      .replace(/<link rel="canonical" href="[^"]*"/, () => `<link rel="canonical" href="${c}"`)
+      .replace(/<meta property="og:title" content="[^"]*"/, () => `<meta property="og:title" content="${t}"`)
+      .replace(/<meta property="og:description" content="[^"]*"/, () => `<meta property="og:description" content="${d}"`)
+      .replace(/<meta property="og:url" content="[^"]*"/, () => `<meta property="og:url" content="${c}"`)
+      .replace(/<meta name="twitter:title" content="[^"]*"/, () => `<meta name="twitter:title" content="${t}"`)
+      .replace(/<meta name="twitter:description" content="[^"]*"/, () => `<meta name="twitter:description" content="${d}"`);
+  }
+  // Admin and unknown paths must never be indexed (unknown paths render the landing page with a 200).
+  if (page === 'noindex') res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+
   res.type('html').setHeader('Cache-Control', 'no-cache');
   res.send(html);
 }
@@ -214,10 +243,10 @@ async function renderAppShell(res, solution) {
 app.get('/solutions/:slug', async (req, res) => {
   try {
     const solution = await Solution.findOne({ slug: req.params.slug, isActive: true });
-    await renderAppShell(res, solution || null);
+    await renderAppShell(res, solution || null, solution ? undefined : 'noindex');
   } catch (err) {
     console.error('Render solution page error:', err.message);
-    await renderAppShell(res, null);
+    await renderAppShell(res, null, 'noindex');
   }
 });
 
@@ -230,7 +259,7 @@ app.get('/view_solution', async (req, res) => {
   } catch (err) {
     // Malformed/missing id — fall through to the generic page below.
   }
-  renderAppShell(res, null);
+  renderAppShell(res, null, 'noindex');
 });
 
 // Dynamic sitemap — includes every active solution so search engines can discover and
@@ -239,8 +268,8 @@ app.get('/sitemap.xml', async (req, res) => {
   try {
     const solutions = await Solution.find({ isActive: true, slug: { $nin: [null, ''] } }).select('slug updatedAt');
     const staticUrls = [
-      { loc: `${SITE_URL}/`, changefreq: 'monthly', priority: '1.0' },
-      { loc: `${SITE_URL}/solutions`, changefreq: 'daily', priority: '0.8' }
+      { loc: `${SITE_URL}/`, lastmod: '2026-11-22', changefreq: 'weekly', priority: '1.0' },
+      { loc: `${SITE_URL}/solutions`, lastmod: new Date().toISOString().slice(0, 10), changefreq: 'daily', priority: '0.8' }
     ];
     const solutionUrls = solutions.map(s => ({
       loc: `${SITE_URL}/solutions/${s.slug}`,
@@ -417,7 +446,7 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
   try {
     // 1. Email to the Owner / Admin
     const mailToOwner = {
-      from: `"${name}" <${process.env.SMTP_USER}>`,
+      from: `"ClassConnect Leads" <${process.env.SMTP_USER}>`,
       replyTo: email,
       to: process.env.ADMIN_EMAIL, // Who should receive the leads
       subject: `New Lead: ${name} (${institute}) - ClassConnect`,
@@ -648,7 +677,7 @@ app.get('/api/solutions/:id', globalApiLimiter, async (req, res) => {
 });
 
 // --- SOLUTIONS ADMIN API ---
-app.get('/api/admin/solutions', requireAdmin, adminLimiter, async (req, res) => {
+app.get('/api/admin/solutions', adminLimiter, requireAdmin, async (req, res) => {
   try {
     const solutions = await Solution.find().sort({ createdAt: -1 });
     res.json({ success: true, data: solutions });
@@ -659,7 +688,7 @@ app.get('/api/admin/solutions', requireAdmin, adminLimiter, async (req, res) => 
 });
 
 // Distinct list of existing playlist names, for the admin "select or create" dropdown
-app.get('/api/admin/playlists', requireAdmin, adminLimiter, async (req, res) => {
+app.get('/api/admin/playlists', adminLimiter, requireAdmin, async (req, res) => {
   try {
     const playlists = await Solution.distinct('playlist', { playlist: { $nin: [null, ''] } });
     res.json({ success: true, data: playlists.sort() });
@@ -669,7 +698,7 @@ app.get('/api/admin/playlists', requireAdmin, adminLimiter, async (req, res) => 
   }
 });
 
-app.post('/api/admin/solutions', requireAdmin, adminLimiter, upload.single('pdfFile'), async (req, res) => {
+app.post('/api/admin/solutions', adminLimiter, requireAdmin, upload.single('pdfFile'), async (req, res) => {
   try {
     const { title, playlist, board, classLevel, subject, chapterNumber, chapter, youtubeLink, formatType, driveLink, htmlContent } = req.body;
     let pdfUrl = "";
@@ -690,7 +719,7 @@ app.post('/api/admin/solutions', requireAdmin, adminLimiter, upload.single('pdfF
   }
 });
 
-app.put('/api/admin/solutions/:id', requireAdmin, adminLimiter, upload.single('pdfFile'), async (req, res) => {
+app.put('/api/admin/solutions/:id', adminLimiter, requireAdmin, upload.single('pdfFile'), async (req, res) => {
   try {
     const { title, playlist, board, classLevel, subject, chapterNumber, chapter, youtubeLink, formatType, driveLink, htmlContent } = req.body;
     const solution = await Solution.findById(req.params.id);
@@ -737,7 +766,7 @@ app.put('/api/admin/solutions/:id', requireAdmin, adminLimiter, upload.single('p
   }
 });
 
-app.delete('/api/admin/solutions/:id', requireAdmin, adminLimiter, async (req, res) => {
+app.delete('/api/admin/solutions/:id', adminLimiter, requireAdmin, async (req, res) => {
   try {
     const solution = await Solution.findById(req.params.id);
     if (!solution) return res.status(404).json({ success: false, message: 'Not found' });
@@ -752,7 +781,7 @@ app.delete('/api/admin/solutions/:id', requireAdmin, adminLimiter, async (req, r
   }
 });
 // --- AI SOLUTION GENERATOR ---
-app.post('/api/admin/generate-solution', requireAdmin, globalApiLimiter, express.json(), async (req, res) => {
+app.post('/api/admin/generate-solution', globalApiLimiter, requireAdmin, express.json(), async (req, res) => {
   try {
     const { prompt } = req.body;
     if (!prompt) return res.status(400).json({ success: false, message: 'Prompt is required' });
@@ -795,7 +824,9 @@ ${prompt}
 // client-side router takes it from there (/, /solutions, /admin, unknown paths).
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) return next();
-  renderAppShell(res, null).catch(err => {
+  const p = req.path.replace(/\/+$/, '') || '/';
+  const page = p === '/' ? 'home' : p === '/solutions' ? 'solutions' : 'noindex';
+  renderAppShell(res, null, page).catch(err => {
     console.error('Shell render error:', err.message);
     res.status(500).send('Application unavailable');
   });

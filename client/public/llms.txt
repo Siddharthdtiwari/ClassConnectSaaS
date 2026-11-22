@@ -1,0 +1,14 @@
+# ClassConnect
+
+> ClassConnect is coaching-institute management software from Mumbai. It handles attendance, tests and scores, fee collection and receipts, study materials and parent communication in one platform, replacing spreadsheets and WhatsApp-group admin. It also hosts free textbook chapter solutions for school students.
+
+## Pages
+- [Home: features and demo request](https://classconnects.vercel.app/)
+- [Free textbook solutions](https://classconnects.vercel.app/solutions): chapter-wise solutions by class and subject
+- [Sitemap](https://classconnects.vercel.app/sitemap.xml)
+
+## Used by
+- Tuition Hub Education Centre, Marol, Andheri East, Mumbai: https://tuitionhub.vercel.app/
+
+## Contact
+- Andheri East, Mumbai, India. Request a demo from the contact form on the home page.
