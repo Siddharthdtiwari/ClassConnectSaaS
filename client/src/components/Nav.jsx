@@ -45,7 +45,6 @@ export default function Nav({ variant = 'landing' }) {
       <a href={`${anchorPrefix}#features`} onClick={close}>Features</a>
       <a href={`${anchorPrefix}#how`} onClick={close}>How It Works</a>
       <a href={`${anchorPrefix}#platform`} onClick={close}>Portals</a>
-      <a href={`${anchorPrefix}#testimonials`} onClick={close}>Reviews</a>
       <a href={`${anchorPrefix}#faq`} onClick={close}>FAQ</a>
     </>
   )

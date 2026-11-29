@@ -64,7 +64,7 @@ export default function Solutions() {
   const debounceRef = useRef(null)
 
   useEffect(() => {
-    document.title = 'Solutions Hub | ClassConnect'
+    document.title = 'Free Textbook Solutions by Class & Subject - ClassConnect'
     fetch('/api/solutions/filters')
       .then(r => r.json())
       .then(d => { if (d.success) setFilters(d.data) })
@@ -98,20 +98,17 @@ export default function Solutions() {
         <div className="hero-glow-ring" style={{ top: -200, opacity: 0.6 }}></div>
         <div className="hero-glow-ring" style={{ top: 200, right: -200, left: 'auto', opacity: 0.3, width: 600, height: 600, background: 'radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 60%)' }}></div>
 
-        <div className="hero-kicker" style={{ marginBottom: 20, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-          <span className="kicker-dot"></span>100% Free · Premium Resources
-        </div>
-        <h1 style={{ fontFamily: "'Unbounded',sans-serif", fontSize: 'clamp(3rem, 6vw, 5.5rem)', margin: 0, lineHeight: 1.1 }}>
-          The <span className="stroke">Ultimate</span><br />
-          Solutions <span className="lime">Hub.</span>
-        </h1>
-        <p style={{ color: 'var(--fdd)', maxWidth: 600, margin: '25px auto', fontSize: '1.15rem', lineHeight: 1.7 }}>
-          Access world-class, verified textbook solutions instantly. Stop struggling, start mastering.
-        </p>
+        <h1>Free Maharashtra Board <span className="lime">PYQs and solutions</span></h1>
+        <p className="lead">Chapter-wise question banks and textbook solutions. Search a chapter, or filter by class and subject.</p>
 
-        <p style={{ margin: '0 auto 28px' }}>
-          <a href="/10th-maharashtra-board-pyq-book" className="btn-main" style={{ padding: '14px 26px', fontSize: '.8rem' }}>Free Class 10 PYQ Book 2027 (PDF) →</a>
-        </p>
+        <a href="/10th-maharashtra-board-pyq-book" className="book-banner">
+          <img src="/books/cover.jpg" width="909" height="1287" alt="" />
+          <div>
+            <strong>Class 10 PYQ Book 2027</strong>
+            <span>All 9 subjects in one free PDF, English medium</span>
+          </div>
+          <em>Get the book →</em>
+        </a>
 
         <div className="search-bar-container">
           <input type="text" className="search-bar" placeholder="Search by topic, chapter, or book..." value={query.search} onChange={set('search')} />
