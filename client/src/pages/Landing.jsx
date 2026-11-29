@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
 import Nav from '../components/Nav.jsx'
-import Icon from '../components/Icon.jsx'
-import ProductPreview from '../components/ProductPreview.jsx'
 
 const FAQS = [
   ['How long does it take to set up ClassConnect?', 'Most institutes are fully operational within 24-48 hours. We handle the bulk upload of your student data, batch structure, and fee schedules — so you can start using the platform right away.'],
@@ -30,6 +28,26 @@ export default function Landing() {
   const [openFaq, setOpenFaq] = useState(-1)
   const [contactStatus, setContactStatus] = useState('')
   const [showTop, setShowTop] = useState(false)
+
+  // Scroll reveals — same selectors and stagger rhythm as the original main.js.
+  useEffect(() => {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1'
+          e.target.style.transform = 'none'
+        }
+      })
+    }, { threshold: 0.08 })
+    document.querySelectorAll('.section-h,.section-p,.feat-card,.int-step,.how-card,.platform-card,.trust-card,.testi-card,.narrative-content,.faq-item').forEach(el => {
+      el.style.cssText += 'opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease'
+      io.observe(el)
+    })
+    const stagger = (sel, step) => document.querySelectorAll(sel).forEach((el, i) => { el.style.transitionDelay = (i * step) + 's' })
+    stagger('.feat-card', 0.07); stagger('.how-card', 0.12); stagger('.platform-card', 0.14)
+    stagger('.trust-card', 0.1); stagger('.testi-card', 0.1); stagger('.faq-item', 0.06)
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 600)
@@ -71,23 +89,36 @@ export default function Landing() {
         {/* ═══ HERO ═══ */}
         <section className="hero">
           <div className="hero-glow-ring"></div>
+          <div className="ticker-wrap">
+            <div className="ticker">
+              <span>THE PREMIUM STANDARD FOR COACHING&nbsp;&nbsp;&nbsp;&nbsp;THE PREMIUM STANDARD FOR COACHING&nbsp;&nbsp;&nbsp;&nbsp;</span>
+              <span>THE PREMIUM STANDARD FOR COACHING&nbsp;&nbsp;&nbsp;&nbsp;THE PREMIUM STANDARD FOR COACHING&nbsp;&nbsp;&nbsp;&nbsp;</span>
+            </div>
+          </div>
           <div className="hero-content">
             <div className="hero-left">
               <div className="hero-kicker">
-                <span className="kicker-dot"></span>Built in Mumbai for coaching institutes
+                <span className="kicker-dot"></span>ClassConnect · Professional Coaching Operations · Mumbai Edition
               </div>
               <h1>
-                Coaching institute software for <span className="accent">attendance, fees</span> and <span className="lime">tests.</span>
+                <span className="stroke">The Premium</span><br />
+                <span>Standard</span> <span className="accent">For</span><br />
+                <span className="lime">Coaching.</span>
               </h1>
-              <p className="hero-sub">Replace spreadsheets and WhatsApp follow-ups with one system. Teachers mark attendance, publish scores and track fees; students and parents see it in their own portal.</p>
-              <div className="hero-cta" style={{ marginTop: 32 }}>
+              <p className="hero-sub">Stop juggling spreadsheets. Start managing your institute with the clarity, speed, and precision that modern educators demand.</p>
+              <div className="hero-cta" style={{ marginTop: 36 }}>
                 <a href="#contact" className="btn-main">Request Your Demo →</a>
                 <a href="#features" className="btn-out">Explore Features</a>
               </div>
-              <p className="hero-note">Student? <a href="/10th-maharashtra-board-pyq-book">Get the free Class 10 PYQ Book 2027</a></p>
             </div>
-            <ProductPreview />
+            <div className="hero-right">
+              <div className="hero-award-badge">
+                <span className="badge-icon">🏆</span>
+                <span className="badge-text">Award-Winning Platform</span>
+              </div>
+            </div>
           </div>
+          <div className="scroll-label">Scroll to explore</div>
         </section>
 
         {/* ═══ MARQUEE ═══ */}
@@ -116,17 +147,24 @@ export default function Landing() {
 
         {/* ═══ THE PROBLEM / SOLUTION ═══ */}
         <section className="base-section problem-section">
-          <div className="compare">
-            <div>
-              <div className="section-number">The old way</div>
-              <h2>Scattered and tiring</h2>
-              <p>Spreadsheets, endless WhatsApp messages, chasing fee payments by hand and compiling test results one by one. It drains your energy and limits your growth.</p>
-            </div>
-            <div>
-              <div className="section-number">With ClassConnect</div>
-              <h2>One place for everything</h2>
-              <p>A single system built for teachers who want to spend their time teaching, not on administration.</p>
-            </div>
+          <div className="base-bg-text">PROBLEM</div>
+          <div className="base-glow"></div>
+          <div className="base-content" style={{ maxWidth: 800, margin: '0 auto' }}>
+            <div className="section-number">01 — The Old Way</div>
+            <h2 className="base-title" style={{ fontSize: 'clamp(2.5rem, 6vw, 6rem)' }}>
+              <span className="stroke">Exhausting &</span><br />
+              <span className="purple">Scattered</span>
+            </h2>
+            <p className="base-sub">Scattered spreadsheets, endless WhatsApp messages, chasing down fee payments manually, and compiling test results by hand. It's draining your energy and limiting your growth.</p>
+
+            <div style={{ margin: '80px 0' }}></div>
+
+            <div className="section-number">02 — The New Standard</div>
+            <h2 className="base-title" style={{ fontSize: 'clamp(2.5rem, 6vw, 6rem)' }}>
+              <span className="stroke">Unified &</span><br />
+              <span className="lime">Intelligent</span>
+            </h2>
+            <p className="base-sub">A unified operating system built specifically for modern educators who want to focus on teaching, not administration.</p>
           </div>
         </section>
 
@@ -135,7 +173,7 @@ export default function Landing() {
           <div className="base-bg-text">FEATURES</div>
           <div className="base-glow"></div>
           <div className="base-content">
-            <div className="section-number">Core Arsenal</div>
+            <div className="section-number">03 — Core Arsenal</div>
             <h2 className="base-title">
               <span className="stroke">Total</span><br />
               <span className="purple">Control</span>
@@ -144,15 +182,15 @@ export default function Landing() {
 
             <div className="features-grid" style={{ maxWidth: 1400, margin: '0 auto', textAlign: 'left' }}>
               {[
-                ['dashboard', 'Smart Dashboard', 'Centralized control. See your entire batch performance, fee status, and scheduling at a single commanding glance.', 'purple'],
-                ['test', 'Test Management', 'High-fidelity results. Publish scores instantly and track progress trends with surgical accuracy.', 'lime'],
-                ['calendar', 'Attendance Tracking', 'Zero-miss attendance. Automated logs that keep your operations lean, your data airtight, and parents informed in real time.', 'purple'],
-                ['rupee', 'Fee Management', 'Transparent finance. Automated reminders that protect your cash flow and keep parents informed without the friction.', 'lime'],
-                ['book', 'Study Materials', 'Organized, accessible, instant. Upload subject-specific notes and assignments that students can reach from anywhere.', 'purple'],
-                ['trophy', 'Live Leaderboards', 'Engineered competition. Live rankings and performance milestones that motivate students to consistently raise their game.', 'lime'],
+                ['📊', 'Smart Dashboard', 'Centralized control. See your entire batch performance, fee status, and scheduling at a single commanding glance.', 'purple'],
+                ['📝', 'Test Management', 'High-fidelity results. Publish scores instantly and track progress trends with surgical accuracy.', 'lime'],
+                ['📅', 'Attendance Tracking', 'Zero-miss attendance. Automated logs that keep your operations lean, your data airtight, and parents informed in real time.', 'purple'],
+                ['💰', 'Fee Management', 'Transparent finance. Automated reminders that protect your cash flow and keep parents informed without the friction.', 'lime'],
+                ['📚', 'Study Materials', 'Organized, accessible, instant. Upload subject-specific notes and assignments that students can reach from anywhere.', 'purple'],
+                ['🏆', 'Live Leaderboards', 'Engineered competition. Live rankings and performance milestones that motivate students to consistently raise their game.', 'lime'],
               ].map(([icon, name, desc, tone]) => (
                 <div className="feat-card" key={name}>
-                  <div className="feat-icon" style={{ background: tone === 'purple' ? 'rgba(124,58,237,.1)' : 'rgba(189,224,69,.1)' }}><Icon name={icon} /></div>
+                  <div className="feat-icon" style={{ background: tone === 'purple' ? 'rgba(124,58,237,.1)' : 'rgba(189,224,69,.1)' }}>{icon}</div>
                   <div className="feat-name">{name}</div>
                   <div className="feat-desc">{desc}</div>
                   <div className="feat-accent-line" style={{ background: `linear-gradient(90deg,var(--${tone}),transparent)` }}></div>
@@ -167,7 +205,7 @@ export default function Landing() {
           <div className="base-bg-text">MINUTES</div>
           <div className="base-glow"></div>
           <div className="base-content">
-            <div className="section-number">Deployment</div>
+            <div className="section-number">04 — Deployment</div>
             <h2 className="base-title">
               <span className="stroke">Live In</span><br />
               <span className="lime">Minutes</span>
@@ -176,14 +214,14 @@ export default function Landing() {
 
             <div className="how-grid" style={{ maxWidth: 1400, margin: '0 auto', textAlign: 'left' }}>
               {[
-                ['01', 'upload', 'Onboard', 'Bulk-upload your students and institute structure. Define batches, subjects, and fee schedules in one session.', 'rgba(124,58,237,.12)'],
-                ['02', 'link', 'Integrate', 'Sync your tests and attendance workflow. Students get clean dashboards. Parents get immediate visibility.', 'rgba(189,224,69,.12)'],
-                ['03', 'bolt', 'Automate', 'Let the system handle reminders, notifications, and fee alerts. Your admin overhead drops to near zero.', 'rgba(124,58,237,.12)'],
-                ['04', 'chart', 'Optimize', 'Make strategic decisions based on real-time data. Better insights. Higher student success rates.', 'rgba(189,224,69,.12)'],
+                ['01', '🏫', 'Onboard', 'Bulk-upload your students and institute structure. Define batches, subjects, and fee schedules in one session.', 'rgba(124,58,237,.12)'],
+                ['02', '🔗', 'Integrate', 'Sync your tests and attendance workflow. Students get clean dashboards. Parents get immediate visibility.', 'rgba(189,224,69,.12)'],
+                ['03', '⚡', 'Automate', 'Let the system handle reminders, notifications, and fee alerts. Your admin overhead drops to near zero.', 'rgba(124,58,237,.12)'],
+                ['04', '📈', 'Optimize', 'Make strategic decisions based on real-time data. Better insights. Higher student success rates.', 'rgba(189,224,69,.12)'],
               ].map(([num, icon, title, desc, bg]) => (
                 <div className="how-card" key={num}>
                   <div className="how-step-num">{num}</div>
-                  <div className="how-icon" style={{ background: bg }}><Icon name={icon} /></div>
+                  <div className="how-icon" style={{ background: bg }}>{icon}</div>
                   <div className="how-title">{title}</div>
                   <div className="how-desc">{desc}</div>
                 </div>
@@ -197,7 +235,7 @@ export default function Landing() {
           <div className="base-bg-text">PORTALS</div>
           <div className="base-glow"></div>
           <div className="base-content">
-            <div className="section-number">Platform Access</div>
+            <div className="section-number">05 — Platform Access</div>
             <h2 className="base-title">
               <span className="stroke">One Hub.</span><br />
               <span className="purple">Every Role.</span>
@@ -208,7 +246,7 @@ export default function Landing() {
               <div className="platform-card">
                 <div className="platform-card-glow"></div>
                 <div className="platform-role">For Teachers</div>
-                <span className="platform-icon"><Icon name="teacher" /></span>
+                <span className="platform-icon">👩‍🏫</span>
                 <div className="platform-title">Teacher Portal</div>
                 <div className="platform-desc">Your complete classroom command centre. Everything from attendance to fee oversight — managed in one disciplined space.</div>
                 <div className="platform-features">
@@ -224,7 +262,7 @@ export default function Landing() {
               <div className="platform-card">
                 <div className="platform-card-glow" style={{ background: 'radial-gradient(circle at 30% 30%, rgba(189,224,69,.1) 0%, transparent 60%)' }}></div>
                 <div className="platform-role" style={{ color: 'var(--lime-text)' }}>For Students</div>
-                <span className="platform-icon"><Icon name="cap" /></span>
+                <span className="platform-icon">🎓</span>
                 <div className="platform-title">Student Portal</div>
                 <div className="platform-desc">A personal academic command centre. Scores, rank, leaderboard, materials — everything a high-performer needs.</div>
                 <div className="platform-features">
@@ -240,7 +278,7 @@ export default function Landing() {
               <div className="platform-card">
                 <div className="platform-card-glow"></div>
                 <div className="platform-role">For Parents</div>
-                <span className="platform-icon"><Icon name="family" /></span>
+                <span className="platform-icon">👨‍👩‍👦</span>
                 <div className="platform-title">Parent View</div>
                 <div className="platform-desc">Stay connected to your child's academic journey without the daily follow-ups. Full transparency, zero friction.</div>
                 <div className="platform-features">
@@ -258,18 +296,19 @@ export default function Landing() {
 
         {/* ═══ FREE SOLUTIONS ═══ */}
         <section className="base-section problem-section" id="free-solutions">
-          <div className="book">
-            <a href="/10th-maharashtra-board-pyq-book">
-              <img src="/books/cover.jpg" width="909" height="1287" loading="lazy" alt="Cover of the free Class 10 Previous Year Question Bank 2027" />
-            </a>
-            <div>
-              <div className="section-number">Free for students</div>
-              <h2 className="base-title">Class 10 PYQ Book <span className="purple">2027</span></h2>
-              <p className="base-sub">Maharashtra State Board previous year questions from 2019–2026, chapter by chapter, for all 9 subjects. English medium, free to download.</p>
-              <div className="book-actions">
-                <a href="/10th-maharashtra-board-pyq-book" className="btn-main">Get the free PDF →</a>
-                <a href="/solutions" className="btn-out">All free solutions</a>
-              </div>
+          <div className="base-bg-text">SOLUTIONS</div>
+          <div className="base-glow"></div>
+          <div className="base-content" style={{ maxWidth: 800, margin: '0 auto' }}>
+            <div className="section-number">06 — Free Solutions</div>
+            <h2 className="base-title">
+              <span className="stroke">Verified</span><br />
+              <span className="purple">Textbook Solutions</span>
+            </h2>
+            <p className="base-sub">Access completely free, high-quality textbook solutions for Maharashtra State Board 5th to 10th standard. Stop struggling with tricky questions and start learning with clarity.</p>
+
+            <div style={{ marginTop: 48, textAlign: 'center' }}>
+              <a href="/solutions" className="btn-main" style={{ padding: '15px 30px', fontSize: '1rem' }}>Explore Free Solutions →</a>
+              <p style={{ marginTop: 20 }}><a href="/10th-maharashtra-board-pyq-book">Download the free 10th Maharashtra Board PYQ Book 2027 (PDF)</a></p>
             </div>
           </div>
         </section>
@@ -278,12 +317,12 @@ export default function Landing() {
         <section className="trust-section" style={{ padding: '60px 48px', borderTop: '1px solid var(--border-dim)', borderBottom: '1px solid var(--border-dim)', background: 'var(--bg-card)' }}>
           <div className="trust-inner">
             {[
-              ['trophy', 'Award-Winning', 'Recognised with the Best Project Award for excellence in streamlining academic management operations.', 'rgba(245,200,66,.1)'],
-              ['bolt', 'Built for Speed', 'Admin tasks that took hours now take minutes. Less friction means more time teaching.', 'rgba(124,58,237,.1)'],
-              ['lock', 'Trusted Data', "Secure, backed-up, and always available. Your institute's data is protected and accessible exactly when you need it.", 'rgba(189,224,69,.1)'],
+              ['🏆', 'Award-Winning', 'Recognised with the Best Project Award for excellence in streamlining academic management operations.', 'rgba(245,200,66,.1)'],
+              ['⚡', 'Built for Speed', 'Admin tasks that took hours now take minutes. Less friction means more time teaching.', 'rgba(124,58,237,.1)'],
+              ['🔒', 'Trusted Data', "Secure, backed-up, and always available. Your institute's data is protected and accessible exactly when you need it.", 'rgba(189,224,69,.1)'],
             ].map(([icon, title, desc, bg]) => (
               <div className="trust-card" key={title}>
-                <div className="trust-icon-wrap" style={{ background: bg }}><Icon name={icon} /></div>
+                <div className="trust-icon-wrap" style={{ background: bg }}>{icon}</div>
                 <div>
                   <div className="trust-title">{title}</div>
                   <div className="trust-desc">{desc}</div>
@@ -298,7 +337,7 @@ export default function Landing() {
           <div className="base-bg-text">ANSWERS</div>
           <div className="base-glow"></div>
           <div className="base-content">
-            <div className="section-number">FAQ</div>
+            <div className="section-number">07 — FAQ</div>
             <h2 className="base-title">
               <span className="stroke">Got</span><br />
               <span className="purple">Questions?</span>
