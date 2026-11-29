@@ -162,8 +162,22 @@ function escapeHtml(str) {
 const CLIENT_INDEX_PATH = path.join(__dirname, 'client', 'dist', 'index.html');
 const CLIENT_DIST_DIR = path.join(__dirname, 'client', 'dist');
 
+// Previous-year question banks live in the same collection, marked by their playlist name.
+function isPyq(sol) {
+  return /pyq/i.test(sol.playlist || '');
+}
+
+function buildSolutionTitle(sol) {
+  return isPyq(sol)
+    ? `SSC ${sol.subject} PYQ 2027 PDF, Class ${sol.classLevel} Maharashtra Board`
+    : `${sol.title} - ClassConnect Solutions`;
+}
+
 // Builds a short, human-readable meta description for a solution's page.
 function buildSolutionDescription(sol) {
+  if (isPyq(sol)) {
+    return `Free Maharashtra Board Class ${sol.classLevel} ${sol.subject} previous year question paper PDF (PYQ 2027): chapter-wise SSC board questions from past papers. Download on ClassConnect.`;
+  }
   const parts = [];
   if (sol.chapter) parts.push(`Chapter: ${sol.chapter}`);
   if (sol.subject) parts.push(sol.subject);
@@ -192,7 +206,7 @@ async function renderAppShell(res, solution, page) {
   let html = await fs.promises.readFile(CLIENT_INDEX_PATH, 'utf8');
 
   if (solution) {
-    const title = escapeHtml(`${solution.title} - ClassConnect Solutions`);
+    const title = escapeHtml(buildSolutionTitle(solution));
     const description = escapeHtml(buildSolutionDescription(solution));
     const canonicalUrl = escapeHtml(`${SITE_URL}/solutions/${solution.slug}`);
     const jsonLd = {
@@ -201,7 +215,7 @@ async function renderAppShell(res, solution, page) {
       name: solution.title,
       description: buildSolutionDescription(solution),
       url: `${SITE_URL}/solutions/${solution.slug}`,
-      learningResourceType: 'Solution',
+      learningResourceType: isPyq(solution) ? 'Question bank' : 'Solution',
       ...(solution.subject ? { about: solution.subject } : {}),
       ...(solution.classLevel ? { educationalLevel: `Class ${solution.classLevel}` } : {}),
       isAccessibleForFree: true,
@@ -268,6 +282,7 @@ app.get('/sitemap.xml', async (req, res) => {
   try {
     const solutions = await Solution.find({ isActive: true, slug: { $nin: [null, ''] } }).select('slug updatedAt');
     const staticUrls = [
+      { loc: `${SITE_URL}/10th-maharashtra-board-pyq-book`, lastmod: '2026-11-29', changefreq: 'weekly', priority: '0.9' },
       { loc: `${SITE_URL}/`, lastmod: '2026-11-22', changefreq: 'weekly', priority: '1.0' },
       { loc: `${SITE_URL}/solutions`, lastmod: new Date().toISOString().slice(0, 10), changefreq: 'daily', priority: '0.8' }
     ];
@@ -288,6 +303,12 @@ ${u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : ''}    <changefreq>${u.c
     res.status(500).send('');
   }
 });
+
+// PYQ e-book landing page + PDF. On Vercel these URLs are served straight from the CDN (see
+// vercel.json); these routes only matter when running the server yourself.
+const EBOOK_DIR = path.join(__dirname, 'ebook');
+app.get('/10th-maharashtra-board-pyq-book', (req, res) => res.sendFile(path.join(EBOOK_DIR, 'index.html')));
+app.use('/books', express.static(EBOOK_DIR, { index: false, maxAge: '1d' }));
 
 // Serve the built React app's static files. Vite emits content-hashed filenames under
 // /assets, so those can be cached aggressively; everything else gets a day.

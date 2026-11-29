@@ -5,11 +5,25 @@
       "src": "server.js",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": ["client/dist/**"]
+        "includeFiles": [
+          "client/dist/**"
+        ]
       }
+    },
+    {
+      "src": "ebook/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
+    {
+      "src": "/10th-maharashtra-board-pyq-book",
+      "dest": "/ebook/index.html"
+    },
+    {
+      "src": "/books/(.*)",
+      "dest": "/ebook/$1"
+    },
     {
       "src": "/(.*)",
       "dest": "server.js"

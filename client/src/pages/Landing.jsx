@@ -308,6 +308,7 @@ export default function Landing() {
 
             <div style={{ marginTop: 48, textAlign: 'center' }}>
               <a href="/solutions" className="btn-main" style={{ padding: '15px 30px', fontSize: '1rem' }}>Explore Free Solutions →</a>
+              <p style={{ marginTop: 20 }}><a href="/10th-maharashtra-board-pyq-book">Download the free 10th Maharashtra Board PYQ Book 2027 (PDF)</a></p>
             </div>
           </div>
         </section>

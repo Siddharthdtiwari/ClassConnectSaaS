@@ -109,6 +109,10 @@ export default function Solutions() {
           Access world-class, verified textbook solutions instantly. Stop struggling, start mastering.
         </p>
 
+        <p style={{ margin: '0 auto 28px' }}>
+          <a href="/10th-maharashtra-board-pyq-book" className="btn-main" style={{ padding: '14px 26px', fontSize: '.8rem' }}>Free Class 10 PYQ Book 2027 (PDF) →</a>
+        </p>
+
         <div className="search-bar-container">
           <input type="text" className="search-bar" placeholder="Search by topic, chapter, or book..." value={query.search} onChange={set('search')} />
           <div className="filters">
