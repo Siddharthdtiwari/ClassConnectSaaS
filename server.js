@@ -189,6 +189,17 @@ function buildSolutionDescription(sol) {
     : `Free textbook solution for ${sol.title}, available instantly on ClassConnect.`;
 }
 
+// Replaces the home page's <noscript> text and home-only schema on other routes.
+function scopeShell(html, heading, body) {
+  return html
+    .replace(/<noscript>[\s\S]*?<\/noscript>/, () => `<noscript>\n      <h1>${heading}</h1>\n      ${body}\n    </noscript>`)
+    .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (all, json) => {
+      const data = JSON.parse(json);
+      data['@graph'] = data['@graph'].filter(x => x['@type'] === 'Organization' || x['@type'] === 'WebSite');
+      return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+    });
+}
+
 // Sends the React shell; when a solution is provided, its title/description/canonical/OG
 // tags replace the shell's defaults and JSON-LD + the resolved id are injected.
 // Per-page SEO for the non-solution routes. Without this every route shipped the home
@@ -203,9 +214,14 @@ const PAGE_META = {
 };
 
 async function renderAppShell(res, solution, page) {
-  let html = await fs.promises.readFile(CLIENT_INDEX_PATH, 'utf8');
+  // The home page has a prerendered copy (text already in the HTML); other routes use the plain shell.
+  const home = path.join(CLIENT_DIST_DIR, 'home.html');
+  const shellPath = !solution && page === 'home' && fs.existsSync(home) ? home : CLIENT_INDEX_PATH;
+  let html = await fs.promises.readFile(shellPath, 'utf8');
 
   if (solution) {
+    html = scopeShell(html, escapeHtml(solution.title),
+      `<p>${escapeHtml(buildSolutionDescription(solution))}</p>\n      <p><a href="/solutions">All free solutions</a></p>`);
     const title = escapeHtml(buildSolutionTitle(solution));
     const description = escapeHtml(buildSolutionDescription(solution));
     const canonicalUrl = escapeHtml(`${SITE_URL}/solutions/${solution.slug}`);
@@ -233,6 +249,16 @@ async function renderAppShell(res, solution, page) {
 
   const pageMeta = !solution && PAGE_META[page];
   if (pageMeta) {
+    let items = '';
+    try {
+      await connectToDatabase();
+      const list = await Solution.find({ isActive: true, slug: { $nin: [null, ''] } }).select('slug title').sort({ createdAt: -1 }).lean();
+      items = list.map(s => `<li><a href="/solutions/${escapeHtml(s.slug)}">${escapeHtml(s.title)}</a></li>`).join('');
+    } catch (err) {
+      console.error('Solutions list for crawlers unavailable:', err.message);
+    }
+    html = scopeShell(html, escapeHtml(pageMeta.title),
+      `<p>${escapeHtml(pageMeta.description)}</p>\n      <p><a href="/10th-maharashtra-board-pyq-book">Free 10th Maharashtra Board PYQ Book 2027</a></p>\n      <ul>${items}</ul>`);
     const t = escapeHtml(pageMeta.title);
     const d = escapeHtml(pageMeta.description);
     const c = escapeHtml(SITE_URL + pageMeta.canonical);
@@ -252,6 +278,13 @@ async function renderAppShell(res, solution, page) {
   res.type('html').setHeader('Cache-Control', 'no-cache');
   res.send(html);
 }
+
+app.get('/coaching-class-management-software', (req, res) => res.sendFile(path.join(__dirname, 'ebook', 'software.html')));
+
+// Class 10 PYQ subject pages are static HTML (text a crawler can read without JavaScript).
+app.get(/^\/solutions\/(marathi|english|hindi|mathematics-part-i|mathematics-part-ii|science-and-technology-part-i|science-and-technology-part-ii|history-and-political-science|geography)-class-10-pyq-2027\/?$/, (req, res) => {
+  res.sendFile(path.join(__dirname, 'ebook', 'subjects', `${req.params[0]}.html`));
+});
 
 // Canonical, crawlable solution detail page.
 app.get('/solutions/:slug', async (req, res) => {
@@ -276,19 +309,22 @@ app.get('/view_solution', async (req, res) => {
   renderAppShell(res, null, 'noindex');
 });
 
+const isPyqSlug = (slug) => /-class-10-pyq-2027$/.test(slug);
+
 // Dynamic sitemap — includes every active solution so search engines can discover and
 // index each one directly, instead of relying on crawling the JS-rendered hub page.
 app.get('/sitemap.xml', async (req, res) => {
   try {
     const solutions = await Solution.find({ isActive: true, slug: { $nin: [null, ''] } }).select('slug updatedAt');
     const staticUrls = [
-      { loc: `${SITE_URL}/10th-maharashtra-board-pyq-book`, lastmod: '2026-11-29', changefreq: 'weekly', priority: '0.9' },
-      { loc: `${SITE_URL}/`, lastmod: '2026-11-22', changefreq: 'weekly', priority: '1.0' },
+      { loc: `${SITE_URL}/coaching-class-management-software`, lastmod: '2026-11-30', changefreq: 'monthly', priority: '0.9' },
+      { loc: `${SITE_URL}/10th-maharashtra-board-pyq-book`, lastmod: '2026-11-30', changefreq: 'weekly', priority: '0.9' },
+      { loc: `${SITE_URL}/`, lastmod: '2026-11-30', changefreq: 'weekly', priority: '1.0' },
       { loc: `${SITE_URL}/solutions`, lastmod: new Date().toISOString().slice(0, 10), changefreq: 'daily', priority: '0.8' }
     ];
     const solutionUrls = solutions.map(s => ({
       loc: `${SITE_URL}/solutions/${s.slug}`,
-      lastmod: s.updatedAt.toISOString().slice(0, 10),
+      lastmod: isPyqSlug(s.slug) ? '2026-11-30' : s.updatedAt.toISOString().slice(0, 10),
       changefreq: 'weekly',
       priority: '0.6'
     }));

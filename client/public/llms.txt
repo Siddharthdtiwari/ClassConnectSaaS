@@ -3,7 +3,17 @@
 > ClassConnect is coaching-institute management software from Mumbai. It handles attendance, tests and scores, fee collection and receipts, study materials and parent communication in one platform, replacing spreadsheets and WhatsApp-group admin. It also hosts free textbook chapter solutions for school students.
 
 ## Pages
+- [Coaching class management software](https://classconnects.vercel.app/coaching-class-management-software): features, FAQ and demo request. Contact: WhatsApp/phone +91 8451826909, classconnectsupport@gmail.com
 - [10th Maharashtra Board PYQ Book 2027, free PDF](https://classconnects.vercel.app/10th-maharashtra-board-pyq-book): English medium e-book, 248 pages, 3,039 SSC board questions from 2019-2026, chapter-wise, all 9 subjects, questions only (no answer key). Direct PDF: https://classconnects.vercel.app/books/maharashtra-board-class-10-pyq-2027-english-medium.pdf
+- [Marathi PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/marathi-class-10-pyq-2027): 287 questions, section-wise weightage, most repeated questions, free PDF
+- [English PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/english-class-10-pyq-2027): 351 questions, section-wise weightage, most repeated questions, free PDF
+- [Hindi PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/hindi-class-10-pyq-2027): 390 questions, section-wise weightage, most repeated questions, free PDF
+- [Algebra PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/mathematics-part-i-class-10-pyq-2027): 353 questions, chapter-wise weightage, most repeated questions, free PDF
+- [Geometry PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/mathematics-part-ii-class-10-pyq-2027): 359 questions, chapter-wise weightage, most repeated questions, free PDF
+- [Science 1 PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/science-and-technology-part-i-class-10-pyq-2027): 359 questions, chapter-wise weightage, most repeated questions, free PDF
+- [Science 2 PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/science-and-technology-part-ii-class-10-pyq-2027): 373 questions, chapter-wise weightage, most repeated questions, free PDF
+- [History PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/history-and-political-science-class-10-pyq-2027): 311 questions, lesson-wise weightage, most repeated questions, free PDF
+- [Geography PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/geography-class-10-pyq-2027): 256 questions, lesson-wise weightage, most repeated questions, free PDF
 - [Home: features and demo request](https://classconnects.vercel.app/)
 - [Free textbook solutions](https://classconnects.vercel.app/solutions): chapter-wise solutions by class and subject
 - [Sitemap](https://classconnects.vercel.app/sitemap.xml)

@@ -17,6 +17,14 @@
   ],
   "routes": [
     {
+      "src": "/coaching-class-management-software",
+      "dest": "/ebook/software.html"
+    },
+    {
+      "src": "/solutions/(marathi|english|hindi|mathematics-part-i|mathematics-part-ii|science-and-technology-part-i|science-and-technology-part-ii|history-and-political-science|geography)-class-10-pyq-2027",
+      "dest": "/ebook/subjects/$1.html"
+    },
+    {
       "src": "/10th-maharashtra-board-pyq-book",
       "dest": "/ebook/index.html"
     },

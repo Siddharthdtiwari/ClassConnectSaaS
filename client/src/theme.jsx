@@ -7,7 +7,8 @@ const ThemeContext = createContext({ theme: 'light', setTheme: () => {}, toggleT
 
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(
-    () => localStorage.getItem('classconnect-theme') || document.documentElement.getAttribute('data-theme') || 'light'
+    // no browser storage while the page is prerendered at build time
+    () => (typeof window === 'undefined' ? 'light' : localStorage.getItem('classconnect-theme') || document.documentElement.getAttribute('data-theme') || 'light')
   )
 
   useEffect(() => {
