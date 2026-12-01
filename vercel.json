@@ -30,7 +30,10 @@
     },
     {
       "src": "/books/(.*)",
-      "dest": "/ebook/$1"
+      "dest": "/ebook/$1",
+      "headers": {
+        "cache-control": "public, max-age=86400"
+      }
     },
     {
       "src": "/(.*)",

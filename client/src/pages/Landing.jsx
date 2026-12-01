@@ -2,17 +2,17 @@ import { useEffect, useState } from 'react'
 import Nav from '../components/Nav.jsx'
 
 const FAQS = [
-  ['How long does it take to set up ClassConnect?', 'Most institutes are fully operational within 24-48 hours. We handle the bulk upload of your student data, batch structure, and fee schedules — so you can start using the platform right away.'],
-  ['Is ClassConnect suitable for small coaching classes?', 'Absolutely. Whether you manage 20 students or 2,000, ClassConnect scales to fit your institute. The platform is designed to eliminate admin overhead regardless of size.'],
-  ['How do parents access the portal?', "Parents receive a unique login linked to their child's profile. They can view attendance, test scores, fee status, and performance analytics in real time — all from their phone or desktop."],
-  ['Is my institute’s data secure?', 'Yes. All data is encrypted, backed up daily, and hosted on secure cloud infrastructure. We follow industry best practices to ensure your information is always protected and available.'],
+  ['How long does it take to set up ClassConnect?', 'Setup takes less than a day: add your students, batches and fee schedules, and the portals are ready to use.'],
+  ['Is ClassConnect suitable for small coaching classes?', 'Yes. ClassConnect is made for coaching classes and tuitions. Tuition Hub Education Centre in Mumbai runs its classes on it.'],
+  ['How do parents access the portal?', "Parents sign in with their child's student login to see attendance, test scores and fee status on a phone or computer."],
+  ['How is my institute’s data protected?', 'Teachers, admins and owners have separate roles, passwords are stored hashed, and staff actions are recorded in an audit log.'],
   ['What does pricing look like?', 'We offer flexible plans tailored to your institute size and needs. Request a demo and our team will walk you through the options — there are zero hidden charges.'],
   ['Can teachers use it on their phones?', 'Yes. ClassConnect is fully responsive and works seamlessly on mobile, tablet, and desktop. Teachers can mark attendance, publish results, and manage their dashboard from anywhere.'],
 ]
 
 const MARQUEE = [
-  ['🏆', 'Award\nWinning'], ['500+', 'Students\nManaged'], ['24/7', 'Parent\nVisibility'], ['100%', 'Fee\nTransparency'],
-  ['Live', 'Real-Time\nAnalytics'], ['3×', 'Faster\nAdmin Work'], ['₹0', 'Hidden\nCharges'], ['Secure', 'Data &\nBackups'],
+  ['🏆', 'Best Mini\nProject'], ['1 Day', 'Or Less\nSetup'], ['24/7', 'Parent\nVisibility'], ['100%', 'Fee\nTransparency'],
+  ['Live', 'Real-Time\nAnalytics'], ['₹0', 'Hidden\nCharges'], ['Roles', 'Admin &\nTeacher'],
 ]
 
 function MarqueeItems() {
@@ -105,7 +105,7 @@ export default function Landing() {
                 <span>Standard</span> <span className="accent">For</span><br />
                 <span className="lime">Coaching.</span>
               </h1>
-              <p className="hero-sub">Stop juggling spreadsheets. Start managing your institute with the clarity, speed, and precision that modern educators demand.</p>
+              <p className="hero-sub">ClassConnect is coaching class management software from Mumbai. Handle attendance, fees, tests and parent access in one place, and stop juggling spreadsheets.</p>
               <div className="hero-cta" style={{ marginTop: 36 }}>
                 <a href="#contact" className="btn-main">Request Your Demo →</a>
                 <a href="#features" className="btn-out">Explore Features</a>
@@ -114,7 +114,7 @@ export default function Landing() {
             <div className="hero-right">
               <div className="hero-award-badge">
                 <span className="badge-icon">🏆</span>
-                <span className="badge-text">Award-Winning Platform</span>
+                <span className="badge-text">Best Mini Project · VPPCOE 2025–26</span>
               </div>
             </div>
           </div>
@@ -131,11 +131,11 @@ export default function Landing() {
 
         {/* ═══ TRUSTED BY ═══ */}
         <section className="customers-section">
-          <div className="customers-label">Trusted by leading institutes</div>
+          <div className="customers-label">Used by</div>
           <div className="customers-logos">
             <a href="https://tuitionhub.vercel.app" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
               <div className="trusted-badge">
-                <img src="/assets/tuitionhub-logo.ico" alt="TuitionHub" />
+                <img src="/assets/tuitionhub-logo.png" alt="TuitionHub" />
                 <div className="trusted-info">
                   <span className="trusted-name">TuitionHub</span>
                   <span className="trusted-type">Education Center</span>
@@ -202,13 +202,13 @@ export default function Landing() {
 
         {/* ═══ HOW IT WORKS ═══ */}
         <section className="base-section how-section" id="how">
-          <div className="base-bg-text">MINUTES</div>
+          <div className="base-bg-text">ONE DAY</div>
           <div className="base-glow"></div>
           <div className="base-content">
             <div className="section-number">04 — Deployment</div>
             <h2 className="base-title">
               <span className="stroke">Live In</span><br />
-              <span className="lime">Minutes</span>
+              <span className="lime">A Day</span>
             </h2>
             <p className="base-sub">No complex setup. No IT team required. Four steps from onboarding to full operational control.</p>
 
@@ -282,11 +282,10 @@ export default function Landing() {
                 <div className="platform-title">Parent View</div>
                 <div className="platform-desc">Stay connected to your child's academic journey without the daily follow-ups. Full transparency, zero friction.</div>
                 <div className="platform-features">
-                  <div className="pf-item">Real-time attendance notifications</div>
-                  <div className="pf-item">Test result alerts via WhatsApp</div>
+                  <div className="pf-item">Attendance reports by email</div>
+                  <div className="pf-item">Test scores shared on WhatsApp by teachers</div>
                   <div className="pf-item">Fee dues & payment reminders</div>
-                  <div className="pf-item">Monthly performance summary</div>
-                  <div className="pf-item">Direct message to teacher</div>
+                  <div className="pf-item">Test performance in the portal</div>
                 </div>
                 <a href="#contact" className="platform-cta btn-out" style={{ textAlign: 'center' }}>Access via Student Login →</a>
               </div>
@@ -317,9 +316,9 @@ export default function Landing() {
         <section className="trust-section" style={{ padding: '60px 48px', borderTop: '1px solid var(--border-dim)', borderBottom: '1px solid var(--border-dim)', background: 'var(--bg-card)' }}>
           <div className="trust-inner">
             {[
-              ['🏆', 'Award-Winning', 'Recognised with the Best Project Award for excellence in streamlining academic management operations.', 'rgba(245,200,66,.1)'],
-              ['⚡', 'Built for Speed', 'Admin tasks that took hours now take minutes. Less friction means more time teaching.', 'rgba(124,58,237,.1)'],
-              ['🔒', 'Trusted Data', "Secure, backed-up, and always available. Your institute's data is protected and accessible exactly when you need it.", 'rgba(189,224,69,.1)'],
+              ['🏆', 'Award', 'Best Mini Project Award, 2025–26, at VPPCOE.', 'rgba(245,200,66,.1)'],
+              ['⚡', 'Built for Speed', 'Attendance, fees and results in one place, so administration takes less of your day.', 'rgba(124,58,237,.1)'],
+              ['🔒', 'Controlled Access', 'Separate admin, owner and teacher roles, hashed passwords and an audit log.', 'rgba(189,224,69,.1)'],
             ].map(([icon, title, desc, bg]) => (
               <div className="trust-card" key={title}>
                 <div className="trust-icon-wrap" style={{ background: bg }}>{icon}</div>
@@ -381,8 +380,8 @@ export default function Landing() {
                 <div className="contact-award">
                   <span className="contact-award-icon">🏆</span>
                   <div className="contact-award-text">
-                    <strong>Award-Winning Platform</strong><br />
-                    Best Project — Excellence in Academic Management
+                    <strong>Best Mini Project Award</strong><br />
+                    VPPCOE, 2025–26
                   </div>
                 </div>
               </div>
@@ -419,7 +418,7 @@ export default function Landing() {
         {/* ═══ FOOTER ═══ */}
         <footer>
           <div className="f-logo">CLASSCONNECT</div>
-          <div className="f-meta">Andheri East · Mumbai · 8451826909 · 🏆 Award-Winning Platform</div>
+          <div className="f-meta">Andheri East · Mumbai · 8451826909 · 🏆 Best Mini Project, VPPCOE 2025–26</div>
           <div className="f-links">
             <a href="#features">Features</a>
             <a href="#how">How It Works</a>

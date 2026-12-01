@@ -273,7 +273,8 @@ async function renderAppShell(res, solution, page) {
       .replace(/<meta name="twitter:description" content="[^"]*"/, () => `<meta name="twitter:description" content="${d}"`);
   }
   // Admin and unknown paths must never be indexed (unknown paths render the landing page with a 200).
-  if (page === 'noindex') res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  if (page === 'noindex' || page === 'notfound') res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  if (page === 'notfound') res.status(404);
 
   res.type('html').setHeader('Cache-Control', 'no-cache');
   res.send(html);
@@ -290,7 +291,7 @@ app.get(/^\/solutions\/(marathi|english|hindi|mathematics-part-i|mathematics-par
 app.get('/solutions/:slug', async (req, res) => {
   try {
     const solution = await Solution.findOne({ slug: req.params.slug, isActive: true });
-    await renderAppShell(res, solution || null, solution ? undefined : 'noindex');
+    await renderAppShell(res, solution || null, solution ? undefined : 'notfound');
   } catch (err) {
     console.error('Render solution page error:', err.message);
     await renderAppShell(res, null, 'noindex');
@@ -324,7 +325,7 @@ app.get('/sitemap.xml', async (req, res) => {
     ];
     const solutionUrls = solutions.map(s => ({
       loc: `${SITE_URL}/solutions/${s.slug}`,
-      lastmod: isPyqSlug(s.slug) ? '2026-11-30' : s.updatedAt.toISOString().slice(0, 10),
+      lastmod: isPyqSlug(s.slug) ? '2026-12-01' : s.updatedAt.toISOString().slice(0, 10),
       changefreq: 'weekly',
       priority: '0.6'
     }));
@@ -882,7 +883,7 @@ ${prompt}
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) return next();
   const p = req.path.replace(/\/+$/, '') || '/';
-  const page = p === '/' ? 'home' : p === '/solutions' ? 'solutions' : 'noindex';
+  const page = p === '/' ? 'home' : p === '/solutions' ? 'solutions' : p === '/admin' ? 'noindex' : 'notfound';
   renderAppShell(res, null, page).catch(err => {
     console.error('Shell render error:', err.message);
     res.status(500).send('Application unavailable');
