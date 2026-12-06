@@ -210,7 +210,8 @@ const PAGE_META = {
   solutions: {
     title: 'Free Maharashtra Board PYQ Books & Textbook Solutions | ClassConnect',
     description: 'Free Maharashtra Board study material: Class 10 and Class 12 Science PYQ books (PDF) with chapter-wise board questions, plus textbook solutions for Class 5 to 10. Download free on ClassConnect.',
-    canonical: '/solutions'
+    canonical: '/solutions',
+    ogImage: '/books/og/solutions.jpg'
   }
 };
 
@@ -271,6 +272,7 @@ async function renderAppShell(res, solution, page) {
       .replace(/<meta property="og:title" content="[^"]*"/, () => `<meta property="og:title" content="${t}"`)
       .replace(/<meta property="og:description" content="[^"]*"/, () => `<meta property="og:description" content="${d}"`)
       .replace(/<meta property="og:url" content="[^"]*"/, () => `<meta property="og:url" content="${c}"`)
+      .replace(/(og:image|twitter:image)" content="[^"]*"/g, (m, k) => `${k}" content="${SITE_URL}${pageMeta.ogImage || '/books/og/home.jpg'}"`)
       .replace(/<meta name="twitter:title" content="[^"]*"/, () => `<meta name="twitter:title" content="${t}"`)
       .replace(/<meta name="twitter:description" content="[^"]*"/, () => `<meta name="twitter:description" content="${d}"`);
   }

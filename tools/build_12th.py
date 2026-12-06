@@ -75,7 +75,7 @@ def first_word(h1):
     m = re.match(r'(\S+)(.*)', h1); return f'<span class="o">{E(m.group(1))}</span>{E(m.group(2))}'
 NOTE = 'Independent study aid. Not published or endorsed by the Maharashtra State Board of Secondary and Higher Secondary Education. Board question papers remain the property of their respective owners. No question is guaranteed to appear in any examination.'
 BOOK_ID = f'{SITE}{BOOK_URL}#book'
-ORG = {'@type': 'Organization', '@id': f'{SITE}/#organization', 'name': 'ClassConnect', 'url': f'{SITE}/'}
+ORG = {'@type': 'Organization', '@id': f'{SITE}/#organization', 'name': 'ClassConnect', 'url': f'{SITE}/', 'sameAs': ['https://www.instagram.com/classconnects/', 'https://www.youtube.com/@classconnects']}
 PDF_MB = round(os.path.getsize(os.path.join(PDFS, '1. Book', '12th Science - PYQ 2027 (ClassConnect) - Complete Book.pdf')) / 1048576, 1)
 
 # ---------- subject pages ----------

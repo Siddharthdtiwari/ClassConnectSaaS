@@ -74,7 +74,7 @@ def footer():
     return f'''<!--site:footer-->
 <footer class="site-foot">
   <div class="sf-grid">
-    <div class="sf-brand">{_logo()}<p>Software for coaching and tuition classes, and free Maharashtra Board question banks for Class 10 and Class 12 Science. Built in Mumbai.</p><p>WhatsApp or call <a href="tel:+918451826909">8451826909</a><br><a href="mailto:classconnectsupport@gmail.com">classconnectsupport@gmail.com</a></p></div>
+    <div class="sf-brand">{_logo()}<p>Software for coaching and tuition classes, and free Maharashtra Board question banks for Class 10 and Class 12 Science. Built in Mumbai.</p><p>WhatsApp or call <a href="tel:+918451826909">8451826909</a><br><a href="mailto:classconnectsupport@gmail.com">classconnectsupport@gmail.com</a></p><p class="sf-social"><a href="https://www.instagram.com/classconnects/" rel="me noopener" target="_blank">Instagram @classconnects</a> · <a href="https://www.youtube.com/@classconnects" rel="me noopener" target="_blank">YouTube @classconnects</a></p></div>
     {col('Software', [('/coaching-class-management-software', 'Coaching software'), ('/#features', 'Features'), ('/#how', 'How it works'), ('/#platform', 'Portals'), ('/#faq', 'FAQ'), (DEMO, 'Request a demo')])}
     {col('Free solutions', [('/solutions', 'All solutions'), ('/10th-maharashtra-board-pyq-book', 'Class 10 PYQ Book'), ('/12th-science-maharashtra-board-pyq-book', 'Class 12 Science PYQ Book'), ('https://tuitionhub.vercel.app/', 'Tuition Hub, Marol')])}
     {col('Class 10 PYQ', [(f'/solutions/{s}-class-10-pyq-2027', n) for s, n in S10])}
