@@ -82,6 +82,7 @@ export default function ViewSolution() {
         <nav className="viewer-links" aria-label="More from ClassConnect">
           <a href="/solutions">All solutions</a>
           <a href="/10th-maharashtra-board-pyq-book">Free Class 10 PYQ Book</a>
+          <a href="/12th-science-maharashtra-board-pyq-book">Free Class 12 Science PYQ Book</a>
           <a href="/coaching-class-management-software">Coaching software</a>
         </nav>
 

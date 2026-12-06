@@ -5,6 +5,18 @@
 ## Pages
 - [Coaching class management software](https://classconnects.vercel.app/coaching-class-management-software): features, FAQ and demo request. Contact: WhatsApp/phone +91 8451826909, classconnectsupport@gmail.com
 - [10th Maharashtra Board PYQ Book 2027, free PDF](https://classconnects.vercel.app/10th-maharashtra-board-pyq-book): English medium e-book, 248 pages, 3,039 SSC board questions from 2019-2026, chapter-wise, all 9 subjects, questions only (no answer key). Direct PDF: https://classconnects.vercel.app/books/maharashtra-board-class-10-pyq-2027-english-medium.pdf
+- [12th Science Maharashtra Board PYQ Book 2027, free PDF](https://classconnects.vercel.app/12th-science-maharashtra-board-pyq-book): 240 pages, 3,738 HSC Science board questions from March 2022 to June 2026, chapter-wise, 11 subjects, questions only (no answer key). Direct PDF: https://classconnects.vercel.app/books/12th/maharashtra-board-class-12-science-pyq-2027.pdf
+- [Physics PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/physics-class-12-pyq-2027): 467 questions, chapter-wise counts, free PDF
+- [Chemistry PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/chemistry-class-12-pyq-2027): 470 questions, chapter-wise counts, free PDF
+- [Mathematics and Statistics PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/mathematics-and-statistics-class-12-pyq-2027): 438 questions, chapter-wise counts, free PDF
+- [Biology PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/biology-class-12-pyq-2027): 470 questions, chapter-wise counts, free PDF
+- [Computer Science Paper I PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/computer-science-paper-i-class-12-pyq-2027): 187 questions, chapter-wise counts, free PDF
+- [Computer Science Paper II PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/computer-science-paper-ii-class-12-pyq-2027): 193 questions, chapter-wise counts, free PDF
+- [Electronics Paper I PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/electronics-paper-i-class-12-pyq-2027): 127 questions, chapter-wise counts, free PDF
+- [Electronics Paper II PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/electronics-paper-ii-class-12-pyq-2027): 128 questions, chapter-wise counts, free PDF
+- [English PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/english-class-12-pyq-2027): 437 questions, chapter-wise counts, free PDF
+- [Hindi PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/hindi-class-12-pyq-2027): 496 questions, chapter-wise counts, free PDF
+- [Marathi PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/marathi-class-12-pyq-2027): 325 questions, chapter-wise counts, free PDF
 - [Marathi PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/marathi-class-10-pyq-2027): 287 questions, section-wise weightage, most repeated questions, free PDF
 - [English PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/english-class-10-pyq-2027): 351 questions, section-wise weightage, most repeated questions, free PDF
 - [Hindi PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/hindi-class-10-pyq-2027): 390 questions, section-wise weightage, most repeated questions, free PDF

@@ -25,8 +25,16 @@
       "dest": "/ebook/subjects/$1.html"
     },
     {
+      "src": "/solutions/(physics|chemistry|mathematics-and-statistics|biology|computer-science-paper-i|computer-science-paper-ii|electronics-paper-i|electronics-paper-ii|english|hindi|marathi)-class-12-pyq-2027",
+      "dest": "/ebook/12th/subjects/$1.html"
+    },
+    {
       "src": "/10th-maharashtra-board-pyq-book",
       "dest": "/ebook/index.html"
+    },
+    {
+      "src": "/12th-science-maharashtra-board-pyq-book",
+      "dest": "/ebook/12th/index.html"
     },
     {
       "src": "/books/(.*)",

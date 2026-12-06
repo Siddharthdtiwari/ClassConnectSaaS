@@ -287,6 +287,11 @@ app.get(/^\/solutions\/(marathi|english|hindi|mathematics-part-i|mathematics-par
   res.sendFile(path.join(__dirname, 'ebook', 'subjects', `${req.params[0]}.html`));
 });
 
+// Class 12 Science PYQ subject pages are static HTML too.
+app.get(/^\/solutions\/(physics|chemistry|mathematics-and-statistics|biology|computer-science-paper-i|computer-science-paper-ii|electronics-paper-i|electronics-paper-ii|english|hindi|marathi)-class-12-pyq-2027\/?$/, (req, res) => {
+  res.sendFile(path.join(__dirname, 'ebook', '12th', 'subjects', `${req.params[0]}.html`));
+});
+
 // Canonical, crawlable solution detail page.
 app.get('/solutions/:slug', async (req, res) => {
   try {
@@ -310,6 +315,7 @@ app.get('/view_solution', async (req, res) => {
   renderAppShell(res, null, 'noindex');
 });
 
+const CLASS12_SLUGS = ["physics","chemistry","mathematics-and-statistics","biology","computer-science-paper-i","computer-science-paper-ii","electronics-paper-i","electronics-paper-ii","english","hindi","marathi"];
 const isPyqSlug = (slug) => /-class-10-pyq-2027$/.test(slug);
 
 // Dynamic sitemap — includes every active solution so search engines can discover and
@@ -320,6 +326,8 @@ app.get('/sitemap.xml', async (req, res) => {
     const staticUrls = [
       { loc: `${SITE_URL}/coaching-class-management-software`, lastmod: '2026-11-30', changefreq: 'monthly', priority: '0.9' },
       { loc: `${SITE_URL}/10th-maharashtra-board-pyq-book`, lastmod: '2026-11-30', changefreq: 'weekly', priority: '0.9' },
+      { loc: `${SITE_URL}/12th-science-maharashtra-board-pyq-book`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '0.9' },
+      ...CLASS12_SLUGS.map(s => ({ loc: `${SITE_URL}/solutions/${s}-class-12-pyq-2027`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '0.7' })),
       { loc: `${SITE_URL}/`, lastmod: '2026-11-30', changefreq: 'weekly', priority: '1.0' },
       { loc: `${SITE_URL}/solutions`, lastmod: new Date().toISOString().slice(0, 10), changefreq: 'daily', priority: '0.8' }
     ];
@@ -345,6 +353,7 @@ ${u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : ''}    <changefreq>${u.c
 // vercel.json); these routes only matter when running the server yourself.
 const EBOOK_DIR = path.join(__dirname, 'ebook');
 app.get('/10th-maharashtra-board-pyq-book', (req, res) => res.sendFile(path.join(EBOOK_DIR, 'index.html')));
+app.get('/12th-science-maharashtra-board-pyq-book', (req, res) => res.sendFile(path.join(EBOOK_DIR, '12th', 'index.html')));
 app.use('/books', express.static(EBOOK_DIR, { index: false, maxAge: '1d' }));
 
 // Serve the built React app's static files. Vite emits content-hashed filenames under

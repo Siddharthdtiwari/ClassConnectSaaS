@@ -112,6 +112,9 @@ export default function Solutions() {
         <p style={{ margin: '0 auto 28px' }}>
           <a href="/10th-maharashtra-board-pyq-book" className="btn-main" style={{ padding: '14px 26px', fontSize: '.8rem', display: 'inline-block', maxWidth: '100%', whiteSpace: 'normal' }}>Free Class 10 PYQ Book 2027 (PDF) →</a>
         </p>
+        <p style={{ margin: '0 auto 28px' }}>
+          <a href="/12th-science-maharashtra-board-pyq-book" className="btn-main" style={{ padding: '14px 26px', fontSize: '.8rem', display: 'inline-block', maxWidth: '100%', whiteSpace: 'normal' }}>Free Class 12 Science PYQ Book 2027 (PDF) →</a>
+        </p>
 
         <div className="search-bar-container">
           <input type="text" className="search-bar" placeholder="Search by topic, chapter, or book..." value={query.search} onChange={set('search')} />
@@ -154,6 +157,7 @@ export default function Solutions() {
         <div className="f-links">
           <a href="/">Home</a>
           <a href="/10th-maharashtra-board-pyq-book">Free Class 10 PYQ Book</a>
+          <a href="/12th-science-maharashtra-board-pyq-book">Free Class 12 Science PYQ Book</a>
           <a href="/coaching-class-management-software">Coaching Software</a>
           <a href="https://tuitionhub.vercel.app/">Tuition Hub, Marol</a>
         </div>

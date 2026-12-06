@@ -1,0 +1,1079 @@
+{
+ "pages": 240,
+ "total": 3738,
+ "subjects": [
+  {
+   "slug": "physics",
+   "pdf": "Physics",
+   "name": "Physics",
+   "line": "Physics",
+   "marks": 70,
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Rotational Dynamics",
+     "questions": 36
+    },
+    {
+     "no": 2,
+     "name": "Mechanical Properties of Fluids",
+     "questions": 35
+    },
+    {
+     "no": 3,
+     "name": "Kinetic Theory of Gases and Radiation",
+     "questions": 32
+    },
+    {
+     "no": 4,
+     "name": "Thermodynamics",
+     "questions": 32
+    },
+    {
+     "no": 5,
+     "name": "Oscillations",
+     "questions": 27
+    },
+    {
+     "no": 6,
+     "name": "Superposition of Waves",
+     "questions": 28
+    },
+    {
+     "no": 7,
+     "name": "Wave Optics",
+     "questions": 32
+    },
+    {
+     "no": 8,
+     "name": "Electrostatics",
+     "questions": 29
+    },
+    {
+     "no": 9,
+     "name": "Current Electricity",
+     "questions": 30
+    },
+    {
+     "no": 10,
+     "name": "Magnetic Fields due to Electric Current",
+     "questions": 28
+    },
+    {
+     "no": 11,
+     "name": "Magnetic Materials",
+     "questions": 23
+    },
+    {
+     "no": 12,
+     "name": "Electromagnetic Induction",
+     "questions": 32
+    },
+    {
+     "no": 13,
+     "name": "AC Circuits",
+     "questions": 26
+    },
+    {
+     "no": 14,
+     "name": "Dual Nature of Radiation and Matter",
+     "questions": 24
+    },
+    {
+     "no": 15,
+     "name": "Structure of Atoms and Nuclei",
+     "questions": 29
+    },
+    {
+     "no": 16,
+     "name": "Semiconductor Devices",
+     "questions": 24
+    }
+   ],
+   "questions": 467,
+   "papers": [
+    "M22",
+    "J22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "July 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [
+    {
+     "times": 2,
+     "chapter": 6,
+     "q": "Prove that the frequency of beats is equal to the difference between the frequencies of the two sound notes giving rise to beats."
+    },
+    {
+     "times": 2,
+     "chapter": 9,
+     "q": "What is the resistance of an ideal voltmeter?"
+    },
+    {
+     "times": 2,
+     "chapter": 10,
+     "q": "Calculate the current flowing through two long parallel wires carrying equal currents and separated by a distance of 1.35 cm experiencing a force per unit length of 4.76 × 10−² N/m."
+    }
+   ],
+   "pages": 30,
+   "bookStart": 5,
+   "bookEnd": 32
+  },
+  {
+   "slug": "chemistry",
+   "pdf": "Chemistry",
+   "name": "Chemistry",
+   "line": "Chemistry",
+   "marks": 70,
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Solid State",
+     "questions": 28
+    },
+    {
+     "no": 2,
+     "name": "Solutions",
+     "questions": 30
+    },
+    {
+     "no": 3,
+     "name": "Ionic Equilibria",
+     "questions": 28
+    },
+    {
+     "no": 4,
+     "name": "Chemical Thermodynamics",
+     "questions": 41
+    },
+    {
+     "no": 5,
+     "name": "Electrochemistry",
+     "questions": 34
+    },
+    {
+     "no": 6,
+     "name": "Chemical Kinetics",
+     "questions": 29
+    },
+    {
+     "no": 7,
+     "name": "Elements of Groups 16, 17 and 18",
+     "questions": 30
+    },
+    {
+     "no": 8,
+     "name": "Transition and Inner Transition Elements",
+     "questions": 36
+    },
+    {
+     "no": 9,
+     "name": "Coordination Compounds",
+     "questions": 36
+    },
+    {
+     "no": 10,
+     "name": "Halogen Derivatives",
+     "questions": 35
+    },
+    {
+     "no": 11,
+     "name": "Alcohols, Phenols and Ethers",
+     "questions": 25
+    },
+    {
+     "no": 12,
+     "name": "Aldehydes, Ketones and Carboxylic Acids",
+     "questions": 38
+    },
+    {
+     "no": 13,
+     "name": "Amines",
+     "questions": 23
+    },
+    {
+     "no": 14,
+     "name": "Biomolecules",
+     "questions": 19
+    },
+    {
+     "no": 15,
+     "name": "Introduction to Polymer Chemistry",
+     "questions": 20
+    },
+    {
+     "no": 16,
+     "name": "Green Chemistry and Nanochemistry",
+     "questions": 18
+    }
+   ],
+   "questions": 470,
+   "papers": [
+    "M22",
+    "J22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "July 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [],
+   "pages": 30,
+   "bookStart": 33,
+   "bookEnd": 60
+  },
+  {
+   "slug": "mathematics-and-statistics",
+   "pdf": "Maths",
+   "name": "Maths",
+   "line": "Mathematics and Statistics",
+   "marks": 80,
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Mathematical Logic",
+     "questions": 35
+    },
+    {
+     "no": 2,
+     "name": "Matrices",
+     "questions": 20
+    },
+    {
+     "no": 3,
+     "name": "Trigonometric Functions",
+     "questions": 44
+    },
+    {
+     "no": 4,
+     "name": "Pair of Straight Lines",
+     "questions": 23
+    },
+    {
+     "no": 5,
+     "name": "Vectors",
+     "questions": 42
+    },
+    {
+     "no": 6,
+     "name": "Line and Plane",
+     "questions": 43
+    },
+    {
+     "no": 7,
+     "name": "Linear Programming",
+     "questions": 11
+    },
+    {
+     "no": 8,
+     "name": "Differentiation",
+     "questions": 32
+    },
+    {
+     "no": 9,
+     "name": "Applications of Derivatives",
+     "questions": 36
+    },
+    {
+     "no": 10,
+     "name": "Integration",
+     "questions": 40
+    },
+    {
+     "no": 11,
+     "name": "Definite Integration",
+     "questions": 21
+    },
+    {
+     "no": 12,
+     "name": "Application of Definite Integration",
+     "questions": 15
+    },
+    {
+     "no": 13,
+     "name": "Differential Equations",
+     "questions": 36
+    },
+    {
+     "no": 14,
+     "name": "Probability Distributions and Binomial Distribution",
+     "questions": 40
+    }
+   ],
+   "questions": 438,
+   "papers": [
+    "M22",
+    "J22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "July 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "Find k, if the sum of the slopes of the lines represented by x² + kxy − 3y² = 0 is twice their product."
+    },
+    {
+     "times": 2,
+     "chapter": 6,
+     "q": "Find the vector equation of the plane passing through the point A(−1, 2, −5) and parallel to the vectors 4î − ĵ + 3k̂ and î + ĵ − k̂."
+    }
+   ],
+   "pages": 26,
+   "bookStart": 61,
+   "bookEnd": 84
+  },
+  {
+   "slug": "biology",
+   "pdf": "Biology",
+   "name": "Biology",
+   "line": "Biology",
+   "marks": 70,
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Reproduction in Lowly and Higher Plants",
+     "questions": 4
+    },
+    {
+     "no": 2,
+     "name": "Sexual Reproduction in Flowering Plants",
+     "questions": 32
+    },
+    {
+     "no": 3,
+     "name": "Human Reproduction",
+     "questions": 31
+    },
+    {
+     "no": 4,
+     "name": "Reproductive Health",
+     "questions": 9
+    },
+    {
+     "no": 5,
+     "name": "Principles of Inheritance and Variation",
+     "questions": 27
+    },
+    {
+     "no": 6,
+     "name": "Molecular Basis of Inheritance",
+     "questions": 27
+    },
+    {
+     "no": 7,
+     "name": "Origin and Evolution of Life",
+     "questions": 28
+    },
+    {
+     "no": 8,
+     "name": "Plant Water Relation",
+     "questions": 37
+    },
+    {
+     "no": 9,
+     "name": "Plant Growth and Mineral Nutrition",
+     "questions": 49
+    },
+    {
+     "no": 10,
+     "name": "Respiration and Circulation",
+     "questions": 42
+    },
+    {
+     "no": 11,
+     "name": "Control and Co-ordination",
+     "questions": 43
+    },
+    {
+     "no": 12,
+     "name": "Human Health and Diseases",
+     "questions": 18
+    },
+    {
+     "no": 13,
+     "name": "Enhancement of Food Production",
+     "questions": 14
+    },
+    {
+     "no": 14,
+     "name": "Biotechnology",
+     "questions": 46
+    },
+    {
+     "no": 15,
+     "name": "Organisms and Populations",
+     "questions": 20
+    },
+    {
+     "no": 16,
+     "name": "Ecosystems and Energy Flow",
+     "questions": 20
+    },
+    {
+     "no": 17,
+     "name": "Biodiversity, Conservation and Environmental Issues",
+     "questions": 23
+    }
+   ],
+   "questions": 470,
+   "papers": [
+    "M22",
+    "J22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "July 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [],
+   "pages": 30,
+   "bookStart": 85,
+   "bookEnd": 112
+  },
+  {
+   "slug": "computer-science-paper-i",
+   "pdf": "Computer Science I",
+   "name": "Computer Science I",
+   "line": "Computer Science, Paper I",
+   "marks": 50,
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Operating System and GNU/Linux",
+     "questions": 44
+    },
+    {
+     "no": 2,
+     "name": "Data Structures and Algorithms",
+     "questions": 39
+    },
+    {
+     "no": 3,
+     "name": "Object Oriented Programming and C++",
+     "questions": 73
+    },
+    {
+     "no": 4,
+     "name": "HTML and Web Page Design",
+     "questions": 31
+    }
+   ],
+   "questions": 187,
+   "papers": [
+    "M22",
+    "M23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "March 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026"
+   ],
+   "repeated": [
+    {
+     "times": 3,
+     "chapter": 3,
+     "q": "(i) What is Class? (ii) Explain general form of class declaration."
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Give any six features of Linux Operating System."
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "(i) What is Record? (ii) Write any two distinguishing points between a Record and Linear Array."
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "What is Record? How are records represented in memory using array?"
+    },
+    {
+     "times": 2,
+     "chapter": 3,
+     "q": "Write the features OOP (Object-oriented programming)"
+    }
+   ],
+   "pages": 12,
+   "bookStart": 113,
+   "bookEnd": 122
+  },
+  {
+   "slug": "computer-science-paper-ii",
+   "pdf": "Computer Science II",
+   "name": "Computer Science II",
+   "line": "Computer Science, Paper II",
+   "marks": 50,
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Microprocessor 8085: Architecture, Registers and Pins",
+     "questions": 60
+    },
+    {
+     "no": 2,
+     "name": "8085 Instructions and Addressing Modes",
+     "questions": 32
+    },
+    {
+     "no": 3,
+     "name": "Assembly Language Programs",
+     "questions": 42
+    },
+    {
+     "no": 4,
+     "name": "Microcontroller 8051",
+     "questions": 19
+    },
+    {
+     "no": 5,
+     "name": "Pentium and the x86 Family",
+     "questions": 5
+    },
+    {
+     "no": 6,
+     "name": "Data Communication and Networking",
+     "questions": 35
+    }
+   ],
+   "questions": 193,
+   "papers": [
+    "M22",
+    "M23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "March 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026"
+   ],
+   "repeated": [
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "8051 is ______ bit microcontroller. (a) 8 (b) 4 (c) 16 (d) 32"
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "State any six features of 8051 Microcontroller."
+    },
+    {
+     "times": 2,
+     "chapter": 6,
+     "q": "Differentiate between UTP and STP cables."
+    }
+   ],
+   "pages": 14,
+   "bookStart": 123,
+   "bookEnd": 134
+  },
+  {
+   "slug": "electronics-paper-i",
+   "pdf": "Electronics I",
+   "name": "Electronics I",
+   "line": "Electronics, Paper I",
+   "marks": 50,
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Measuring Instruments",
+     "questions": 20
+    },
+    {
+     "no": 2,
+     "name": "Power Supplies and Voltage Regulators",
+     "questions": 25
+    },
+    {
+     "no": 3,
+     "name": "Operational Amplifiers",
+     "questions": 29
+    },
+    {
+     "no": 4,
+     "name": "IC 555 Timer",
+     "questions": 14
+    },
+    {
+     "no": 5,
+     "name": "Transducers",
+     "questions": 14
+    },
+    {
+     "no": 6,
+     "name": "Communication Systems",
+     "questions": 14
+    },
+    {
+     "no": 7,
+     "name": "Data Communication and Networks",
+     "questions": 11
+    }
+   ],
+   "questions": 127,
+   "papers": [
+    "M22",
+    "M23",
+    "M25",
+    "M26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "March 2023",
+    "March 2025",
+    "March 2026"
+   ],
+   "repeated": [
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "Explain any three characteristics of Power Supply."
+    }
+   ],
+   "pages": 10,
+   "bookStart": 135,
+   "bookEnd": 142
+  },
+  {
+   "slug": "electronics-paper-ii",
+   "pdf": "Electronics II",
+   "name": "Electronics II",
+   "line": "Electronics, Paper II",
+   "marks": 50,
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Number Systems and Codes",
+     "questions": 20
+    },
+    {
+     "no": 2,
+     "name": "Logic Gates and Boolean Algebra",
+     "questions": 15
+    },
+    {
+     "no": 3,
+     "name": "Combinational Circuits",
+     "questions": 28
+    },
+    {
+     "no": 4,
+     "name": "Flip-flops and Counters",
+     "questions": 25
+    },
+    {
+     "no": 5,
+     "name": "Logic Families (TTL and CMOS)",
+     "questions": 13
+    },
+    {
+     "no": 6,
+     "name": "Data Converters (ADC and DAC)",
+     "questions": 16
+    },
+    {
+     "no": 7,
+     "name": "Computer Organisation (Buses, Memory and I/O)",
+     "questions": 11
+    }
+   ],
+   "questions": 128,
+   "papers": [
+    "M22",
+    "M23",
+    "M25",
+    "M26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "March 2023",
+    "March 2025",
+    "March 2026"
+   ],
+   "repeated": [],
+   "pages": 10,
+   "bookStart": 143,
+   "bookEnd": 150
+  },
+  {
+   "slug": "english",
+   "pdf": "English",
+   "name": "English",
+   "line": "English (Yuvakbharati)",
+   "marks": 80,
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Reading Comprehension (Prose extracts)",
+     "questions": 80
+    },
+    {
+     "no": 2,
+     "name": "Language Study: Grammar and Vocabulary",
+     "questions": 80
+    },
+    {
+     "no": 3,
+     "name": "Summary and Mind Mapping",
+     "questions": 20
+    },
+    {
+     "no": 4,
+     "name": "Poetry and Appreciation",
+     "questions": 57
+    },
+    {
+     "no": 5,
+     "name": "Writing Skills",
+     "questions": 120
+    },
+    {
+     "no": 6,
+     "name": "Literary Genre: Novel",
+     "questions": 80
+    }
+   ],
+   "questions": 437,
+   "papers": [
+    "M22",
+    "J22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "July 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [],
+   "pages": 40,
+   "bookStart": 151,
+   "bookEnd": 188
+  },
+  {
+   "slug": "hindi",
+   "pdf": "Hindi",
+   "name": "Hindi",
+   "line": "Hindi (Yuvakbharati)",
+   "marks": 80,
+   "lang": "hi",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "गद्य (पठित गद्यांश एवं गद्य पाठ)",
+     "questions": 73
+    },
+    {
+     "no": 2,
+     "name": "पद्य (पठित पद्यांश एवं कविताएँ)",
+     "questions": 76
+    },
+    {
+     "no": 3,
+     "name": "विशेष अध्ययन : कनुप्रिया",
+     "questions": 27
+    },
+    {
+     "no": 4,
+     "name": "व्यावहारिक हिंदी (लेखन-कौशल एवं पाठ-आधारित)",
+     "questions": 79
+    },
+    {
+     "no": 5,
+     "name": "अपठित गद्यांश",
+     "questions": 10
+    },
+    {
+     "no": 6,
+     "name": "पारिभाषिक शब्दावली",
+     "questions": 54
+    },
+    {
+     "no": 7,
+     "name": "व्याकरण (भाषाई कौशल)",
+     "questions": 177
+    }
+   ],
+   "questions": 496,
+   "papers": [
+    "M22",
+    "J22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "July 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [
+    {
+     "times": 5,
+     "chapter": 6,
+     "q": "(किन्हीं चार के पारिभाषिक शब्द लिखिए) Output"
+    },
+    {
+     "times": 4,
+     "chapter": 6,
+     "q": "(किन्हीं चार के पारिभाषिक शब्द लिखिए) Balance"
+    },
+    {
+     "times": 4,
+     "chapter": 6,
+     "q": "(किन्हीं चार के पारिभाषिक शब्द लिखिए) Speed"
+    },
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "(कोई दो में से, ८० से १०० शब्दों में) पाठ “सुनो किशोरी”: ‘सुनो किशोरी’ पाठ के आधार पर रूढ़ि-परंपरा तथा मूल्यों के बारे में लेखिका के विचार स्पष्ट कीजिए।"
+    },
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "(कोई दो में से, ८० से १०० शब्दों में) पाठ “ओजोन विघटन”: ओजोन विघटन संकट से बचने के लिए किए गए अंतर्राष्ट्रीय प्रयासों को संक्षेप में लिखिए।"
+    },
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "(कोई दो में से, एक वाक्य में उत्तर) ‘कोखजाया’ कहानी के हिंदी अनुवादक का नाम लिखिए।"
+    },
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "(कोई दो में से, ८० से १०० शब्दों में) पाठ “निराला भाई”: निराला जी की चारित्रिक विशेषताएँ लिखिए।"
+    },
+    {
+     "times": 3,
+     "chapter": 3,
+     "q": "(किसी एक प्रश्न का उत्तर, ८० से १०० शब्दों में) ‘कनुप्रिया’: राधा की दृष्टि से जीवन की सार्थकता स्पष्ट कीजिए।"
+    }
+   ],
+   "pages": 28,
+   "bookStart": 189,
+   "bookEnd": 214
+  },
+  {
+   "slug": "marathi",
+   "pdf": "Marathi",
+   "name": "Marathi",
+   "line": "Marathi (Yuvakbharati)",
+   "marks": 80,
+   "lang": "mr",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "गद्य (उतारा-आधारित कृती)",
+     "questions": 63
+    },
+    {
+     "no": 2,
+     "name": "पद्य (कविता-आधारित कृती)",
+     "questions": 44
+    },
+    {
+     "no": 3,
+     "name": "साहित्यप्रकार : कथा",
+     "questions": 51
+    },
+    {
+     "no": 4,
+     "name": "उपयोजित मराठी (मुलाखत, माहितीपत्रक, अहवाल, वृत्तलेख)",
+     "questions": 69
+    },
+    {
+     "no": 5,
+     "name": "व्याकरण घटक व वाक्प्रचार",
+     "questions": 89
+    },
+    {
+     "no": 6,
+     "name": "लेखन : निबंध",
+     "questions": 9
+    }
+   ],
+   "questions": 325,
+   "papers": [
+    "M22",
+    "J22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "N25",
+    "M26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "July 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "June 2025",
+    "March 2026"
+   ],
+   "repeated": [
+    {
+     "times": 3,
+     "chapter": 3,
+     "q": "(आ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) ‘शोध’ कथेच्या नायिकेचे स्वभावचित्र तुमच्या शब्दांत रेखाटा."
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "(आ) खालील ओळींचा अर्थ लिहा: कणस भरूं दे जिवस दुधानें देठ फुलांचा अरळ मधानें कंठ खगांचा मधु गानानें आणीत शहारा तृणपर्णां"
+    },
+    {
+     "times": 2,
+     "chapter": 3,
+     "q": "(आ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) ‘गढी’ या शीर्षकाची समर्पकता पटवून द्या."
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "(अ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) माहितीपत्रकाची उपयुक्तता स्पष्ट करा."
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "(आ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) खालील मुद्द्यांच्या आधारे ‘माहितीपत्रकाची गरज’ स्पष्ट करा: माहितीपत्रक म्हणजे … विविध क्षेत्रांची नावे व त्यातील गरज … लोकमत आकर्षित … वेगळेपण व वैशिष्ट्ये … ग्राहकाचा फायदा."
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "(अ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) वृत्तलेखाच्या भाषेची वैशिष्ट्ये लिहा."
+    },
+    {
+     "times": 2,
+     "chapter": 5,
+     "q": "(अ) (२) (र) ‘दशदिशा’ या सामासिक शब्दातील समासाचे नाव लिहा."
+    }
+   ],
+   "pages": 22,
+   "bookStart": 215,
+   "bookEnd": 239
+  }
+ ]
+}
