@@ -79,6 +79,12 @@ export default function ViewSolution() {
         <div className="meta-group"><div className="meta-label">Board</div><div className="meta-val">{sol.board || '-'}</div></div>
         <div className="meta-group"><div className="meta-label">Chapter</div><div className="meta-val">{sol.chapter || '-'}</div></div>
 
+        <nav className="viewer-links" aria-label="More from ClassConnect">
+          <a href="/solutions">All solutions</a>
+          <a href="/10th-maharashtra-board-pyq-book">Free Class 10 PYQ Book</a>
+          <a href="/coaching-class-management-software">Coaching software</a>
+        </nav>
+
         {isHtml ? (
           <button className="action-btn" onClick={() => window.print()}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>

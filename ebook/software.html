@@ -20,10 +20,9 @@
 <meta property="og:description" content="Software for coaching and tuition classes: attendance, fees with PDF receipts, tests, rankings, study material and parent portal. Built in Mumbai.">
 <meta property="og:url" content="https://classconnects.vercel.app/coaching-class-management-software">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"ClassConnect","url":"https://classconnects.vercel.app/coaching-class-management-software","applicationCategory":"EducationalApplication","operatingSystem":"Web","description":"Software for coaching and tuition classes: attendance, fees with PDF receipts, tests, rankings, study material and parent portal. Built in Mumbai.","featureList":["Attendance","Fee management","Tests and results","Student and parent access","Teaching tools","Reports and control"],"publisher":{"@type":"Organization","@id":"https://classconnects.vercel.app/#organization","name":"ClassConnect","url":"https://classconnects.vercel.app/","telephone":"+91-8451826909","email":"classconnectsupport@gmail.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ClassConnect","item":"https://classconnects.vercel.app/"},{"@type":"ListItem","position":2,"name":"Coaching class management software","item":"https://classconnects.vercel.app/coaching-class-management-software"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is coaching class management software?","acceptedAnswer":{"@type":"Answer","text":"It is software that runs the daily administration of a coaching or tuition class: attendance, fees, tests, results, study material and parent communication, in place of registers and spreadsheets."}},{"@type":"Question","name":"Who uses ClassConnect?","acceptedAnswer":{"@type":"Answer","text":"Tuition Hub Education Centre in Marol, Andheri East, Mumbai runs its classes on it. It is built for coaching institutes and tuition classes."}},{"@type":"Question","name":"Can it generate fee receipts?","acceptedAnswer":{"@type":"Answer","text":"Yes. It records cash, UPI or bank payments and produces PDF receipts that can be shared with parents."}},{"@type":"Question","name":"Does it work on phones?","acceptedAnswer":{"@type":"Answer","text":"Yes. The web portal works in a mobile browser, so teachers, students and parents can use it from a phone."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Pricing depends on the size of the institute. Send a demo request or a WhatsApp message to get a quote."}}]}]}</script>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Inter:wght@400;500;600&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600&display=optional" rel="stylesheet">
 <style>
-:root{--bg:#F5F1FC;--card:#fff;--fg:#14111c;--fd:#4a4558;--b:#ddd5ee;--p:#6d28d9;--l:#bde045}
-@media (prefers-color-scheme:dark){:root{--bg:#07060d;--card:#13111d;--fg:#f0ebe0;--fd:#bdb7c9;--b:#2a2640;--p:#a78bfa}}
+:root{--bg:#F4F0F9;--card:rgba(255,255,255,.88);--fg:#0C0C0C;--fd:rgba(12,12,12,.68);--b:rgba(12,12,12,.1);--p:#7c3aed;--pm:#5d3a9b;--l:#bde045;--ol:#718f00}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;line-height:1.65}
 a{color:var(--p)}
@@ -55,16 +54,49 @@ summary{cursor:pointer;font-weight:600}
 footer{border-top:1px solid var(--b);padding:26px 20px;text-align:center;font-size:.82rem;color:var(--fd)}
 @media (max-width:720px){.hero{grid-template-columns:1fr}.hero figure{max-width:260px;margin:0 auto;order:-1}}
 form{display:grid;gap:10px;max-width:460px}input{padding:13px 16px;border-radius:12px;border:1px solid var(--b);background:var(--card);color:var(--fg);font:inherit}form button{cursor:pointer;font:inherit}
+
+/* ClassConnect website theme: light lavender, bold Unbounded headlines, pill nav, soft white cards */
+html{color-scheme:light}
+body{background:radial-gradient(900px 620px at 88% -6%,rgba(124,58,237,.2),transparent 62%),radial-gradient(820px 620px at -6% 38%,rgba(189,224,69,.26),transparent 62%),var(--bg);background-attachment:fixed}
+a{color:var(--pm)}
+header.top{position:sticky;top:0;z-index:20;display:flex;justify-content:center;padding:16px 16px 0;border:0;background:none;pointer-events:none}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px 10px 8px 16px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--b);box-shadow:0 14px 40px rgba(60,20,120,.12)}
+.pill a{text-decoration:none;color:var(--fg);font:600 .82rem Inter,sans-serif;padding:9px 14px;border-radius:999px}
+.pill a:hover,.pill a[aria-current]{background:rgba(124,58,237,.1);color:var(--pm)}
+.pill .brand{display:block;font:900 .86rem Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.02em;padding:4px 14px 4px 0}
+.pill .brand em{font-style:normal;color:var(--pm)}
+.pill a.cta{background:linear-gradient(135deg,#7c3aed,#5d3a9b);color:#fff}
+h1{font:900 clamp(1.7rem,5vw,3rem)/1.04 Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.04em}
+h1 .o{color:var(--bg);-webkit-text-stroke:.045em var(--fg);paint-order:stroke fill;word-spacing:.1em}
+h2{font:900 1rem/1.3 Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+h2::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:var(--pm);box-shadow:0 0 0 6px rgba(93,58,155,.16)}
+main{padding-top:36px}
+.sub,.faq details,table,ol.rep li,.facts li,.card{box-shadow:0 18px 44px rgba(60,20,120,.09)}
+.sub,table,.faq details,ol.rep li{border-radius:22px}
+.sub{padding:22px}
+.btn{background:#fff;border:1px solid var(--b);color:var(--fg);box-shadow:0 10px 26px rgba(0,0,0,.05)}
+.btn.main{background:linear-gradient(135deg,#7c3aed,#5d3a9b);border-color:transparent;color:#fff;box-shadow:0 16px 36px rgba(93,58,155,.32)}
+.hero img{box-shadow:0 30px 70px rgba(40,10,90,.28)}
+.links a{background:#fff;box-shadow:0 8px 20px rgba(60,20,120,.07)}
+@media(max-width:560px){header.top{position:static}.pill{border-radius:30px}.pill .brand{flex-basis:100%;text-align:center;padding:2px 0 0}}
+footer{background:rgba(255,255,255,.7);border-top:1px solid var(--b)}
+footer .fl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:0 0 14px;padding:0;list-style:none}
+footer .fl a{text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">ClassConnect</a>
-  <a href="#demo">Request a demo</a>
+<header class="top">
+  <nav class="pill" aria-label="Main">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30" style="vertical-align:middle;margin-right:8px">Class<em>Connect</em></a>
+    <a href="/coaching-class-management-software" aria-current="page">Software</a>
+    <a href="/10th-maharashtra-board-pyq-book">Free PYQ Book</a>
+    <a href="/solutions">Solutions</a>
+    <a class="cta" href="/coaching-class-management-software#demo">Book a demo</a>
+  </nav>
 </header>
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">ClassConnect</a> › Coaching class management software</nav>
-  <h1>Coaching class management software for Indian tuition classes</h1>
+  <h1><span class="o">Coaching</span> class management software for Indian tuition classes</h1>
   <p><strong>ClassConnect</strong> handles attendance, fees, tests, results, study material and parent access for coaching institutes and tuition classes. It is built in Mumbai and used by <a href="https://tuitionhub.vercel.app/">Tuition Hub Education Centre</a>.</p>
   <div class="btns">
     <a class="btn main" href="https://wa.me/918451826909?text=Hi%2C%20I%20want%20a%20ClassConnect%20demo%20for%20my%20coaching%20class." rel="noopener">WhatsApp for a demo</a>
@@ -80,6 +112,11 @@ form{display:grid;gap:10px;max-width:460px}input{padding:13px 16px;border-radius
     <article class="sub"><h3>Teaching tools</h3><p>Share study materials, track syllabus completion and publish timetables.</p></article>
     <article class="sub"><h3>Reports and control</h3><p>PDF report cards, batch directories and fee summaries, separate admin, owner and teacher roles, and an audit log.</p></article>
   </div>
+  <section class="sub" style="margin-top:40px">
+    <h3>Free for students: Class 10 PYQ Book 2027</h3>
+    <p>ClassConnect also hosts a free Maharashtra Board Class 10 previous year question bank, compiled by Tuition Hub, with chapter-wise charts for all 9 subjects.</p>
+    <div class="row"><a href="/10th-maharashtra-board-pyq-book">Get the free PYQ book</a><a href="/solutions">Browse all solutions</a></div>
+  </section>
   <h2>Frequently asked questions</h2>
   <div class="faq"><details open><summary>What is coaching class management software?</summary><p>It is software that runs the daily administration of a coaching or tuition class: attendance, fees, tests, results, study material and parent communication, in place of registers and spreadsheets.</p></details><details><summary>Who uses ClassConnect?</summary><p>Tuition Hub Education Centre in Marol, Andheri East, Mumbai runs its classes on it. It is built for coaching institutes and tuition classes.</p></details><details><summary>Can it generate fee receipts?</summary><p>Yes. It records cash, UPI or bank payments and produces PDF receipts that can be shared with parents.</p></details><details><summary>Does it work on phones?</summary><p>Yes. The web portal works in a mobile browser, so teachers, students and parents can use it from a phone.</p></details><details><summary>What does it cost?</summary><p>Pricing depends on the size of the institute. Send a demo request or a WhatsApp message to get a quote.</p></details></div>
   <h2 id="demo">Request a demo</h2>
@@ -92,7 +129,8 @@ form{display:grid;gap:10px;max-width:460px}input{padding:13px 16px;border-radius
     <p id="lead-status" role="status" class="small"></p>
   </form>
 </main>
-<footer>ClassConnect · Andheri East, Mumbai · <a href="mailto:classconnectsupport@gmail.com">classconnectsupport@gmail.com</a></footer>
+<footer><ul class="fl"><li><a href="/">Home</a></li><li><a href="/coaching-class-management-software">Software for coaching classes</a></li><li><a href="/10th-maharashtra-board-pyq-book">Class 10 PYQ Book</a></li><li><a href="/solutions">All solutions</a></li><li><a href="https://tuitionhub.vercel.app/">Tuition Hub, Marol</a></li></ul>
+<ul class="fl"><li><a href="/solutions/marathi-class-10-pyq-2027">Marathi PYQ</a></li><li><a href="/solutions/english-class-10-pyq-2027">English PYQ</a></li><li><a href="/solutions/hindi-class-10-pyq-2027">Hindi PYQ</a></li><li><a href="/solutions/mathematics-part-i-class-10-pyq-2027">Algebra PYQ</a></li><li><a href="/solutions/mathematics-part-ii-class-10-pyq-2027">Geometry PYQ</a></li><li><a href="/solutions/science-and-technology-part-i-class-10-pyq-2027">Science 1 PYQ</a></li><li><a href="/solutions/science-and-technology-part-ii-class-10-pyq-2027">Science 2 PYQ</a></li><li><a href="/solutions/history-and-political-science-class-10-pyq-2027">History PYQ</a></li><li><a href="/solutions/geography-class-10-pyq-2027">Geography PYQ</a></li></ul>ClassConnect · Andheri East, Mumbai · <a href="mailto:classconnectsupport@gmail.com">classconnectsupport@gmail.com</a></footer>
 <script>
 document.getElementById('lead').addEventListener('submit', async function (e) {
   e.preventDefault();

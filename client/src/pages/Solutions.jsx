@@ -151,6 +151,12 @@ export default function Solutions() {
       <footer style={{ marginTop: 'auto' }}>
         <div className="f-logo">CLASSCONNECT</div>
         <div className="f-meta">Empowering students with elite educational infrastructure.</div>
+        <div className="f-links">
+          <a href="/">Home</a>
+          <a href="/10th-maharashtra-board-pyq-book">Free Class 10 PYQ Book</a>
+          <a href="/coaching-class-management-software">Coaching Software</a>
+          <a href="https://tuitionhub.vercel.app/">Tuition Hub, Marol</a>
+        </div>
       </footer>
     </div>
   )

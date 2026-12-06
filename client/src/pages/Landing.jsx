@@ -424,6 +424,7 @@ export default function Landing() {
             <a href="#how">How It Works</a>
             <a href="#platform">Portals</a>
             <a href="/solutions">Free Solutions</a>
+            <a href="/10th-maharashtra-board-pyq-book">Free Class 10 PYQ Book</a>
             <a href="/coaching-class-management-software">Coaching Software</a>
             <a href="#faq">FAQ</a>
             <a href="#contact">Contact</a>

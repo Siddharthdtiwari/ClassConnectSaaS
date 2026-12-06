@@ -1,7 +1,7 @@
-/* Document viewer — dark app chrome around a white "paper" like the exported handouts. */
+/* Document viewer — light app chrome (website theme) around a white "paper" like the exported handouts. */
 .viewer-body {
-  background: #05050a;
-  color: #fff;
+  background: #F4F0F9;
+  color: #0C0C0C;
   font-family: 'Inter', sans-serif;
   display: flex;
   min-height: 100vh;
@@ -10,8 +10,8 @@
 .viewer-sidebar {
   width: 320px;
   flex-shrink: 0;
-  background: #050508;
-  border-right: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,.82);
+  border-right: 1px solid rgba(12,12,12,.1);
   display: flex;
   flex-direction: column;
   padding: 30px;
@@ -20,39 +20,40 @@
 .viewer-brand {
   font-family: 'Unbounded', sans-serif;
   font-size: 1.4rem;
-  font-weight: 700;
-  color: white;
+  font-weight: 900;
+  color: #0C0C0C;
   text-decoration: none;
   margin-bottom: 40px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0;
 }
-.viewer-brand span { color: #7c3aed; }
+.viewer-brand img { margin-right: 10px; }
+.viewer-brand span { color: #5d3a9b; }
 
 .meta-group { margin-bottom: 25px; }
 .meta-label {
   font-family: 'Space Mono', monospace;
   font-size: 0.7rem;
-  color: #888;
+  color: rgba(12,12,12,.55);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: 8px;
 }
-.meta-val { font-size: 0.95rem; color: #eaeaea; font-weight: 500; }
+.meta-val { font-size: 0.95rem; color: #0C0C0C; font-weight: 500; }
 .viewer-sol-title {
   font-family: 'Unbounded', sans-serif;
   font-size: 1.2rem;
-  color: white;
+  color: #0C0C0C;
   line-height: 1.4;
   margin-bottom: 30px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(12,12,12,.1);
   padding-bottom: 20px;
 }
 
 .action-btn {
   margin-top: auto;
-  background: #7c3aed;
+  background: linear-gradient(135deg,#7c3aed,#5d3a9b);
   color: white;
   text-decoration: none;
   border: none;
@@ -68,12 +69,12 @@
   gap: 8px;
   transition: background 0.2s;
 }
-.action-btn:hover { background: #6d28d9; }
+.action-btn:hover { filter: brightness(1.08); }
 
 .viewer-main {
   flex: 1;
   overflow-y: auto;
-  background: radial-gradient(circle at top right, rgba(124,58,237,0.05), transparent 50%), #05050a;
+  background: radial-gradient(circle at top right, rgba(124,58,237,0.16), transparent 55%), radial-gradient(circle at bottom left, rgba(189,224,69,0.22), transparent 50%), #F4F0F9;
   display: flex;
   justify-content: center;
   padding: 50px 20px;
@@ -81,7 +82,7 @@
 
 .paper-wrapper {
   background-color: #ffffff;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  box-shadow: 0 24px 60px rgba(60,20,120,0.16);
   width: 100%;
   max-width: 210mm;
   min-height: 297mm;
@@ -183,3 +184,6 @@
   .doc-header-title { font-size: 1.15rem; }
   .doc-chapter { font-size: 1.1rem; }
 }
+.viewer-links { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 26px; }
+.viewer-links a { color: #5d3a9b; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+.viewer-links a:hover { text-decoration: underline; }
