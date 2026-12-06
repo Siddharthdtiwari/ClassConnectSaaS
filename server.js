@@ -205,10 +205,11 @@ function scopeShell(html, heading, body) {
 // Per-page SEO for the non-solution routes. Without this every route shipped the home
 // page's canonical/title, so /solutions told Google it was a duplicate of "/", and
 // unknown URLs (served 200 with the landing page) were indexable duplicates.
+const CLASS10_PYQ_SLUGS = ["marathi","english","hindi","mathematics-part-i","mathematics-part-ii","science-and-technology-part-i","science-and-technology-part-ii","history-and-political-science","geography"];
 const PAGE_META = {
   solutions: {
-    title: 'Free Textbook Solutions by Class & Subject - ClassConnect',
-    description: 'Free chapter-wise textbook solutions for Maharashtra State Board, Class 5 to 10. Browse by class and subject and download instantly on ClassConnect.',
+    title: 'Free Maharashtra Board PYQ Books & Textbook Solutions | ClassConnect',
+    description: 'Free Maharashtra Board study material: Class 10 and Class 12 Science PYQ books (PDF) with chapter-wise board questions, plus textbook solutions for Class 5 to 10. Download free on ClassConnect.',
     canonical: '/solutions'
   }
 };
@@ -250,6 +251,7 @@ async function renderAppShell(res, solution, page) {
   const pageMeta = !solution && PAGE_META[page];
   if (pageMeta) {
     let items = '';
+    const pyqLinks = [...CLASS10_PYQ_SLUGS.map(x => [x, 10]), ...CLASS12_SLUGS.map(x => [x, 12])].map(([x, c]) => `<li><a href="/solutions/${x}-class-${c}-pyq-2027">Class ${c} ${x.replace(/-/g, ' ')} PYQ 2027</a></li>`).join('');
     try {
       await connectToDatabase();
       const list = await Solution.find({ isActive: true, slug: { $nin: [null, ''] } }).select('slug title').sort({ createdAt: -1 }).lean();
@@ -258,7 +260,7 @@ async function renderAppShell(res, solution, page) {
       console.error('Solutions list for crawlers unavailable:', err.message);
     }
     html = scopeShell(html, escapeHtml(pageMeta.title),
-      `<p>${escapeHtml(pageMeta.description)}</p>\n      <p><a href="/10th-maharashtra-board-pyq-book">Free 10th Maharashtra Board PYQ Book 2027</a></p>\n      <ul>${items}</ul>`);
+      `<p>${escapeHtml(pageMeta.description)}</p>\n      <ul><li><a href="/10th-maharashtra-board-pyq-book">Free 10th Maharashtra Board PYQ Book 2027</a></li><li><a href="/12th-science-maharashtra-board-pyq-book">Free 12th Science Maharashtra Board PYQ Book 2027</a></li><li><a href="/coaching-class-management-software">Coaching class management software</a></li>${pyqLinks}</ul>\n      <ul>${items}</ul>`);
     const t = escapeHtml(pageMeta.title);
     const d = escapeHtml(pageMeta.description);
     const c = escapeHtml(SITE_URL + pageMeta.canonical);
@@ -324,11 +326,11 @@ app.get('/sitemap.xml', async (req, res) => {
   try {
     const solutions = await Solution.find({ isActive: true, slug: { $nin: [null, ''] } }).select('slug updatedAt');
     const staticUrls = [
-      { loc: `${SITE_URL}/coaching-class-management-software`, lastmod: '2026-11-30', changefreq: 'monthly', priority: '0.9' },
-      { loc: `${SITE_URL}/10th-maharashtra-board-pyq-book`, lastmod: '2026-11-30', changefreq: 'weekly', priority: '0.9' },
+      { loc: `${SITE_URL}/coaching-class-management-software`, lastmod: '2026-12-06', changefreq: 'monthly', priority: '0.9' },
+      { loc: `${SITE_URL}/10th-maharashtra-board-pyq-book`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '0.9' },
       { loc: `${SITE_URL}/12th-science-maharashtra-board-pyq-book`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '0.9' },
       ...CLASS12_SLUGS.map(s => ({ loc: `${SITE_URL}/solutions/${s}-class-12-pyq-2027`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '0.7' })),
-      { loc: `${SITE_URL}/`, lastmod: '2026-11-30', changefreq: 'weekly', priority: '1.0' },
+      { loc: `${SITE_URL}/`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '1.0' },
       { loc: `${SITE_URL}/solutions`, lastmod: new Date().toISOString().slice(0, 10), changefreq: 'daily', priority: '0.8' }
     ];
     const solutionUrls = solutions.map(s => ({

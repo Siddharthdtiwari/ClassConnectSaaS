@@ -27,7 +27,7 @@
 - [History PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/history-and-political-science-class-10-pyq-2027): 311 questions, lesson-wise weightage, most repeated questions, free PDF
 - [Geography PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/geography-class-10-pyq-2027): 256 questions, lesson-wise weightage, most repeated questions, free PDF
 - [Home: features and demo request](https://classconnects.vercel.app/)
-- [Free textbook solutions](https://classconnects.vercel.app/solutions): chapter-wise solutions by class and subject
+- [Free Maharashtra Board PYQ books and textbook solutions](https://classconnects.vercel.app/solutions): hub linking the Class 10 and Class 12 Science PYQ books, every subject PYQ page, and chapter-wise textbook solutions for Class 5 to 10
 - [Sitemap](https://classconnects.vercel.app/sitemap.xml)
 
 ## Used by
