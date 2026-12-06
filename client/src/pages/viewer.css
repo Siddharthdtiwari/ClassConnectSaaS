@@ -4,7 +4,7 @@
   color: #0C0C0C;
   font-family: 'Inter', sans-serif;
   display: flex;
-  min-height: 100vh;
+  min-height: calc(100vh - 80px);
 }
 
 .viewer-sidebar {

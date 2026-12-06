@@ -28,8 +28,8 @@ function ThemeToggle() {
   )
 }
 
-// Shared top navigation + mobile hamburger menu. `variant` picks the link set:
-// "landing" (in-page anchors), "solutions" (anchors back to /), or "admin" (badge only).
+// Site-wide top navigation + mobile hamburger menu, the same links as the static pages (tools/site_chrome.py).
+// `variant` is "landing" (home page: in-page anchors), "solutions" (every other React page) or "admin" (badge only).
 export default function Nav({ variant = 'landing' }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -40,12 +40,14 @@ export default function Nav({ variant = 'landing' }) {
 
   const close = () => setMenuOpen(false)
   const anchorPrefix = variant === 'landing' ? '' : '/'
+  const demoHref = `${anchorPrefix}#contact`
   const midLinks = (
     <>
       <a href={`${anchorPrefix}#features`} onClick={close}>Features</a>
-      <a href={`${anchorPrefix}#how`} onClick={close}>How It Works</a>
-      <a href={`${anchorPrefix}#platform`} onClick={close}>Portals</a>
-      <a href={`${anchorPrefix}#faq`} onClick={close}>FAQ</a>
+      <a href="/coaching-class-management-software" onClick={close}>Software</a>
+      <Link to="/solutions" onClick={close}>Solutions</Link>
+      <a href="/10th-maharashtra-board-pyq-book" onClick={close}>Class 10 PYQ</a>
+      <a href="/12th-science-maharashtra-board-pyq-book" onClick={close}>Class 12 PYQ</a>
     </>
   )
 
@@ -70,16 +72,8 @@ export default function Nav({ variant = 'landing' }) {
         <div className="nav-cta">
           {variant === 'admin' ? (
             <Link to="/solutions" target="_blank" className="btn-out" style={{ padding: '10px 20px', fontSize: '.58rem' }}>Launch Portal ↗</Link>
-          ) : variant === 'solutions' ? (
-            <>
-              <Link to="/solutions" className="btn-out" style={{ padding: '10px 20px', fontSize: '.58rem', color: 'var(--pt)', borderColor: 'var(--pt)' }}>Solutions Hub</Link>
-              <a href="/#contact" className="btn-main" style={{ padding: '10px 20px', fontSize: '.58rem' }}>Request Demo →</a>
-            </>
           ) : (
-            <>
-              <Link to="/solutions" className="btn-out" style={{ padding: '10px 20px', fontSize: '.58rem' }}>Free Solutions</Link>
-              <a href="#contact" className="btn-main" style={{ padding: '10px 20px', fontSize: '.58rem' }}>Request Demo →</a>
-            </>
+            <a href={demoHref} className="btn-main" style={{ padding: '10px 20px', fontSize: '.58rem' }}>Request Demo →</a>
           )}
           <ThemeToggle />
           {variant !== 'admin' && (
@@ -93,8 +87,7 @@ export default function Nav({ variant = 'landing' }) {
       {variant !== 'admin' && (
         <div className={`mobile-menu${menuOpen ? ' open' : ''}`}>
           {midLinks}
-          <Link to="/solutions" className="btn-out" style={{ marginTop: 20, textAlign: 'center' }} onClick={close}>Free Solutions</Link>
-          <a href={`${anchorPrefix}#contact`} className="btn-main" style={{ marginTop: 10, textAlign: 'center' }} onClick={close}>Request Demo →</a>
+          <a href={demoHref} className="btn-main" style={{ marginTop: 20, textAlign: 'center' }} onClick={close}>Request Demo →</a>
         </div>
       )}
     </>

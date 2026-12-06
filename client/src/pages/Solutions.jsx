@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Nav from '../components/Nav.jsx'
+import Footer from '../components/Footer.jsx'
 import './solutions.css'
 
 // Only allow http(s) URLs as link targets — blocks javascript:/data: etc.
@@ -151,17 +152,7 @@ export default function Solutions() {
         )}
       </div>
 
-      <footer style={{ marginTop: 'auto' }}>
-        <div className="f-logo">CLASSCONNECT</div>
-        <div className="f-meta">Empowering students with elite educational infrastructure.</div>
-        <div className="f-links">
-          <a href="/">Home</a>
-          <a href="/10th-maharashtra-board-pyq-book">Free Class 10 PYQ Book</a>
-          <a href="/12th-science-maharashtra-board-pyq-book">Free Class 12 Science PYQ Book</a>
-          <a href="/coaching-class-management-software">Coaching Software</a>
-          <a href="https://tuitionhub.vercel.app/">Tuition Hub, Marol</a>
-        </div>
-      </footer>
+      <div style={{ marginTop: 'auto' }}><Footer /></div>
     </div>
   )
 }

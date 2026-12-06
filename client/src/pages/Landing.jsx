@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Nav from '../components/Nav.jsx'
+import Footer from '../components/Footer.jsx'
 
 const FAQS = [
   ['How long does it take to set up ClassConnect?', 'Setup takes less than a day: add your students, batches and fee schedules, and the portals are ready to use.'],
@@ -417,21 +418,7 @@ export default function Landing() {
         </section>
 
         {/* ═══ FOOTER ═══ */}
-        <footer>
-          <div className="f-logo">CLASSCONNECT</div>
-          <div className="f-meta">Andheri East · Mumbai · 8451826909 · 🏆 Best Mini Project, VPPCOE 2025–26</div>
-          <div className="f-links">
-            <a href="#features">Features</a>
-            <a href="#how">How It Works</a>
-            <a href="#platform">Portals</a>
-            <a href="/solutions">Free Solutions</a>
-            <a href="/10th-maharashtra-board-pyq-book">Free Class 10 PYQ Book</a>
-            <a href="/12th-science-maharashtra-board-pyq-book">Free Class 12 Science PYQ Book</a>
-            <a href="/coaching-class-management-software">Coaching Software</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contact">Contact</a>
-          </div>
-        </footer>
+        <Footer />
       </div>
 
       <button

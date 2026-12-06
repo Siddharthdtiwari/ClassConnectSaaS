@@ -7,7 +7,8 @@ import os, re, json, html, shutil
 import pymupdf
 from PIL import Image, ImageDraw, ImageFont
 
-HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE); EBOOK = os.path.join(REPO, 'ebook')
+import sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); REPO = os.path.dirname(HERE); EBOOK = os.path.join(REPO, 'ebook')
 PDFS = r'D:/Tuition/2026-27/08 12th Science Board Papers/10. 12th Pyqs'
 SITE = 'https://classconnects.vercel.app'
 DATE = '2026-12-06'
@@ -29,24 +30,10 @@ TOTAL = D['total']; PAGES = D['pages']
 # ---------- shared pieces, taken from the existing restyled pages so the look stays identical ----------
 src = open(os.path.join(EBOOK, 'subjects', 'marathi.html'), encoding='utf-8').read().replace('\r\n', '\n')
 STYLE = re.search(r'<style>.*?</style>', src, re.S).group(0)
-def header(here):
-    cur = lambda p: ' aria-current="page"' if here == p else ''
-    return f'''<header class="top">
-  <nav class="pill" aria-label="Main">
-    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30" style="vertical-align:middle;margin-right:8px">Class<em>Connect</em></a>
-    <a href="/coaching-class-management-software"{cur('software')}>Software</a>
-    <a href="/10th-maharashtra-board-pyq-book"{cur('book10')}>Class 10 PYQ</a>
-    <a href="{BOOK_URL}"{cur('book12')}>Class 12 PYQ</a>
-    <a href="/solutions"{cur('solutions')}>Solutions</a>
-    <a class="cta" href="/coaching-class-management-software#demo">Book a demo</a>
-  </nav>
-</header>'''
+import site_chrome
+def header(here): return site_chrome.header(BOOK_URL if here == 'book12' else '')
 S10 = [('marathi', 'Marathi'), ('english', 'English'), ('hindi', 'Hindi'), ('mathematics-part-i', 'Algebra'), ('mathematics-part-ii', 'Geometry'), ('science-and-technology-part-i', 'Science 1'), ('science-and-technology-part-ii', 'Science 2'), ('history-and-political-science', 'History'), ('geography', 'Geography')]
-def footer_links():
-    return ('<ul class="fl"><li><a href="/">Home</a></li><li><a href="/coaching-class-management-software">Software for coaching classes</a></li><li><a href="/10th-maharashtra-board-pyq-book">Class 10 PYQ Book</a></li>'
-            f'<li><a href="{BOOK_URL}">Class 12 Science PYQ Book</a></li><li><a href="/solutions">All solutions</a></li><li><a href="https://tuitionhub.vercel.app/">Tuition Hub, Marol</a></li></ul>\n'
-            '<ul class="fl">' + ''.join(f'<li><a href="/solutions/{s}-class-10-pyq-2027">{n} PYQ</a></li>' for s, n in S10) + '</ul>\n'
-            '<ul class="fl">' + ''.join(f'<li><a href="{surl(s)}">{SHORT.get(s["slug"], s["name"])} 12th PYQ</a></li>' for s in S) + '</ul>')
+def footer_links(): return ''
 
 def head(title, desc, canon, og_img, ld, og_type='website'):
     t, d = E(title, quote=True), E(desc, quote=True)
@@ -77,7 +64,7 @@ def head(title, desc, canon, og_img, ld, og_type='website'):
 <meta name="twitter:description" content="{d}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=optional" rel="stylesheet">
 {STYLE}
 </head>
 <body>
@@ -165,8 +152,7 @@ def subject_page(s):
 
   <p class="small">{NOTE}</p>
 </main>
-<footer>{footer_links()}
-<div>ClassConnect · Andheri East, Mumbai · <a href="mailto:classconnectsupport@gmail.com">classconnectsupport@gmail.com</a></div></footer>
+{site_chrome.footer()}
 </body>
 </html>
 '''
@@ -251,8 +237,7 @@ def book_page():
 
   <p class="small">{NOTE}</p>
 </main>
-<footer>{footer_links()}
-<div>ClassConnect · Andheri East, Mumbai · <a href="mailto:classconnectsupport@gmail.com">classconnectsupport@gmail.com</a></div></footer>
+{site_chrome.footer()}
 </body>
 </html>
 '''

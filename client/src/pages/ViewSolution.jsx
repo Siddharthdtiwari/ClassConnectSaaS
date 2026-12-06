@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import DOMPurify from 'dompurify'
+import Nav from '../components/Nav.jsx'
+import Footer from '../components/Footer.jsx'
 import './viewer.css'
 
 function safeUrl(url) {
@@ -65,12 +67,10 @@ export default function ViewSolution() {
   if (sol.classLevel) headerParts.push(ordinal(sol.classLevel))
 
   return (
+    <>
+    <Nav variant="solutions" />
     <div className="viewer-body">
       <aside className="viewer-sidebar">
-        <Link to="/" className="viewer-brand">
-          <img src="/assets/logo.svg" alt="Logo" width="40" height="40" />
-          Class<span>Connect</span>
-        </Link>
 
         <div className="viewer-sol-title">{sol.title}</div>
 
@@ -78,13 +78,6 @@ export default function ViewSolution() {
         <div className="meta-group"><div className="meta-label">Class Level</div><div className="meta-val">{sol.classLevel ? `Class ${sol.classLevel}` : '-'}</div></div>
         <div className="meta-group"><div className="meta-label">Board</div><div className="meta-val">{sol.board || '-'}</div></div>
         <div className="meta-group"><div className="meta-label">Chapter</div><div className="meta-val">{sol.chapter || '-'}</div></div>
-
-        <nav className="viewer-links" aria-label="More from ClassConnect">
-          <a href="/solutions">All solutions</a>
-          <a href="/10th-maharashtra-board-pyq-book">Free Class 10 PYQ Book</a>
-          <a href="/12th-science-maharashtra-board-pyq-book">Free Class 12 Science PYQ Book</a>
-          <a href="/coaching-class-management-software">Coaching software</a>
-        </nav>
 
         {isHtml ? (
           <button className="action-btn" onClick={() => window.print()}>
@@ -122,5 +115,7 @@ export default function ViewSolution() {
         </div>
       </main>
     </div>
+    <Footer />
+    </>
   )
 }

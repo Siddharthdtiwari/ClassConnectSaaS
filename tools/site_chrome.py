@@ -1,0 +1,115 @@
+# -*- coding: utf-8 -*-
+"""One header and one footer for every static ClassConnect page (the React pages use client/src/components/Nav.jsx and Footer.jsx,
+which must list the same links). Keep all three in step when a page is added.
+usage: py -I -X utf8 tools/site_chrome.py      (patches every page under ebook/)"""
+import os, re, json
+
+HERE = os.path.dirname(os.path.abspath(__file__)); EBOOK = os.path.join(os.path.dirname(HERE), 'ebook')
+S10 = [('marathi', 'Marathi'), ('english', 'English'), ('hindi', 'Hindi'), ('mathematics-part-i', 'Algebra'), ('mathematics-part-ii', 'Geometry'),
+       ('science-and-technology-part-i', 'Science 1'), ('science-and-technology-part-ii', 'Science 2'), ('history-and-political-science', 'History'), ('geography', 'Geography')]
+S12 = [('physics', 'Physics'), ('chemistry', 'Chemistry'), ('mathematics-and-statistics', 'Maths and Statistics'), ('biology', 'Biology'), ('computer-science-paper-i', 'Computer Science I'),
+       ('computer-science-paper-ii', 'Computer Science II'), ('electronics-paper-i', 'Electronics I'), ('electronics-paper-ii', 'Electronics II'), ('english', 'English'), ('hindi', 'Hindi'), ('marathi', 'Marathi')]
+NAV = [('/#features', 'Features'), ('/coaching-class-management-software', 'Software'), ('/solutions', 'Solutions'), ('/10th-maharashtra-board-pyq-book', 'Class 10 PYQ'), ('/12th-science-maharashtra-board-pyq-book', 'Class 12 PYQ')]
+DEMO = '/coaching-class-management-software#demo'
+
+CSS = '''/* site chrome: the same header and footer as the home page */
+:root{--nav-bg:rgba(244,240,249,.78);--bd2:rgba(12,12,12,.07);--purple-glow:rgba(124,58,237,.32)}
+.site-nav{position:sticky;top:0;z-index:100;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:20px;padding:18px 48px;border:0}
+.site-nav::before{content:"";position:absolute;inset:0;background:var(--nav-bg);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-bottom:1px solid var(--bd2);z-index:-1}
+.site-nav .logo,.sf-brand .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.site-nav .logo img,.sf-brand .logo img{display:block;width:40px;height:40px}
+.logo-name{font:900 .95rem Unbounded,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--fg)}
+.logo-name span{color:var(--pm)}
+.site-nav .nav-mid{display:flex;gap:30px}
+.site-nav .nav-mid a{font:400 .62rem 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(12,12,12,.58);text-decoration:none}
+.site-nav .nav-mid a:hover,.site-nav .nav-mid a[aria-current]{color:var(--fg)}
+.site-nav .nav-mid a[aria-current]{border-bottom:2px solid var(--pm);padding-bottom:3px}
+.site-nav .nav-cta{display:flex;align-items:center;gap:14px}
+.btn-main{background:linear-gradient(180deg,#7c3aed 0%,#5d3a9b 100%);color:#fff;padding:12px 24px;border-radius:12px;font:700 .62rem Unbounded,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;box-shadow:0 4px 15px var(--purple-glow),inset 0 1px 1px rgba(255,255,255,.3);border:1px solid rgba(0,0,0,.2)}
+.btn-main:hover{filter:brightness(1.1)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:8px;cursor:pointer}
+.hamburger span{display:block;width:24px;height:2px;background:var(--fg);transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}.hamburger.active span:nth-child(2){opacity:0}.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;pointer-events:none;transition:opacity .35s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font:700 1.1rem Unbounded,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--fg);text-decoration:none}
+.mobile-menu a.btn-main{color:#fff;font-size:.8rem}
+@media (max-width:1000px){.site-nav{padding:14px 22px}.site-nav .nav-mid,.site-nav .nav-cta .btn-main{display:none}.hamburger{display:flex}}
+@media (max-width:400px){.site-nav{padding:12px 14px}.site-nav .logo-name{display:none}}
+.site-foot{text-align:left;color:var(--fg);margin-top:40px;border-top:1px solid var(--bd2);background:rgba(255,255,255,.7);padding:48px 48px 26px;font-size:.88rem}
+.sf-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:36px}
+.sf-brand p{margin:14px 0 0;color:var(--fd);font-size:.84rem;line-height:1.6;max-width:300px}
+.sf-grid h4{margin:0 0 14px;font:700 .62rem 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--pm)}
+.sf-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.sf-grid a{color:var(--fg);text-decoration:none;font-size:.84rem}.sf-grid a:hover{color:var(--pm);text-decoration:underline}
+.sf-bottom{max-width:1180px;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--bd2);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font:400 .56rem 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(12,12,12,.55)}
+.sf-bottom a{color:inherit}
+@media (max-width:900px){.site-foot{padding:36px 22px 22px}.sf-grid{grid-template-columns:1fr 1fr}.sf-brand{grid-column:1/-1}}
+@media (max-width:520px){.sf-grid{gap:26px 18px}.sf-grid a{font-size:.8rem}}
+@media print{.site-nav,.mobile-menu,.site-foot{display:none}}
+'''
+
+SCRIPT = r'''<script>(function(){var b=document.getElementById('hb'),m=document.getElementById('mm');if(!b)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.classList.toggle('active',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});})();</script>'''
+
+def _logo():
+    return '<a class="logo" href="/"><img src="/assets/logo.svg" alt="" width="40" height="40"><span class="logo-name">Class<span>Connect</span></span></a>'
+
+def header(here=''):
+    """here: path of the current page (marks its link as current)."""
+    cur = lambda u: ' aria-current="page"' if u == here else ''
+    mid = ''.join('<a href="%s"%s>%s</a>' % (u, cur(u), t) for u, t in NAV)
+    menu = ''.join(f'<a href="{u}">{t}</a>' for u, t in NAV)
+    return f'''<!--site:header-->
+<header class="site-nav">
+  {_logo()}
+  <nav class="nav-mid" aria-label="Main">{mid}</nav>
+  <div class="nav-cta"><a class="btn-main" href="{DEMO}">Request Demo →</a><button class="hamburger" id="hb" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+</header>
+<div class="mobile-menu" id="mm">{menu}<a class="btn-main" href="{DEMO}">Request Demo →</a></div>
+{SCRIPT}
+<!--/site:header-->'''
+
+def footer():
+    col = lambda title, items: f'<div><h4>{title}</h4><ul>' + ''.join(f'<li><a href="{u}">{t}</a></li>' for u, t in items) + '</ul></div>'
+    return f'''<!--site:footer-->
+<footer class="site-foot">
+  <div class="sf-grid">
+    <div class="sf-brand">{_logo()}<p>Software for coaching and tuition classes, and free Maharashtra Board question banks for Class 10 and Class 12 Science. Built in Mumbai.</p><p>WhatsApp or call <a href="tel:+918451826909">8451826909</a><br><a href="mailto:classconnectsupport@gmail.com">classconnectsupport@gmail.com</a></p></div>
+    {col('Software', [('/coaching-class-management-software', 'Coaching software'), ('/#features', 'Features'), ('/#how', 'How it works'), ('/#platform', 'Portals'), ('/#faq', 'FAQ'), (DEMO, 'Request a demo')])}
+    {col('Free solutions', [('/solutions', 'All solutions'), ('/10th-maharashtra-board-pyq-book', 'Class 10 PYQ Book'), ('/12th-science-maharashtra-board-pyq-book', 'Class 12 Science PYQ Book'), ('https://tuitionhub.vercel.app/', 'Tuition Hub, Marol')])}
+    {col('Class 10 PYQ', [(f'/solutions/{s}-class-10-pyq-2027', n) for s, n in S10])}
+    {col('Class 12 Science PYQ', [(f'/solutions/{s}-class-12-pyq-2027', n) for s, n in S12])}
+  </div>
+  <div class="sf-bottom"><span>© 2026 ClassConnect · Andheri East, Mumbai · 🏆 Best Mini Project, VPPCOE 2025–26</span><span>Independent study aids, not endorsed by the Maharashtra State Board</span></div>
+</footer>
+<!--/site:footer-->'''
+
+def here_of(rel):
+    rel = rel.replace('\\', '/')
+    if rel == 'index.html': return '/10th-maharashtra-board-pyq-book'
+    if rel == 'software.html': return '/coaching-class-management-software'
+    if rel == '12th/index.html': return '/12th-science-maharashtra-board-pyq-book'
+    return ''
+
+def patch_page(path, rel):
+    raw = open(path, encoding='utf-8').read(); crlf = '\r\n' in raw; s = raw.replace('\r\n', '\n')
+    # 1. css: drop the old pill/footer rules, add the new chrome once
+    s = re.sub(r'^header\.top\{[^\n]*\n|^\.pill[^\n]*\n|^@media\(max-width:560px\)\{header\.top[^\n]*\n|^footer \.fl[^\n]*\n|^footer\{background:[^\n]*\n', '', s, flags=re.M)
+    s = re.sub(r'/\* site chrome.*?@media print\{[^\n]*\}\n', '', s, flags=re.S)
+    s = s.replace('</style>', CSS + '</style>', 1)
+    s = s.replace('family=Unbounded:wght@700;900&family=Inter', 'family=Unbounded:wght@700;900&family=Space+Mono:wght@400;700&family=Inter') if 'Space+Mono' not in s else s
+    # 2. markup
+    h = header(here_of(rel)); f = footer()
+    if '<!--site:header-->' in s: s = re.sub(r'<!--site:header-->.*?<!--/site:header-->', lambda m: h, s, flags=re.S)
+    else: s, n = re.subn(r'<header class="top">.*?</header>', lambda m: h, s, count=1, flags=re.S); assert n, rel
+    if '<!--site:footer-->' in s: s = re.sub(r'<!--site:footer-->.*?<!--/site:footer-->', lambda m: f, s, flags=re.S)
+    else: s, n = re.subn(r'<footer>.*?</footer>', lambda m: f, s, count=1, flags=re.S); assert n, rel
+    open(path, 'w', encoding='utf-8', newline='').write(s.replace('\n', '\r\n') if crlf else s)
+
+if __name__ == '__main__':
+    n = 0
+    for root, _, files in os.walk(EBOOK):
+        for fn in files:
+            if fn.endswith('.html'):
+                p = os.path.join(root, fn); patch_page(p, os.path.relpath(p, EBOOK)); n += 1
+    print('patched', n, 'pages')
