@@ -13,15 +13,15 @@ NAV = [('/#features', 'Features'), ('/coaching-class-management-software', 'Soft
 DEMO = '/coaching-class-management-software#demo'
 
 CSS = '''/* site chrome: the same header and footer as the home page */
-:root{--nav-bg:rgba(244,240,249,.78);--bd2:rgba(12,12,12,.07);--purple-glow:rgba(124,58,237,.32)}
-.site-nav{position:sticky;top:0;z-index:100;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:20px;padding:18px 48px;border:0}
+:root{--nav-bg:rgba(244,240,249,.78);--bd2:rgba(12,12,12,.07);--purple-glow:rgba(124,58,237,.32);--foot-bg:rgba(255,255,255,.7);--surface:#fff}
+.site-nav{position:sticky;top:0;z-index:100;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:20px;padding:18px 48px;border:0;min-height:80px;box-sizing:border-box}
 .site-nav::before{content:"";position:absolute;inset:0;background:var(--nav-bg);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-bottom:1px solid var(--bd2);z-index:-1}
 .site-nav .logo,.sf-brand .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .site-nav .logo img,.sf-brand .logo img{display:block;width:40px;height:40px}
 .logo-name{font:900 .95rem Unbounded,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--fg)}
 .logo-name span{color:var(--pm)}
 .site-nav .nav-mid{display:flex;gap:30px}
-.site-nav .nav-mid a{font:400 .62rem 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(12,12,12,.58);text-decoration:none}
+.site-nav .nav-mid a{font:400 .62rem 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--fd);text-decoration:none}
 .site-nav .nav-mid a:hover,.site-nav .nav-mid a[aria-current]{color:var(--fg)}
 .site-nav .nav-mid a[aria-current]{border-bottom:2px solid var(--pm);padding-bottom:3px}
 .site-nav .nav-cta{display:flex;align-items:center;gap:14px}
@@ -34,22 +34,37 @@ CSS = '''/* site chrome: the same header and footer as the home page */
 .mobile-menu.open{opacity:1;pointer-events:all}
 .mobile-menu a{font:700 1.1rem Unbounded,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--fg);text-decoration:none}
 .mobile-menu a.btn-main{color:#fff;font-size:.8rem}
-@media (max-width:1000px){.site-nav{padding:14px 22px}.site-nav .nav-mid,.site-nav .nav-cta .btn-main{display:none}.hamburger{display:flex}}
+@media (max-width:1000px){.site-nav{padding:14px 22px;min-height:72px}.site-nav .nav-cta{gap:10px}.site-nav .nav-mid,.site-nav .nav-cta .btn-main{display:none}.hamburger{display:flex}}
 @media (max-width:400px){.site-nav{padding:12px 14px}.site-nav .logo-name{display:none}}
-.site-foot{text-align:left;color:var(--fg);margin-top:40px;border-top:1px solid var(--bd2);background:rgba(255,255,255,.7);padding:48px 48px 26px;font-size:.88rem}
+.site-foot{text-align:left;color:var(--fg);margin-top:40px;border-top:1px solid var(--bd2);background:var(--foot-bg);padding:48px 48px 26px;font-size:.88rem}
 .sf-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:36px}
 .sf-brand p{margin:14px 0 0;color:var(--fd);font-size:.84rem;line-height:1.6;max-width:300px}
 .sf-grid h4{margin:0 0 14px;font:700 .62rem 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--pm)}
 .sf-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .sf-grid a{color:var(--fg);text-decoration:none;font-size:.84rem}.sf-grid a:hover{color:var(--pm);text-decoration:underline}
-.sf-bottom{max-width:1180px;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--bd2);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font:400 .56rem 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(12,12,12,.55)}
+.sf-bottom{max-width:1180px;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--bd2);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font:400 .56rem 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--fd)}
 .sf-bottom a{color:inherit}
 @media (max-width:900px){.site-foot{padding:36px 22px 22px}.sf-grid{grid-template-columns:1fr 1fr}.sf-brand{grid-column:1/-1}}
 @media (max-width:520px){.sf-grid{gap:26px 18px}.sf-grid a{font-size:.8rem}}
+.sf-social{margin-top:10px!important;display:grid;gap:6px}.sf-brand .sf-social a{color:var(--pm)}
+.theme-toggle{display:flex;align-items:center;background:var(--card);border:1px solid var(--b);border-radius:100px;padding:4px;gap:2px;cursor:pointer}
+.theme-toggle:hover{border-color:var(--p)}
+.tt-btn{width:32px;height:28px;border-radius:100px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--fd);cursor:pointer;padding:0}
+html[data-theme=light] .tt-btn[data-t=light],html[data-theme=dark] .tt-btn[data-t=dark]{background:var(--p);color:#fff}
+html[data-theme=dark]{color-scheme:dark;--nav-bg:rgba(5,5,10,.6);--bd2:rgba(240,235,224,.08);--foot-bg:rgba(255,255,255,.03);--surface:rgba(255,255,255,.06);--bg:#05050a;--card:rgba(255,255,255,.045);--fg:#F0EBE0;--fd:rgba(240,235,224,.7);--b:rgba(240,235,224,.13);--p:#8b5cf6;--pm:#a78bfa;--l:#bde045;--ol:#bde045}
+html[data-theme=dark] body{background:radial-gradient(900px 620px at 88% -6%,rgba(124,58,237,.22),transparent 62%),radial-gradient(820px 620px at -6% 38%,rgba(189,224,69,.07),transparent 62%),var(--bg);background-attachment:fixed}
+html[data-theme=dark] .btn,html[data-theme=dark] .links a{background:var(--surface);color:var(--fg);box-shadow:none}
+html[data-theme=dark] .btn.main{background:linear-gradient(135deg,#7c3aed,#5d3a9b);color:#fff}
+html[data-theme=dark] .sub,html[data-theme=dark] .faq details,html[data-theme=dark] table,html[data-theme=dark] ol.rep li,html[data-theme=dark] .facts li,html[data-theme=dark] .card{box-shadow:none}
+html[data-theme=dark] h2::before{box-shadow:0 0 0 6px rgba(167,139,250,.18)}
+html[data-theme=dark] .hero img{box-shadow:0 30px 70px rgba(0,0,0,.6)}
+html[data-theme=dark] .site-nav .nav-mid a:hover,html[data-theme=dark] .site-nav .nav-mid a[aria-current]{color:var(--fg)}
 @media print{.site-nav,.mobile-menu,.site-foot{display:none}}
 '''
 
-SCRIPT = r'''<script>(function(){var b=document.getElementById('hb'),m=document.getElementById('mm');if(!b)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.classList.toggle('active',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});})();</script>'''
+HEADJS = '<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("classconnect-theme")==="dark"?"dark":"light")}catch(e){}</script>'
+TOGGLE = '<div class="theme-toggle" id="tt" role="button" tabindex="0" aria-label="Toggle dark/light theme" title="Toggle theme"><button class="tt-btn" data-t="dark" aria-label="Dark mode"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><button class="tt-btn" data-t="light" aria-label="Light mode"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg></button></div>'
+SCRIPT = r'''<script>(function(){var t=document.getElementById('tt');if(t){var set=function(v){document.documentElement.setAttribute('data-theme',v);try{localStorage.setItem('classconnect-theme',v)}catch(e){}};t.addEventListener('click',function(e){var b=e.target.closest('.tt-btn');set(b?b.getAttribute('data-t'):(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'))})}})();</script><script>(function(){var b=document.getElementById('hb'),m=document.getElementById('mm');if(!b)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.classList.toggle('active',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});})();</script>'''
 
 def _logo():
     return '<a class="logo" href="/"><img src="/assets/logo.svg" alt="" width="40" height="40"><span class="logo-name">Class<span>Connect</span></span></a>'
@@ -63,7 +78,7 @@ def header(here=''):
 <header class="site-nav">
   {_logo()}
   <nav class="nav-mid" aria-label="Main">{mid}</nav>
-  <div class="nav-cta"><a class="btn-main" href="{DEMO}">Request Demo →</a><button class="hamburger" id="hb" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+  <div class="nav-cta"><a class="btn-main" href="{DEMO}">Request Demo →</a>{TOGGLE}<button class="hamburger" id="hb" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </header>
 <div class="mobile-menu" id="mm">{menu}<a class="btn-main" href="{DEMO}">Request Demo →</a></div>
 {SCRIPT}
@@ -74,7 +89,7 @@ def footer():
     return f'''<!--site:footer-->
 <footer class="site-foot">
   <div class="sf-grid">
-    <div class="sf-brand">{_logo()}<p>Software for coaching and tuition classes, and free Maharashtra Board question banks for Class 10 and Class 12 Science. Built in Mumbai.</p><p>WhatsApp or call <a href="tel:+918451826909">8451826909</a><br><a href="mailto:classconnectsupport@gmail.com">classconnectsupport@gmail.com</a></p><p class="sf-social"><a href="https://www.instagram.com/classconnects/" rel="me noopener" target="_blank">Instagram @classconnects</a> · <a href="https://www.youtube.com/@classconnects" rel="me noopener" target="_blank">YouTube @classconnects</a></p></div>
+    <div class="sf-brand">{_logo()}<p>Software for coaching and tuition classes, and free Maharashtra Board question banks for Class 10 and Class 12 Science. Built in Mumbai.</p><p>WhatsApp or call <a href="tel:+918451826909">8451826909</a><br><a href="mailto:classconnectsupport@gmail.com">classconnectsupport@gmail.com</a></p><p class="sf-social"><a href="https://www.instagram.com/classconnects/" rel="me noopener" target="_blank">Instagram @classconnects</a><a href="https://www.youtube.com/@classconnects" rel="me noopener" target="_blank">YouTube @classconnects</a></p></div>
     {col('Software', [('/coaching-class-management-software', 'Coaching software'), ('/#features', 'Features'), ('/#how', 'How it works'), ('/#platform', 'Portals'), ('/#faq', 'FAQ'), (DEMO, 'Request a demo')])}
     {col('Free solutions', [('/solutions', 'All solutions'), ('/10th-maharashtra-board-pyq-book', 'Class 10 PYQ Book'), ('/12th-science-maharashtra-board-pyq-book', 'Class 12 Science PYQ Book'), ('https://tuitionhub.vercel.app/', 'Tuition Hub, Marol')])}
     {col('Class 10 PYQ', [(f'/solutions/{s}-class-10-pyq-2027', n) for s, n in S10])}
@@ -97,6 +112,8 @@ def patch_page(path, rel):
     s = re.sub(r'^header\.top\{[^\n]*\n|^\.pill[^\n]*\n|^@media\(max-width:560px\)\{header\.top[^\n]*\n|^footer \.fl[^\n]*\n|^footer\{background:[^\n]*\n', '', s, flags=re.M)
     s = re.sub(r'/\* site chrome.*?@media print\{[^\n]*\}\n', '', s, flags=re.S)
     s = s.replace('</style>', CSS + '</style>', 1)
+    s = re.sub(r'<!--theme-->.*?<!--/theme-->', '', s, flags=re.S)
+    s = s.replace('<head>', '<head>\n<!--theme-->' + HEADJS + '<!--/theme-->', 1)
     s = s.replace('family=Unbounded:wght@700;900&family=Inter', 'family=Unbounded:wght@700;900&family=Space+Mono:wght@400;700&family=Inter') if 'Space+Mono' not in s else s
     # 2. markup
     h = header(here_of(rel)); f = footer()
