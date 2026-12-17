@@ -6,6 +6,7 @@ import Landing from './pages/Landing.jsx'
 import Solutions from './pages/Solutions.jsx'
 import ViewSolution from './pages/ViewSolution.jsx'
 import Admin from './pages/Admin.jsx'
+import WhatsAppButton from './components/WhatsAppButton.jsx'
 
 // Scrolls to top on route change, but honors in-page #anchors.
 function ScrollManager() {
@@ -21,10 +22,12 @@ function ScrollManager() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
   return (
     <ThemeProvider>
       <Cursor />
       <ScrollManager />
+      {pathname !== '/admin' && <WhatsAppButton />}
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/solutions" element={<Solutions />} />

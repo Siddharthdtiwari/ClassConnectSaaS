@@ -2162,3 +2162,25 @@ footer.site-foot {
   .nav-mid, .nav-cta .btn-main, .nav-cta .btn-out { display: none; }
   .hamburger { display: flex; }
 }
+
+/* free PYQ books section on the home page */
+.free-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 44px; text-align: left; }
+.free-card { display: block; background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; text-decoration: none; color: var(--fg); box-shadow: var(--shadow); transition: transform .25s, border-color .25s; }
+.free-card:hover { transform: translateY(-4px); border-color: var(--purple); }
+.free-card img { display: block; width: 100%; height: auto; }
+.free-body { padding: 22px 26px 26px; }
+.free-kicker { font: 700 .62rem 'Space Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--purple-text); }
+.free-body h3 { margin: 8px 0 6px; font: 900 1.25rem Unbounded, sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+.free-body p { margin: 0 0 16px; color: var(--fg-dim); font-size: .92rem; }
+.free-cta { display: inline-block; padding: 11px 20px; border-radius: 12px; background: linear-gradient(180deg, #7c3aed 0%, #5d3a9b 100%); color: #fff; font: 700 .62rem Unbounded, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.free-more { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px 34px; justify-content: center; font-size: .92rem; color: var(--fg-dim); }
+.free-more a { color: var(--purple-text); }
+@media (max-width: 760px) { .free-grid { grid-template-columns: 1fr; } }
+
+/* floating WhatsApp button (same on the static pages) */
+.wa-float { position: fixed; right: 28px; bottom: 28px; z-index: 120; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px 0 16px; border-radius: 999px; background: #25D366; color: #fff; text-decoration: none; box-shadow: 0 10px 30px rgba(37, 211, 102, .4); font: 700 .8rem Inter, sans-serif; }
+.wa-float:hover { filter: brightness(1.06); transform: translateY(-2px); }
+.wa-label { white-space: nowrap; }
+.back-to-top { bottom: 100px !important; right: 36px !important; }
+@media (max-width: 640px) { .wa-float { right: 16px; bottom: 16px; width: 56px; padding: 0; justify-content: center; } .wa-label { display: none; } .back-to-top { right: 20px !important; bottom: 84px !important; } }
+@media print { .wa-float { display: none !important; } }

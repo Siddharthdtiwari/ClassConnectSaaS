@@ -296,20 +296,58 @@ export default function Landing() {
 
         {/* ═══ FREE SOLUTIONS ═══ */}
         <section className="base-section problem-section" id="free-solutions">
-          <div className="base-bg-text">SOLUTIONS</div>
+          <div className="base-bg-text">FREE</div>
           <div className="base-glow"></div>
-          <div className="base-content" style={{ maxWidth: 800, margin: '0 auto' }}>
-            <div className="section-number">06 — Free Solutions</div>
+          <div className="base-content" style={{ maxWidth: 1100, margin: '0 auto' }}>
+            <div className="section-number">06 — Free resources</div>
             <h2 className="base-title">
-              <span className="stroke">Verified</span><br />
-              <span className="purple">Textbook Solutions</span>
+              <span className="stroke">Free for</span><br />
+              <span className="purple">students</span>
             </h2>
-            <p className="base-sub">Access completely free, high-quality textbook solutions for Maharashtra State Board 5th to 10th standard. Stop struggling with tricky questions and start learning with clarity.</p>
+            <p className="base-sub">Past board question books and textbook solutions for Maharashtra Board students, free as PDFs. Teachers can share them with a class, and parents can print them. Running a class yourself? The software is below.</p>
 
-            <div style={{ marginTop: 48, textAlign: 'center' }}>
-              <a href="/solutions" className="btn-main" style={{ padding: '15px 30px', fontSize: '1rem' }}>Explore Free Solutions →</a>
-              <p style={{ marginTop: 20 }}><a href="/10th-maharashtra-board-pyq-book">Download the free 10th Maharashtra Board PYQ Book 2027 (PDF)</a></p>
-              <p style={{ marginTop: 10 }}><a href="/12th-science-maharashtra-board-pyq-book">Download the free 12th Science Maharashtra Board PYQ Book 2027 (PDF)</a></p>
+            <div className="free-grid">
+              <a className="free-card" href="/10th-maharashtra-board-pyq-book">
+                <img src="/books/og/pyq-book.jpg" alt="Class 10 Maharashtra Board PYQ Book 2027" width="1200" height="630" loading="lazy" />
+                <div className="free-body">
+                  <div className="free-kicker">Class 10 · SSC · March 2027</div>
+                  <h3>10th PYQ Book</h3>
+                  <p>3,039 board questions · 9 subjects · English medium</p>
+                  <span className="free-cta">Download free PDF →</span>
+                </div>
+              </a>
+              <a className="free-card" href="/12th-science-maharashtra-board-pyq-book">
+                <img src="/books/og/12th-pyq-book.jpg" alt="Class 12 Science Maharashtra Board PYQ Book 2027" width="1200" height="630" loading="lazy" />
+                <div className="free-body">
+                  <div className="free-kicker">Class 12 Science · HSC · March 2027</div>
+                  <h3>12th Science PYQ Book</h3>
+                  <p>3,738 board questions · 11 subjects · English medium</p>
+                  <span className="free-cta">Download free PDF →</span>
+                </div>
+              </a>
+              <a className="free-card" href="/solutions">
+                <img src="/books/og/card-textbook.jpg" alt="Free Maharashtra Board textbook solutions, Class 5 to 10" width="1200" height="630" loading="lazy" />
+                <div className="free-body">
+                  <div className="free-kicker">Class 5 to 10 · Maharashtra Board</div>
+                  <h3>Textbook Solutions</h3>
+                  <p>Chapter-wise solutions by class and subject, free to download</p>
+                  <span className="free-cta">Browse solutions →</span>
+                </div>
+              </a>
+              <a className="free-card" href="/coaching-class-management-software">
+                <img src="/books/og/card-software.jpg" alt="ClassConnect coaching class management software" width="1200" height="630" loading="lazy" />
+                <div className="free-body">
+                  <div className="free-kicker">For coaching and tuition classes</div>
+                  <h3>ClassConnect Software</h3>
+                  <p>Attendance, fees, tests and a parent portal in one place</p>
+                  <span className="free-cta">See the software →</span>
+                </div>
+              </a>
+            </div>
+
+            <div className="free-more">
+              <a href="/solutions">All free solutions and subject PDFs →</a>
+              <a href="/#contact">Request a demo of the software →</a>
             </div>
           </div>
         </section>
