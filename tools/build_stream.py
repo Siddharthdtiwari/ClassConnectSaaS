@@ -187,10 +187,10 @@ def book_page():
         unit = 'sections' if s['slug'] in ('english', 'hindi', 'marathi') else 'chapters'
         lst = ''.join(f'<li>{E(c["name"])}</li>' for c in s['chapters'])
         cards += f'''    <article class="sub" id="{s['slug']}">
-      <h3>{E(TITLE[s['slug']])} PYQ <span>{E(s['line'])}</span></h3>
-      <p>{s['questions']} board questions from {len(s['papers'])} papers · book pages {s['bookStart']}–{s['bookEnd']}</p>
+      <h3>{E(TITLE[s['slug']])}{('' if s['line'] == TITLE[s['slug']] else ' <span>' + E(s['line']) + '</span>')}</h3>
+      <p class="meta"><span><b>{s['questions']}</b>questions</span><span><b>{len(s['papers'])}</b>papers</span><span><b>{s['bookStart']}–{s['bookEnd']}</b>book pages</span></p>
       <details><summary>{len(s['chapters'])} {unit} covered</summary><ol lang="{s['lang']}">{lst}</ol></details>
-      <div class="row"><a href="{BOOK_PDF}#page={s['bookStart']}">Open in full book</a><a href="{surl(s)}">{E(TITLE[s['slug']])} questions by {unit[:-1]}</a></div>
+      <div class="row"><a class="go" href="{surl(s)}">Questions by {unit[:-1]} →</a><a href="{BOOK_PDF}#page={s['bookStart']}">Open in full book</a></div>
     </article>
 '''
     other_links = ''.join(f'<a href="{v["book_url"]}">Class 12 {v["Label"]} book</a>' for k, v in OTHERS)

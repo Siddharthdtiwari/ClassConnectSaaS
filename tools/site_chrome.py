@@ -9,7 +9,7 @@ S10 = [('marathi', 'Marathi'), ('english', 'English'), ('hindi', 'Hindi'), ('mat
        ('science-and-technology-part-i', 'Science 1'), ('science-and-technology-part-ii', 'Science 2'), ('history-and-political-science', 'History'), ('geography', 'Geography')]
 S12 = [('physics', 'Physics'), ('chemistry', 'Chemistry'), ('mathematics-and-statistics', 'Maths and Statistics'), ('biology', 'Biology'), ('computer-science-paper-i', 'Computer Science I'),
        ('computer-science-paper-ii', 'Computer Science II'), ('electronics-paper-i', 'Electronics I'), ('electronics-paper-ii', 'Electronics II'), ('english', 'English'), ('hindi', 'Hindi'), ('marathi', 'Marathi')]
-NAV = [('/#features', 'Features'), ('/coaching-class-management-software', 'Software'), ('/solutions', 'Solutions'), ('/10th-maharashtra-board-pyq-book', 'Class 10 PYQ'), ('/12th-science-maharashtra-board-pyq-book', 'Class 12 PYQ')]
+NAV = [('/#features', 'Features'), ('/coaching-class-management-software', 'Software'), ('/solutions', 'Solutions'), ('/10th-maharashtra-board-pyq-book', 'Class 10 PYQ'), ('/12th-maharashtra-board-pyq-book', 'Class 12 PYQ')]
 DEMO = '/coaching-class-management-software#demo'
 
 CSS = '''/* site chrome: the same header and footer as the home page */
@@ -104,6 +104,16 @@ th.num{white-space:normal}
 @media (max-width:56em){.sf-top{grid-template-columns:1fr 1fr}.sf-brand{grid-column:1/-1}}
 @media (max-width:30em){.sf-top{gap:2rem 1.25rem}.sf-top>:last-child{grid-column:1/-1}}
 @media (max-width:30em){.sf-note,.sf-base{padding-right:3.5rem}}
+/* subject cards */
+.sub{display:flex;flex-direction:column;gap:.7rem;padding:1.25rem!important}
+.sub h3{margin:0!important;font-size:1.25rem!important;line-height:1.25}
+.sub h3 span{display:block;margin-top:.15rem;font:400 .9375rem Inter,sans-serif;color:var(--fd)}
+.sub .meta{margin:0!important;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:.2rem 1.1rem;color:var(--fd);font-size:.9375rem;line-height:1.3;padding:.7rem 0;border-block:1px solid var(--bd2)}.sub .meta span{display:flex;flex-direction:column;white-space:nowrap}.sub .meta b{color:var(--fg);font-weight:700;font-size:1.1rem}
+.sub details{margin:0}.sub summary{cursor:pointer;font-weight:600;font-size:.9375rem;padding:.35rem 0}
+.sub .row{margin-top:auto!important;padding-top:.5rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center}
+.sub .row a.go{display:inline-block;padding:.55rem 1rem;border-radius:2rem;background:var(--pm);color:#fff;text-decoration:none;font-weight:600}
+.sub .row a.go:hover{filter:brightness(1.12)}
+.sub .row a:not(.go){color:var(--pm)}
 @media print{.site-nav,.mobile-menu,.site-foot{display:none}}
 '''
 

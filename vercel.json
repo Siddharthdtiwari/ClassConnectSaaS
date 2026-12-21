@@ -20,6 +20,7 @@
       "src": "/coaching-class-management-software",
       "dest": "/ebook/software.html"
     },
+    { "src": "/12th-maharashtra-board-pyq-book", "dest": "/ebook/12th.html" },
     { "src": "/privacy", "dest": "/ebook/privacy.html" },
     { "src": "/terms", "dest": "/ebook/terms.html" },
     {

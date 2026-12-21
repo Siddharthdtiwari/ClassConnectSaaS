@@ -71,7 +71,7 @@ export default function Nav({ variant = 'landing' }) {
       <a href="/coaching-class-management-software" onClick={close}>Software</a>
       <Link to="/solutions" onClick={close}>Solutions</Link>
       <a href="/10th-maharashtra-board-pyq-book" onClick={close}>Class 10 PYQ</a>
-      <a href="/12th-science-maharashtra-board-pyq-book" onClick={close}>Class 12 PYQ</a>
+      <a href="/12th-maharashtra-board-pyq-book" onClick={close}>Class 12 PYQ</a>
     </>
   )
 

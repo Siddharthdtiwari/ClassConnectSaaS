@@ -295,6 +295,7 @@ async function renderAppShell(res, solution, page) {
 }
 
 app.get('/coaching-class-management-software', (req, res) => res.sendFile(path.join(__dirname, 'ebook', 'software.html')));
+app.get('/12th-maharashtra-board-pyq-book', (req, res) => res.sendFile(path.join(__dirname, 'ebook', '12th.html')));
 app.get('/privacy', (req, res) => res.sendFile(path.join(__dirname, 'ebook', 'privacy.html')));
 app.get('/terms', (req, res) => res.sendFile(path.join(__dirname, 'ebook', 'terms.html')));
 
@@ -351,6 +352,7 @@ app.get('/sitemap.xml', async (req, res) => {
     const solutions = await Solution.find({ isActive: true, slug: { $nin: [null, ''] } }).select('slug updatedAt');
     const staticUrls = [
       { loc: `${SITE_URL}/coaching-class-management-software`, lastmod: '2026-12-06', changefreq: 'monthly', priority: '0.9' },
+      { loc: `${SITE_URL}/12th-maharashtra-board-pyq-book`, lastmod: '2026-12-21', changefreq: 'monthly', priority: '0.8' },
       { loc: `${SITE_URL}/privacy`, lastmod: '2026-12-21', changefreq: 'yearly', priority: '0.3' },
       { loc: `${SITE_URL}/terms`, lastmod: '2026-12-21', changefreq: 'yearly', priority: '0.3' },
       { loc: `${SITE_URL}/10th-maharashtra-board-pyq-book`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '0.9' },
