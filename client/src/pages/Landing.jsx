@@ -12,9 +12,21 @@ const FAQS = [
 ]
 
 const MARQUEE = [
-  ['🏆', 'Best Mini\nProject'], ['1 Day', 'Or Less\nSetup'], ['24/7', 'Parent\nVisibility'], ['100%', 'Fee\nTransparency'],
-  ['Live', 'Real-Time\nAnalytics'], ['₹0', 'Hidden\nCharges'], ['Roles', 'Admin &\nTeacher'],
+  ['1 Day', 'Or Less\nSetup'], ['Own', 'Portal For\nEach Class'], ['Parents', 'See Fees\n& Marks'], ['PDF', 'Fee\nReceipts'],
+  ['Tests', 'Ranks &\nLeaderboards'], ['Roles', 'Admin &\nTeacher'],
 ]
+
+// Giant faint word behind a section. Drawn as SVG text stretched to an exact width, so it always fits inside the section
+// (never cut off at either end) whatever the screen size or font loading does.
+function BgWord({ children }) {
+  const n = String(children).length
+  const w = n * 175
+  return (
+    <svg className="base-bg-text" viewBox={`0 0 ${w + 40} 230`} style={{ width: `min(94%, ${n * 13}vw)` }} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <text x={(w + 40) / 2} y="190" fontSize="200" textAnchor="middle" textLength={w} lengthAdjust="spacingAndGlyphs">{children}</text>
+    </svg>
+  )
+}
 
 function MarqueeItems() {
   return MARQUEE.map(([num, label], i) => (
@@ -41,7 +53,7 @@ export default function Landing() {
       })
     }, { threshold: 0.08 })
     document.querySelectorAll('.section-h,.section-p,.feat-card,.int-step,.how-card,.platform-card,.trust-card,.testi-card,.narrative-content,.faq-item').forEach(el => {
-      el.style.cssText += 'opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease'
+      el.style.cssText += 'opacity:0;transform:translateY(1.75rem);transition:opacity .8s ease,transform .8s ease'
       io.observe(el)
     })
     const stagger = (sel, step) => document.querySelectorAll(sel).forEach((el, i) => { el.style.transitionDelay = (i * step) + 's' })
@@ -106,10 +118,10 @@ export default function Landing() {
                 <span>Standard</span> <span className="accent">For</span><br />
                 <span className="lime">Coaching.</span>
               </h1>
-              <p className="hero-sub">ClassConnect is coaching class management software from Mumbai. Handle attendance, fees, tests and parent access in one place, and stop juggling spreadsheets.</p>
-              <div className="hero-cta" style={{ marginTop: 36 }}>
+              <p className="hero-sub">ClassConnect is coaching class management software from Mumbai. Your class gets its own branded website and portal, with separate logins for owner, teachers and students, like TUITION HUB in Marol. Handle attendance, fees, tests and parent access in one place, and stop juggling spreadsheets.</p>
+              <div className="hero-cta" style={{ marginTop: '2.25rem' }}>
                 <a href="#contact" className="btn-main">Request Your Demo →</a>
-                <a href="#features" className="btn-out">Explore Features</a>
+                <a href="https://tuitionhub.vercel.app" className="btn-out" target="_blank" rel="noopener noreferrer">See a live institute portal ↗</a>
               </div>
             </div>
             <div className="hero-right">
@@ -119,14 +131,13 @@ export default function Landing() {
               </div>
             </div>
           </div>
-          <div className="scroll-label">Scroll to explore</div>
         </section>
 
         {/* ═══ MARQUEE ═══ */}
         <div className="marquee-section">
           <div className="marquee-track">
             <MarqueeItems />
-            <MarqueeItems />
+            <div style={{ display: 'contents' }} aria-hidden="true"><MarqueeItems /></div>
           </div>
         </div>
 
@@ -148,9 +159,9 @@ export default function Landing() {
 
         {/* ═══ THE PROBLEM / SOLUTION ═══ */}
         <section className="base-section problem-section">
-          <div className="base-bg-text">PROBLEM</div>
+          <BgWord>PROBLEM</BgWord>
           <div className="base-glow"></div>
-          <div className="base-content" style={{ maxWidth: 800, margin: '0 auto' }}>
+          <div className="base-content" style={{ maxWidth: '50rem', margin: '0 auto' }}>
             <div className="section-number">01 — The Old Way</div>
             <h2 className="base-title" style={{ fontSize: 'clamp(2.5rem, 6vw, 6rem)' }}>
               <span className="stroke">Exhausting &</span><br />
@@ -158,7 +169,7 @@ export default function Landing() {
             </h2>
             <p className="base-sub">Scattered spreadsheets, endless WhatsApp messages, chasing down fee payments manually, and compiling test results by hand. It's draining your energy and limiting your growth.</p>
 
-            <div style={{ margin: '80px 0' }}></div>
+            <div style={{ margin: '5rem 0' }}></div>
 
             <div className="section-number">02 — The New Standard</div>
             <h2 className="base-title" style={{ fontSize: 'clamp(2.5rem, 6vw, 6rem)' }}>
@@ -171,7 +182,7 @@ export default function Landing() {
 
         {/* ═══ FEATURES ═══ */}
         <section className="base-section features-section" id="features">
-          <div className="base-bg-text">FEATURES</div>
+          <BgWord>FEATURES</BgWord>
           <div className="base-glow"></div>
           <div className="base-content">
             <div className="section-number">03 — Core Arsenal</div>
@@ -181,7 +192,7 @@ export default function Landing() {
             </h2>
             <p className="base-sub">ClassConnect replaces manual follow-ups with one authoritative system — built for institutes that refuse to settle for average.</p>
 
-            <div className="features-grid" style={{ maxWidth: 1400, margin: '0 auto', textAlign: 'left' }}>
+            <div className="features-grid" style={{ maxWidth: '87.5rem', margin: '0 auto', textAlign: 'left' }}>
               {[
                 ['📊', 'Smart Dashboard', 'Centralized control. See your entire batch performance, fee status, and scheduling at a single commanding glance.', 'purple'],
                 ['📝', 'Test Management', 'High-fidelity results. Publish scores instantly and track progress trends with surgical accuracy.', 'lime'],
@@ -203,7 +214,7 @@ export default function Landing() {
 
         {/* ═══ HOW IT WORKS ═══ */}
         <section className="base-section how-section" id="how">
-          <div className="base-bg-text">ONE DAY</div>
+          <BgWord>ONE DAY</BgWord>
           <div className="base-glow"></div>
           <div className="base-content">
             <div className="section-number">04 — Deployment</div>
@@ -213,7 +224,7 @@ export default function Landing() {
             </h2>
             <p className="base-sub">No complex setup. No IT team required. Four steps from onboarding to full operational control.</p>
 
-            <div className="how-grid" style={{ maxWidth: 1400, margin: '0 auto', textAlign: 'left' }}>
+            <div className="how-grid" style={{ maxWidth: '87.5rem', margin: '0 auto', textAlign: 'left' }}>
               {[
                 ['01', '🏫', 'Onboard', 'Bulk-upload your students and institute structure. Define batches, subjects, and fee schedules in one session.', 'rgba(124,58,237,.12)'],
                 ['02', '🔗', 'Integrate', 'Sync your tests and attendance workflow. Students get clean dashboards. Parents get immediate visibility.', 'rgba(189,224,69,.12)'],
@@ -233,7 +244,7 @@ export default function Landing() {
 
         {/* ═══ PLATFORM PORTALS ═══ */}
         <section className="base-section platform-section" id="platform">
-          <div className="base-bg-text">PORTALS</div>
+          <BgWord>PORTALS</BgWord>
           <div className="base-glow"></div>
           <div className="base-content">
             <div className="section-number">05 — Platform Access</div>
@@ -243,7 +254,7 @@ export default function Landing() {
             </h2>
             <p className="base-sub">Teachers command, students perform, parents stay informed. Three dedicated portals built for the people who matter most.</p>
 
-            <div className="platform-grid" style={{ maxWidth: 1400, margin: '0 auto', textAlign: 'left' }}>
+            <div className="platform-grid" style={{ maxWidth: '87.5rem', margin: '0 auto', textAlign: 'left' }}>
               <div className="platform-card">
                 <div className="platform-card-glow"></div>
                 <div className="platform-role">For Teachers</div>
@@ -257,7 +268,7 @@ export default function Landing() {
                   <div className="pf-item">Monitor fee collection & dues</div>
                   <div className="pf-item">View performance analytics per student</div>
                 </div>
-                <a href="#contact" className="platform-cta btn-main">Get Teacher Access →</a>
+                <a href="#contact" className="platform-cta btn-main">Teacher portal demo →</a>
               </div>
 
               <div className="platform-card">
@@ -273,7 +284,7 @@ export default function Landing() {
                   <div className="pf-item lime-dot">Track fee payment history</div>
                   <div className="pf-item lime-dot">Live leaderboard — see where you stand</div>
                 </div>
-                <a href="#contact" className="platform-cta btn-lime">Get Student Access →</a>
+                <a href="#contact" className="platform-cta btn-lime">Student portal demo →</a>
               </div>
 
               <div className="platform-card">
@@ -288,7 +299,7 @@ export default function Landing() {
                   <div className="pf-item">Fee dues & payment reminders</div>
                   <div className="pf-item">Test performance in the portal</div>
                 </div>
-                <a href="#contact" className="platform-cta btn-out" style={{ textAlign: 'center' }}>Access via Student Login →</a>
+                <a href="#contact" className="platform-cta btn-out" style={{ textAlign: 'center' }}>Parent view demo →</a>
               </div>
             </div>
           </div>
@@ -296,15 +307,15 @@ export default function Landing() {
 
         {/* ═══ FREE SOLUTIONS ═══ */}
         <section className="base-section problem-section" id="free-solutions">
-          <div className="base-bg-text">FREE</div>
+          <BgWord>FREE</BgWord>
           <div className="base-glow"></div>
-          <div className="base-content" style={{ maxWidth: 1100, margin: '0 auto' }}>
+          <div className="base-content" style={{ maxWidth: '68.75rem', margin: '0 auto' }}>
             <div className="section-number">06 — Free resources</div>
             <h2 className="base-title">
               <span className="stroke">Free for</span><br />
               <span className="purple">students</span>
             </h2>
-            <p className="base-sub">Past board question books and textbook solutions for Maharashtra Board students, free as PDFs. Teachers can share them with a class, and parents can print them. Running a class yourself? The software is below.</p>
+            <p className="base-sub">Past board question books for Class 10 and Class 12 (Science, Commerce and Arts) and textbook solutions for Maharashtra Board students, free as PDFs. Teachers can share them with a class, and parents can print them. Running a class yourself? The software is below.</p>
 
             <div className="free-grid">
               <a className="free-card" href="/10th-maharashtra-board-pyq-book">
@@ -325,10 +336,28 @@ export default function Landing() {
                   <span className="free-cta">Download free PDF →</span>
                 </div>
               </a>
-              <a className="free-card" href="/solutions">
-                <img src="/books/og/card-textbook.jpg" alt="Free Maharashtra Board textbook solutions, Class 5 to 10" width="1200" height="630" loading="lazy" />
+              <a className="free-card" href="/12th-commerce-maharashtra-board-pyq-book">
+                <img src="/books/og/12th-commerce-pyq-book.jpg" alt="Class 12 Commerce Maharashtra Board PYQ Book 2027" width="1200" height="630" loading="lazy" />
                 <div className="free-body">
-                  <div className="free-kicker">Class 5 to 10 · Maharashtra Board</div>
+                  <div className="free-kicker">Class 12 Commerce · HSC · March 2027</div>
+                  <h3>12th Commerce PYQ Book</h3>
+                  <p>2,411 board questions · 8 subjects · English medium</p>
+                  <span className="free-cta">Download free PDF →</span>
+                </div>
+              </a>
+              <a className="free-card" href="/12th-arts-maharashtra-board-pyq-book">
+                <img src="/books/og/12th-arts-pyq-book.jpg" alt="Class 12 Arts Maharashtra Board PYQ Book 2027" width="1200" height="630" loading="lazy" />
+                <div className="free-body">
+                  <div className="free-kicker">Class 12 Arts · HSC · March 2027</div>
+                  <h3>12th Arts PYQ Book</h3>
+                  <p>3,218 board questions · 11 subjects · English medium</p>
+                  <span className="free-cta">Download free PDF →</span>
+                </div>
+              </a>
+              <a className="free-card" href="/solutions">
+                <img src="/books/og/card-textbook.jpg" alt="Free Maharashtra Board textbook solutions" width="1200" height="630" loading="lazy" />
+                <div className="free-body">
+                  <div className="free-kicker">Maharashtra Board · Added chapter by chapter</div>
                   <h3>Textbook Solutions</h3>
                   <p>Chapter-wise solutions by class and subject, free to download</p>
                   <span className="free-cta">Browse solutions →</span>
@@ -353,7 +382,7 @@ export default function Landing() {
         </section>
 
         {/* ═══ TRUST STRIP ═══ */}
-        <section className="trust-section" style={{ padding: '60px 48px', borderTop: '1px solid var(--border-dim)', borderBottom: '1px solid var(--border-dim)', background: 'var(--bg-card)' }}>
+        <section className="trust-section" style={{ padding: '3.75rem 3rem', borderTop: '1px solid var(--border-dim)', borderBottom: '1px solid var(--border-dim)', background: 'var(--bg-card)' }}>
           <div className="trust-inner">
             {[
               ['🏆', 'Award', 'Best Mini Project Award, 2025–26, at VPPCOE.', 'rgba(245,200,66,.1)'],
@@ -373,7 +402,7 @@ export default function Landing() {
 
         {/* ═══ FAQ ═══ */}
         <section className="base-section faq-section" id="faq">
-          <div className="base-bg-text">ANSWERS</div>
+          <BgWord>ANSWERS</BgWord>
           <div className="base-glow"></div>
           <div className="base-content">
             <div className="section-number">07 — FAQ</div>
@@ -383,7 +412,7 @@ export default function Landing() {
             </h2>
             <p className="base-sub">Everything you need to know about getting started with ClassConnect.</p>
 
-            <div className="faq-list" style={{ textAlign: 'left', maxWidth: 800, margin: '56px auto 0' }}>
+            <div className="faq-list" style={{ textAlign: 'left', maxWidth: '50rem', margin: '3.5rem auto 0' }}>
               {FAQS.map(([q, a], i) => (
                 <div className={`faq-item${openFaq === i ? ' active' : ''}`} key={i}>
                   <button className="faq-q" aria-expanded={openFaq === i} onClick={() => setOpenFaq(openFaq === i ? -1 : i)}>
@@ -398,7 +427,7 @@ export default function Landing() {
 
         {/* ═══ CTA / CONTACT ═══ */}
         <section className="base-section" id="contact">
-          <div className="base-bg-text">CLASSCONNECT</div>
+          <BgWord>CLASSCONNECT</BgWord>
           <div className="base-glow"></div>
           <div className="base-content">
             <h2 className="base-title">
@@ -408,7 +437,7 @@ export default function Landing() {
             </h2>
             <p className="base-sub">Tell us about your institute and we will tailor a live demo around your batch size, subjects, and workflow.</p>
 
-            <div className="contact-grid" style={{ maxWidth: 1000, margin: '48px auto 0', textAlign: 'left' }}>
+            <div className="contact-grid" style={{ maxWidth: '75rem', margin: '3rem auto 0', textAlign: 'left' }}>
               <div className="contact-card">
                 <h3>Get in Touch</h3>
                 <p>Reach us directly or submit a request and we will respond within one business day with a personalised demo.</p>
@@ -417,39 +446,54 @@ export default function Landing() {
                   <div><span>Email</span>classconnectsupport@gmail.com</div>
                   <div><span>Location</span>Andheri East, Mumbai</div>
                 </div>
-                <div className="contact-award">
-                  <span className="contact-award-icon">🏆</span>
-                  <div className="contact-award-text">
-                    <strong>Best Mini Project Award</strong><br />
-                    VPPCOE, 2025–26
-                  </div>
-                </div>
               </div>
 
-              <form className="contact-card contact-form" onSubmit={submitContact}>
+              <form className="contact-card contact-form" onSubmit={submitContact} noValidate={false}>
+                <p className="form-req"><span aria-hidden="true">*</span> Required</p>
                 <div className="form-row">
                   <div>
-                    <label htmlFor="name" className="sr-only">Full Name</label>
-                    <input className="input" id="name" name="name" placeholder="Full Name" maxLength={200} required />
+                    <label htmlFor="name" className="form-label">Full name <span aria-hidden="true">*</span></label>
+                    <input className="input" id="name" name="name" placeholder="Your name" autoComplete="name" maxLength={200} required />
                   </div>
                   <div>
-                    <label htmlFor="phone" className="sr-only">Phone / WhatsApp</label>
-                    <input className="input" id="phone" name="phone" type="tel" placeholder="Phone / WhatsApp" maxLength={200} required />
+                    <label htmlFor="phone" className="form-label">Phone / WhatsApp <span aria-hidden="true">*</span></label>
+                    <input className="input" id="phone" name="phone" type="tel" inputMode="tel" placeholder="10-digit mobile number" autoComplete="tel" pattern="(\+?91[\s\-]?|0)?[6-9][0-9]{9}" title="Enter a 10-digit mobile number, for example 9876543210" maxLength={20} required />
                   </div>
                 </div>
                 <div className="form-row">
                   <div>
-                    <label htmlFor="email" className="sr-only">Email Address</label>
-                    <input className="input" id="email" type="email" name="email" placeholder="Email Address" maxLength={200} required />
+                    <label htmlFor="email" className="form-label">Email <span aria-hidden="true">*</span></label>
+                    <input className="input" id="email" type="email" name="email" placeholder="you@example.com" autoComplete="email" maxLength={200} required />
                   </div>
                   <div>
-                    <label htmlFor="institute" className="sr-only">Institute Name</label>
-                    <input className="input" id="institute" name="institute" placeholder="Institute Name" maxLength={200} required />
+                    <label htmlFor="institute" className="form-label">Institute name <span aria-hidden="true">*</span></label>
+                    <input className="input" id="institute" name="institute" placeholder="Your coaching class" autoComplete="organization" maxLength={200} required />
                   </div>
                 </div>
-                <button className="btn-main" type="submit" style={{ width: '100%', padding: 15, fontSize: '.7rem' }}>Request Your Demo →</button>
-                <div className="form-status">{contactStatus}</div>
-                <div className="form-note">By submitting, you agree to receive a call or email from ClassConnect. No spam, ever.</div>
+                <div className="form-row">
+                  <div>
+                    <label htmlFor="students" className="form-label">Number of students (optional)</label>
+                    <select className="input" id="students" name="students" defaultValue="">
+                      <option value="">Select</option>
+                      <option>Under 50</option>
+                      <option>50 to 100</option>
+                      <option>100 to 300</option>
+                      <option>Over 300</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="callTime" className="form-label">Best time to call (optional)</label>
+                    <select className="input" id="callTime" name="callTime" defaultValue="">
+                      <option value="">Any time</option>
+                      <option>Morning (9 to 12)</option>
+                      <option>Afternoon (12 to 4)</option>
+                      <option>Evening (4 to 8)</option>
+                    </select>
+                  </div>
+                </div>
+                <button className="btn-main" type="submit" style={{ width: '100%', padding: '0.9375rem', fontSize: '.9375rem' }}>Request Your Demo →</button>
+                <div className="form-status" role="status" aria-live="polite">{contactStatus}</div>
+                <div className="form-note">By submitting, you agree that ClassConnect may call, WhatsApp or email you about your demo. We use these details only for that. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</div>
               </form>
             </div>
           </div>

@@ -6,6 +6,7 @@ import Landing from './pages/Landing.jsx'
 import Solutions from './pages/Solutions.jsx'
 import ViewSolution from './pages/ViewSolution.jsx'
 import Admin from './pages/Admin.jsx'
+import NotFound from './pages/NotFound.jsx'
 import WhatsAppButton from './components/WhatsAppButton.jsx'
 
 // Scrolls to top on route change, but honors in-page #anchors.
@@ -34,8 +35,8 @@ export default function App() {
         <Route path="/solutions/:slug" element={<ViewSolution />} />
         <Route path="/view_solution" element={<ViewSolution />} />
         <Route path="/admin" element={<Admin />} />
-        {/* Unknown paths fall back to the landing page, same as the old site */}
-        <Route path="*" element={<Landing />} />
+        {/* Unknown paths get a real 404 page (the server also sends HTTP 404 + noindex) */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </ThemeProvider>
   )

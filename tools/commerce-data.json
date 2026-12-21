@@ -1,0 +1,842 @@
+{
+ "pages": 260,
+ "total": 2411,
+ "subjects": [
+  {
+   "slug": "book-keeping-and-accountancy",
+   "pdf": "Book-keeping & Accountancy",
+   "name": "Book-keeping and Accountancy",
+   "line": "Book-keeping and Accountancy",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Partnership: Final Accounts",
+     "questions": 61
+    },
+    {
+     "no": 2,
+     "name": "Admission of a Partner",
+     "questions": 7
+    },
+    {
+     "no": 3,
+     "name": "Retirement and Death of a Partner",
+     "questions": 26
+    },
+    {
+     "no": 4,
+     "name": "Dissolution of a Firm",
+     "questions": 14
+    },
+    {
+     "no": 5,
+     "name": "Bills of Exchange",
+     "questions": 26
+    },
+    {
+     "no": 6,
+     "name": "Not-for-Profit Organisations",
+     "questions": 18
+    },
+    {
+     "no": 7,
+     "name": "Company Accounts: Issue of Shares",
+     "questions": 12
+    },
+    {
+     "no": 8,
+     "name": "Computerised Accounting and Other Topics",
+     "questions": 11
+    }
+   ],
+   "questions": 175,
+   "papers": [
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "An asset which can be converted into cash immediately."
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Financial statement includes only Balance Sheet."
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Partnership Agreement in written form."
+    },
+    {
+     "times": 2,
+     "chapter": 5,
+     "q": "Notary Public, Drawer, Drawee, Payee."
+    }
+   ],
+   "pages": 58,
+   "bookStart": 5,
+   "bookEnd": 60,
+   "marks": 80
+  },
+  {
+   "slug": "economics",
+   "pdf": "Economics",
+   "name": "Economics",
+   "line": "Economics",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Introduction to Micro Economics",
+     "questions": 13
+    },
+    {
+     "no": 2,
+     "name": "Utility Analysis",
+     "questions": 22
+    },
+    {
+     "no": 3,
+     "name": "Demand Analysis",
+     "questions": 31
+    },
+    {
+     "no": 4,
+     "name": "Elasticity of Demand",
+     "questions": 23
+    },
+    {
+     "no": 5,
+     "name": "Supply Analysis",
+     "questions": 20
+    },
+    {
+     "no": 6,
+     "name": "Forms of Market",
+     "questions": 31
+    },
+    {
+     "no": 7,
+     "name": "Index Numbers",
+     "questions": 24
+    },
+    {
+     "no": 8,
+     "name": "National Income",
+     "questions": 29
+    },
+    {
+     "no": 9,
+     "name": "Public Finance in India",
+     "questions": 30
+    },
+    {
+     "no": 10,
+     "name": "Money Market in India",
+     "questions": 19
+    },
+    {
+     "no": 11,
+     "name": "Capital Market in India",
+     "questions": 5
+    },
+    {
+     "no": 12,
+     "name": "Foreign Trade of India",
+     "questions": 15
+    }
+   ],
+   "questions": 262,
+   "papers": [
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "Explain any four features of Micro Economics."
+    },
+    {
+     "times": 3,
+     "chapter": 2,
+     "q": "Explain any four features of utility."
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "Perfectly elastic demand and Perfectly inelastic demand"
+    },
+    {
+     "times": 2,
+     "chapter": 7,
+     "q": "Simple Index Number and Weighted Index Number"
+    },
+    {
+     "times": 2,
+     "chapter": 8,
+     "q": "Explain any four features of macro economics."
+    },
+    {
+     "times": 2,
+     "chapter": 8,
+     "q": "Output method : _____ : : Income method : Factor cost method"
+    },
+    {
+     "times": 2,
+     "chapter": 8,
+     "q": "Micro Economics and Macro Economics."
+    },
+    {
+     "times": 2,
+     "chapter": 9,
+     "q": "Internal debt and External debt"
+    }
+   ],
+   "pages": 22,
+   "bookStart": 61,
+   "bookEnd": 80,
+   "marks": 80
+  },
+  {
+   "slug": "organisation-of-commerce-and-management",
+   "pdf": "Organisation of Commerce & Management",
+   "name": "Organisation of Commerce and Management",
+   "line": "Organisation of Commerce and Management",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Principles of Management",
+     "questions": 23
+    },
+    {
+     "no": 2,
+     "name": "Functions of Management",
+     "questions": 30
+    },
+    {
+     "no": 3,
+     "name": "Entrepreneurship Development",
+     "questions": 5
+    },
+    {
+     "no": 4,
+     "name": "Business Services",
+     "questions": 44
+    },
+    {
+     "no": 5,
+     "name": "Emerging Modes of Business",
+     "questions": 25
+    },
+    {
+     "no": 6,
+     "name": "Social Responsibility and Business Ethics",
+     "questions": 25
+    },
+    {
+     "no": 7,
+     "name": "Marketing",
+     "questions": 33
+    },
+    {
+     "no": 8,
+     "name": "Consumer Protection",
+     "questions": 33
+    }
+   ],
+   "questions": 218,
+   "papers": [
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [
+    {
+     "times": 3,
+     "chapter": 2,
+     "q": "Co-operation is not necessary for smooth flow of organizational activities."
+    },
+    {
+     "times": 3,
+     "chapter": 4,
+     "q": "Road transport and Rail transport"
+    },
+    {
+     "times": 3,
+     "chapter": 5,
+     "q": "Debit card, Credit card, Aadhar card, ATM card"
+    },
+    {
+     "times": 3,
+     "chapter": 7,
+     "q": "Explain importance of marketing to the consumers."
+    },
+    {
+     "times": 3,
+     "chapter": 7,
+     "q": "The term ‘market’ is derived from the Latin word ‘Mercatus.’"
+    },
+    {
+     "times": 3,
+     "chapter": 8,
+     "q": "District Commission and State Commission"
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Principle of equity is important."
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Explain any four principles of management of Henry Fayol."
+    }
+   ],
+   "pages": 14,
+   "bookStart": 81,
+   "bookEnd": 92,
+   "marks": 80
+  },
+  {
+   "slug": "secretarial-practice",
+   "pdf": "Secretarial Practice",
+   "name": "Secretarial Practice",
+   "line": "Secretarial Practice",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Financing: Sources and Capital",
+     "questions": 23
+    },
+    {
+     "no": 2,
+     "name": "Shares and Share Capital",
+     "questions": 39
+    },
+    {
+     "no": 3,
+     "name": "Debentures",
+     "questions": 34
+    },
+    {
+     "no": 4,
+     "name": "Public Deposits",
+     "questions": 24
+    },
+    {
+     "no": 5,
+     "name": "Dividend",
+     "questions": 31
+    },
+    {
+     "no": 6,
+     "name": "Depository System",
+     "questions": 22
+    },
+    {
+     "no": 7,
+     "name": "Stock Exchange",
+     "questions": 11
+    },
+    {
+     "no": 8,
+     "name": "Financial Markets",
+     "questions": 23
+    }
+   ],
+   "questions": 207,
+   "papers": [
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [
+    {
+     "times": 3,
+     "chapter": 5,
+     "q": "Write a letter to the member for the payment of dividend through Dividend Warrant."
+    },
+    {
+     "times": 3,
+     "chapter": 8,
+     "q": "FPO refers to offering of shares to the public for the first time."
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Owned Capital and Borrowed Capital"
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Fixed Capital and Working Capital"
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Finance is the management of _____ affairs of the company. (a) monetary (b) marketing (c) production"
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "Transfer of shares due to operation of law."
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "Rights shares and Bonus shares"
+    },
+    {
+     "times": 2,
+     "chapter": 3,
+     "q": "Draft a letter of allotment to debentureholder."
+    }
+   ],
+   "pages": 14,
+   "bookStart": 93,
+   "bookEnd": 104,
+   "marks": 80
+  },
+  {
+   "slug": "mathematics-and-statistics",
+   "pdf": "Maths & Statistics",
+   "name": "Mathematics and Statistics",
+   "line": "Mathematics and Statistics (Commerce)",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Mathematical Logic",
+     "questions": 21
+    },
+    {
+     "no": 2,
+     "name": "Matrices",
+     "questions": 16
+    },
+    {
+     "no": 3,
+     "name": "Differentiation",
+     "questions": 0
+    },
+    {
+     "no": 4,
+     "name": "Applications of Derivatives",
+     "questions": 12
+    },
+    {
+     "no": 5,
+     "name": "Integration",
+     "questions": 74
+    },
+    {
+     "no": 6,
+     "name": "Definite Integration",
+     "questions": 7
+    },
+    {
+     "no": 7,
+     "name": "Differential Equations",
+     "questions": 22
+    },
+    {
+     "no": 8,
+     "name": "Insurance and Annuity",
+     "questions": 43
+    },
+    {
+     "no": 9,
+     "name": "Linear Regression",
+     "questions": 14
+    },
+    {
+     "no": 10,
+     "name": "Time Series",
+     "questions": 15
+    },
+    {
+     "no": 11,
+     "name": "Index Numbers",
+     "questions": 18
+    },
+    {
+     "no": 12,
+     "name": "Linear Programming",
+     "questions": 21
+    },
+    {
+     "no": 13,
+     "name": "Assignment Problem and Sequencing",
+     "questions": 7
+    },
+    {
+     "no": 14,
+     "name": "Probability Distribution",
+     "questions": 21
+    }
+   ],
+   "questions": 291,
+   "papers": [
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [],
+   "pages": 64,
+   "bookStart": 105,
+   "bookEnd": 166,
+   "marks": 80
+  },
+  {
+   "slug": "english",
+   "pdf": "English",
+   "name": "English",
+   "line": "English (Yuvakbharati)",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Reading Comprehension (Prose extracts)",
+     "questions": 80
+    },
+    {
+     "no": 2,
+     "name": "Language Study: Grammar and Vocabulary",
+     "questions": 80
+    },
+    {
+     "no": 3,
+     "name": "Summary and Mind Mapping",
+     "questions": 20
+    },
+    {
+     "no": 4,
+     "name": "Poetry and Appreciation",
+     "questions": 57
+    },
+    {
+     "no": 5,
+     "name": "Writing Skills",
+     "questions": 120
+    },
+    {
+     "no": 6,
+     "name": "Literary Genre: Novel",
+     "questions": 80
+    }
+   ],
+   "questions": 437,
+   "papers": [
+    "M22",
+    "J22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "July 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [],
+   "pages": 42,
+   "bookStart": 167,
+   "bookEnd": 206,
+   "marks": 80
+  },
+  {
+   "slug": "hindi",
+   "pdf": "Hindi",
+   "name": "Hindi",
+   "line": "Hindi (Yuvakbharati)",
+   "lang": "hi",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "गद्य (पठित गद्यांश एवं गद्य पाठ)",
+     "questions": 73
+    },
+    {
+     "no": 2,
+     "name": "पद्य (पठित पद्यांश एवं कविताएँ)",
+     "questions": 76
+    },
+    {
+     "no": 3,
+     "name": "विशेष अध्ययन : कनुप्रिया",
+     "questions": 27
+    },
+    {
+     "no": 4,
+     "name": "व्यावहारिक हिंदी (लेखन-कौशल एवं पाठ-आधारित)",
+     "questions": 79
+    },
+    {
+     "no": 5,
+     "name": "अपठित गद्यांश",
+     "questions": 10
+    },
+    {
+     "no": 6,
+     "name": "पारिभाषिक शब्दावली",
+     "questions": 54
+    },
+    {
+     "no": 7,
+     "name": "व्याकरण (भाषाई कौशल)",
+     "questions": 177
+    }
+   ],
+   "questions": 496,
+   "papers": [
+    "M22",
+    "J22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "July 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [
+    {
+     "times": 5,
+     "chapter": 6,
+     "q": "(किन्हीं चार के पारिभाषिक शब्द लिखिए) Output"
+    },
+    {
+     "times": 4,
+     "chapter": 6,
+     "q": "(किन्हीं चार के पारिभाषिक शब्द लिखिए) Balance"
+    },
+    {
+     "times": 4,
+     "chapter": 6,
+     "q": "(किन्हीं चार के पारिभाषिक शब्द लिखिए) Speed"
+    },
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "(कोई दो में से, ८० से १०० शब्दों में) पाठ “सुनो किशोरी”: ‘सुनो किशोरी’ पाठ के आधार पर रूढ़ि-परंपरा तथा मूल्यों के बारे में लेखिका के विचार स्पष्ट कीजिए।"
+    },
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "(कोई दो में से, ८० से १०० शब्दों में) पाठ “ओजोन विघटन”: ओजोन विघटन संकट से बचने के लिए किए गए अंतर्राष्ट्रीय प्रयासों को संक्षेप में लिखिए।"
+    },
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "(कोई दो में से, एक वाक्य में उत्तर) ‘कोखजाया’ कहानी के हिंदी अनुवादक का नाम लिखिए।"
+    },
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "(कोई दो में से, ८० से १०० शब्दों में) पाठ “निराला भाई”: निराला जी की चारित्रिक विशेषताएँ लिखिए।"
+    },
+    {
+     "times": 3,
+     "chapter": 3,
+     "q": "(किसी एक प्रश्न का उत्तर, ८० से १०० शब्दों में) ‘कनुप्रिया’: राधा की दृष्टि से जीवन की सार्थकता स्पष्ट कीजिए।"
+    }
+   ],
+   "pages": 30,
+   "bookStart": 207,
+   "bookEnd": 234,
+   "marks": 80
+  },
+  {
+   "slug": "marathi",
+   "pdf": "Marathi",
+   "name": "Marathi",
+   "line": "Marathi (Yuvakbharati)",
+   "lang": "mr",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "गद्य (उतारा-आधारित कृती)",
+     "questions": 63
+    },
+    {
+     "no": 2,
+     "name": "पद्य (कविता-आधारित कृती)",
+     "questions": 44
+    },
+    {
+     "no": 3,
+     "name": "साहित्यप्रकार : कथा",
+     "questions": 51
+    },
+    {
+     "no": 4,
+     "name": "उपयोजित मराठी (मुलाखत, माहितीपत्रक, अहवाल, वृत्तलेख)",
+     "questions": 69
+    },
+    {
+     "no": 5,
+     "name": "व्याकरण घटक व वाक्प्रचार",
+     "questions": 89
+    },
+    {
+     "no": 6,
+     "name": "लेखन : निबंध",
+     "questions": 9
+    }
+   ],
+   "questions": 325,
+   "papers": [
+    "M22",
+    "J22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "N25",
+    "M26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "July 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "June 2025",
+    "March 2026"
+   ],
+   "repeated": [
+    {
+     "times": 3,
+     "chapter": 3,
+     "q": "(आ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) ‘शोध’ कथेच्या नायिकेचे स्वभावचित्र तुमच्या शब्दांत रेखाटा."
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "(आ) खालील ओळींचा अर्थ लिहा: कणस भरूं दे जिवस दुधानें देठ फुलांचा अरळ मधानें कंठ खगांचा मधु गानानें आणीत शहारा तृणपर्णां"
+    },
+    {
+     "times": 2,
+     "chapter": 3,
+     "q": "(आ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) ‘गढी’ या शीर्षकाची समर्पकता पटवून द्या."
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "(अ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) माहितीपत्रकाची उपयुक्तता स्पष्ट करा."
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "(आ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) खालील मुद्द्यांच्या आधारे ‘माहितीपत्रकाची गरज’ स्पष्ट करा: माहितीपत्रक म्हणजे … विविध क्षेत्रांची नावे व त्यातील गरज … लोकमत आकर्षित … वेगळेपण व वैशिष्ट्ये … ग्राहकाचा फायदा."
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "(अ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) वृत्तलेखाच्या भाषेची वैशिष्ट्ये लिहा."
+    },
+    {
+     "times": 2,
+     "chapter": 5,
+     "q": "(अ) (२) (र) ‘दशदिशा’ या सामासिक शब्दातील समासाचे नाव लिहा."
+    }
+   ],
+   "pages": 22,
+   "bookStart": 235,
+   "bookEnd": 254,
+   "marks": 80
+  }
+ ]
+}

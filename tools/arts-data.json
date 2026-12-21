@@ -1,0 +1,1157 @@
+{
+ "pages": 200,
+ "total": 3218,
+ "subjects": [
+  {
+   "slug": "history",
+   "pdf": "History",
+   "name": "History",
+   "line": "History",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Europe: Renaissance, Industrial Revolution and Crusades",
+     "questions": 45
+    },
+    {
+     "no": 2,
+     "name": "Colonialism and the Portuguese",
+     "questions": 62
+    },
+    {
+     "no": 3,
+     "name": "Marathas, the War of 1857 and Resistance",
+     "questions": 21
+    },
+    {
+     "no": 4,
+     "name": "Social Reform and Economic Nationalism",
+     "questions": 19
+    },
+    {
+     "no": 5,
+     "name": "India’s Independence and Integration of States",
+     "questions": 17
+    },
+    {
+     "no": 6,
+     "name": "World Wars, Decolonisation and International Organisations",
+     "questions": 52
+    },
+    {
+     "no": 7,
+     "name": "Contemporary India: Rights, Environment, Heritage and Development",
+     "questions": 17
+    },
+    {
+     "no": 8,
+     "name": "Other topics",
+     "questions": 108
+    }
+   ],
+   "questions": 341,
+   "papers": [
+    "M22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [
+    {
+     "times": 4,
+     "chapter": 7,
+     "q": "India is a leading country in the field of Space Research."
+    },
+    {
+     "times": 3,
+     "chapter": 3,
+     "q": "According to Swatantryaveer Savarkar the Independence war of 1857 was the First War of Independence."
+    },
+    {
+     "times": 3,
+     "chapter": 8,
+     "q": "The British government in India decided to return home."
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "In 1440 _____ started printing press. (a) James Watt (b) Gutenberg (c) Aristotle (d) Homer"
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Explain the causes and effects of European crusades."
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "Chhatrapati Shivaji Maharaj levied octroi on the salt trade to _____ (a) oppose the Portuguese. (b) stop the British trade of salt. (c) raise funds for Swarajya. (d) oppose the colonialists."
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "Indian rulers found it difficult to fight the Portuguese."
+    },
+    {
+     "times": 2,
+     "chapter": 6,
+     "q": "CENTO became non-operational."
+    }
+   ],
+   "pages": 22,
+   "bookStart": 5,
+   "bookEnd": 24,
+   "marks": 80
+  },
+  {
+   "slug": "political-science",
+   "pdf": "Political Science",
+   "name": "Political Science",
+   "line": "Political Science",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Indian Foreign Policy and Regional Relations",
+     "questions": 46
+    },
+    {
+     "no": 2,
+     "name": "Globalisation and Economic Reforms",
+     "questions": 33
+    },
+    {
+     "no": 3,
+     "name": "Good Governance, E-governance and Administration",
+     "questions": 43
+    },
+    {
+     "no": 4,
+     "name": "National Integration and Challenges to Democracy",
+     "questions": 28
+    },
+    {
+     "no": 5,
+     "name": "Environment and Human Rights",
+     "questions": 15
+    },
+    {
+     "no": 6,
+     "name": "Women, Social Groups and Media",
+     "questions": 21
+    },
+    {
+     "no": 7,
+     "name": "International Organisations and World Order",
+     "questions": 17
+    },
+    {
+     "no": 8,
+     "name": "Other topics",
+     "questions": 55
+    }
+   ],
+   "questions": 258,
+   "papers": [
+    "M22",
+    "M23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "March 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026"
+   ],
+   "repeated": [
+    {
+     "times": 5,
+     "chapter": 5,
+     "q": "The decade of 1980s is seen as the golden age of humanitarian intervention."
+    },
+    {
+     "times": 3,
+     "chapter": 3,
+     "q": "Good Governance and E-Governance."
+    },
+    {
+     "times": 3,
+     "chapter": 3,
+     "q": "Good governance aims at efficient use of natural resources."
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "GATT and World Trade Organisation"
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "Globalisation and Culture."
+    },
+    {
+     "times": 2,
+     "chapter": 3,
+     "q": "Lokayukta can investigate complaints against political executives."
+    },
+    {
+     "times": 2,
+     "chapter": 3,
+     "q": "E-governance speeds up governmental processes."
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "National unity and Regional aspirations"
+    }
+   ],
+   "pages": 14,
+   "bookStart": 25,
+   "bookEnd": 36,
+   "marks": 80
+  },
+  {
+   "slug": "geography",
+   "pdf": "Geography",
+   "name": "Geography",
+   "line": "Geography",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Population",
+     "questions": 47
+    },
+    {
+     "no": 2,
+     "name": "Human Settlements",
+     "questions": 25
+    },
+    {
+     "no": 3,
+     "name": "Agriculture and Primary Activities",
+     "questions": 37
+    },
+    {
+     "no": 4,
+     "name": "Industries and Resources",
+     "questions": 39
+    },
+    {
+     "no": 5,
+     "name": "Transport, Communication and Trade",
+     "questions": 15
+    },
+    {
+     "no": 6,
+     "name": "Environment, Hazards and Disasters",
+     "questions": 0
+    },
+    {
+     "no": 7,
+     "name": "Regional Development, Tourism and Maps",
+     "questions": 17
+    },
+    {
+     "no": 8,
+     "name": "Other topics",
+     "questions": 35
+    }
+   ],
+   "questions": 215,
+   "papers": [
+    "M22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [
+    {
+     "times": 3,
+     "chapter": 7,
+     "q": "Physical region and Political region"
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Explain the human factors affecting distribution of population."
+    },
+    {
+     "times": 2,
+     "chapter": 3,
+     "q": "Plantation agriculture and Extensive commercial agriculture."
+    },
+    {
+     "times": 2,
+     "chapter": 5,
+     "q": "Importance of satellites as means of communication"
+    },
+    {
+     "times": 2,
+     "chapter": 5,
+     "q": "Role of transportation in trade"
+    },
+    {
+     "times": 2,
+     "chapter": 7,
+     "q": "Donor region and Recipient region."
+    },
+    {
+     "times": 2,
+     "chapter": 8,
+     "q": "Hunting and loss of ecosystem"
+    }
+   ],
+   "pages": 12,
+   "bookStart": 37,
+   "bookEnd": 46,
+   "marks": 80
+  },
+  {
+   "slug": "sociology",
+   "pdf": "Sociology",
+   "name": "Sociology",
+   "line": "Sociology",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Introduction to Sociology and Society",
+     "questions": 66
+    },
+    {
+     "no": 2,
+     "name": "Culture and Socialisation",
+     "questions": 14
+    },
+    {
+     "no": 3,
+     "name": "Social Stratification: Caste, Class and Gender",
+     "questions": 16
+    },
+    {
+     "no": 4,
+     "name": "Social Change and Social Movements",
+     "questions": 47
+    },
+    {
+     "no": 5,
+     "name": "Social Problems",
+     "questions": 20
+    },
+    {
+     "no": 6,
+     "name": "Rural and Urban Society",
+     "questions": 11
+    },
+    {
+     "no": 7,
+     "name": "Research Methods in Sociology",
+     "questions": 0
+    },
+    {
+     "no": 8,
+     "name": "Other topics",
+     "questions": 83
+    }
+   ],
+   "questions": 257,
+   "papers": [
+    "M22",
+    "M23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "March 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026"
+   ],
+   "repeated": [
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "Economic inequality has no effect on Society."
+    },
+    {
+     "times": 3,
+     "chapter": 5,
+     "q": "Individual Problem and Social Problem"
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Tribal community and Urban community"
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Urban community is facing several problems. Elaborate any five problems and suggest measures to solve these problems."
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "(I) Conflict based on language – Linguism (II) Conflict based on religion – Terrorism (III) Conflict based on caste – Casteism (IV) Conflict based on region – Regionalism"
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Tribal Community and Rural Community"
+    },
+    {
+     "times": 2,
+     "chapter": 5,
+     "q": "Mobile addiction and Drug addiction."
+    },
+    {
+     "times": 2,
+     "chapter": 8,
+     "q": "Ageing is an artificial process."
+    }
+   ],
+   "pages": 14,
+   "bookStart": 47,
+   "bookEnd": 58,
+   "marks": 80
+  },
+  {
+   "slug": "psychology",
+   "pdf": "Psychology",
+   "name": "Psychology",
+   "line": "Psychology",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Personality",
+     "questions": 22
+    },
+    {
+     "no": 2,
+     "name": "Intelligence and Cognitive Processes",
+     "questions": 72
+    },
+    {
+     "no": 3,
+     "name": "Motivation and Emotion",
+     "questions": 24
+    },
+    {
+     "no": 4,
+     "name": "Stress and Coping",
+     "questions": 36
+    },
+    {
+     "no": 5,
+     "name": "Psychological Disorders and Therapies",
+     "questions": 25
+    },
+    {
+     "no": 6,
+     "name": "Social Psychology and Attitudes",
+     "questions": 17
+    },
+    {
+     "no": 7,
+     "name": "Psychological Testing and Research Methods",
+     "questions": 19
+    },
+    {
+     "no": 8,
+     "name": "Other topics",
+     "questions": 71
+    }
+   ],
+   "questions": 286,
+   "papers": [
+    "M22",
+    "M23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "March 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026"
+   ],
+   "repeated": [
+    {
+     "times": 3,
+     "chapter": 2,
+     "q": "Explain the stages of creative thinking — Points : (i) Preparation (ii) Incubation (iii) Illumination (iv) Verification"
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Explain the various methods of personality measurement."
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "In our culture the _____ of an individual is considered to be the reflection of one’s family. [ intelligence, behaviour, status ]"
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "Explain the meaning of emotional intelligence in your own words."
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "Explain the applications of intelligence testing in various areas."
+    },
+    {
+     "times": 2,
+     "chapter": 3,
+     "q": "Benefits of emotional well being"
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "Post Traumatic Stress Disorder"
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "Explain the nature of Post Traumatic Stress Disorder — Points : (i) Meaning (ii) Shock stage (iii) Suggestible stage (iv) Recovery stage"
+    }
+   ],
+   "pages": 14,
+   "bookStart": 59,
+   "bookEnd": 70,
+   "marks": 80
+  },
+  {
+   "slug": "logic",
+   "pdf": "Logic",
+   "name": "Logic",
+   "line": "Logic",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Introduction: Basic Concepts of Logic",
+     "questions": 68
+    },
+    {
+     "no": 2,
+     "name": "Propositions and the Square of Opposition",
+     "questions": 51
+    },
+    {
+     "no": 3,
+     "name": "Syllogism",
+     "questions": 12
+    },
+    {
+     "no": 4,
+     "name": "Fallacies",
+     "questions": 2
+    },
+    {
+     "no": 5,
+     "name": "Symbolic Logic and Truth Tables",
+     "questions": 3
+    },
+    {
+     "no": 6,
+     "name": "Induction and Scientific Method",
+     "questions": 25
+    },
+    {
+     "no": 7,
+     "name": "Other topics",
+     "questions": 11
+    }
+   ],
+   "questions": 172,
+   "papers": [
+    "M24",
+    "J24",
+    "M25"
+   ],
+   "paperLabels": [
+    "March 2024",
+    "July 2024",
+    "March 2025"
+   ],
+   "repeated": [
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "A tentative solution to the problem."
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "Formal ground of Induction"
+    },
+    {
+     "times": 2,
+     "chapter": 1,
+     "q": "A term cannot be distributed in the conclusion unless it is distributed in the premise."
+    },
+    {
+     "times": 2,
+     "chapter": 7,
+     "q": "Explain ‘Independent variable’ with an example."
+    }
+   ],
+   "pages": 10,
+   "bookStart": 71,
+   "bookEnd": 78,
+   "marks": 80
+  },
+  {
+   "slug": "philosophy",
+   "pdf": "Philosophy",
+   "name": "Philosophy",
+   "line": "Philosophy",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Introduction: Nature and Scope of Philosophy",
+     "questions": 0
+    },
+    {
+     "no": 2,
+     "name": "Epistemology: Theory of Knowledge",
+     "questions": 29
+    },
+    {
+     "no": 3,
+     "name": "Metaphysics: Theories of Reality",
+     "questions": 37
+    },
+    {
+     "no": 4,
+     "name": "Ethics: Moral Philosophy",
+     "questions": 6
+    },
+    {
+     "no": 5,
+     "name": "Indian Philosophy",
+     "questions": 21
+    },
+    {
+     "no": 6,
+     "name": "Western Philosophy",
+     "questions": 13
+    },
+    {
+     "no": 7,
+     "name": "Other topics",
+     "questions": 63
+    }
+   ],
+   "questions": 169,
+   "papers": [
+    "M24",
+    "J24",
+    "M25",
+    "J25"
+   ],
+   "paperLabels": [
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025"
+   ],
+   "repeated": [
+    {
+     "times": 2,
+     "chapter": 3,
+     "q": "According to Parmenides reality is changing."
+    },
+    {
+     "times": 2,
+     "chapter": 3,
+     "q": "The term used in Jaina darshana for the minutest particles of matter."
+    },
+    {
+     "times": 2,
+     "chapter": 7,
+     "q": "Satkaryavada and Asatkaryavada"
+    }
+   ],
+   "pages": 10,
+   "bookStart": 79,
+   "bookEnd": 86,
+   "marks": 80
+  },
+  {
+   "slug": "economics",
+   "pdf": "Economics",
+   "name": "Economics",
+   "line": "Economics",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Introduction to Micro Economics",
+     "questions": 13
+    },
+    {
+     "no": 2,
+     "name": "Utility Analysis",
+     "questions": 22
+    },
+    {
+     "no": 3,
+     "name": "Demand Analysis",
+     "questions": 31
+    },
+    {
+     "no": 4,
+     "name": "Elasticity of Demand",
+     "questions": 23
+    },
+    {
+     "no": 5,
+     "name": "Supply Analysis",
+     "questions": 20
+    },
+    {
+     "no": 6,
+     "name": "Forms of Market",
+     "questions": 31
+    },
+    {
+     "no": 7,
+     "name": "Index Numbers",
+     "questions": 24
+    },
+    {
+     "no": 8,
+     "name": "National Income",
+     "questions": 29
+    },
+    {
+     "no": 9,
+     "name": "Public Finance in India",
+     "questions": 30
+    },
+    {
+     "no": 10,
+     "name": "Money Market in India",
+     "questions": 19
+    },
+    {
+     "no": 11,
+     "name": "Capital Market in India",
+     "questions": 5
+    },
+    {
+     "no": 12,
+     "name": "Foreign Trade of India",
+     "questions": 15
+    }
+   ],
+   "questions": 262,
+   "papers": [
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "Explain any four features of Micro Economics."
+    },
+    {
+     "times": 3,
+     "chapter": 2,
+     "q": "Explain any four features of utility."
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "Perfectly elastic demand and Perfectly inelastic demand"
+    },
+    {
+     "times": 2,
+     "chapter": 7,
+     "q": "Simple Index Number and Weighted Index Number"
+    },
+    {
+     "times": 2,
+     "chapter": 8,
+     "q": "Explain any four features of macro economics."
+    },
+    {
+     "times": 2,
+     "chapter": 8,
+     "q": "Output method : _____ : : Income method : Factor cost method"
+    },
+    {
+     "times": 2,
+     "chapter": 8,
+     "q": "Micro Economics and Macro Economics."
+    },
+    {
+     "times": 2,
+     "chapter": 9,
+     "q": "Internal debt and External debt"
+    }
+   ],
+   "pages": 22,
+   "bookStart": 87,
+   "bookEnd": 106,
+   "marks": 80
+  },
+  {
+   "slug": "english",
+   "pdf": "English",
+   "name": "English",
+   "line": "English (Yuvakbharati)",
+   "lang": "en",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "Reading Comprehension (Prose extracts)",
+     "questions": 80
+    },
+    {
+     "no": 2,
+     "name": "Language Study: Grammar and Vocabulary",
+     "questions": 80
+    },
+    {
+     "no": 3,
+     "name": "Summary and Mind Mapping",
+     "questions": 20
+    },
+    {
+     "no": 4,
+     "name": "Poetry and Appreciation",
+     "questions": 57
+    },
+    {
+     "no": 5,
+     "name": "Writing Skills",
+     "questions": 120
+    },
+    {
+     "no": 6,
+     "name": "Literary Genre: Novel",
+     "questions": 80
+    }
+   ],
+   "questions": 437,
+   "papers": [
+    "M22",
+    "J22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "July 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [],
+   "pages": 42,
+   "bookStart": 107,
+   "bookEnd": 146,
+   "marks": 80
+  },
+  {
+   "slug": "hindi",
+   "pdf": "Hindi",
+   "name": "Hindi",
+   "line": "Hindi (Yuvakbharati)",
+   "lang": "hi",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "गद्य (पठित गद्यांश एवं गद्य पाठ)",
+     "questions": 73
+    },
+    {
+     "no": 2,
+     "name": "पद्य (पठित पद्यांश एवं कविताएँ)",
+     "questions": 76
+    },
+    {
+     "no": 3,
+     "name": "विशेष अध्ययन : कनुप्रिया",
+     "questions": 27
+    },
+    {
+     "no": 4,
+     "name": "व्यावहारिक हिंदी (लेखन-कौशल एवं पाठ-आधारित)",
+     "questions": 79
+    },
+    {
+     "no": 5,
+     "name": "अपठित गद्यांश",
+     "questions": 10
+    },
+    {
+     "no": 6,
+     "name": "पारिभाषिक शब्दावली",
+     "questions": 54
+    },
+    {
+     "no": 7,
+     "name": "व्याकरण (भाषाई कौशल)",
+     "questions": 177
+    }
+   ],
+   "questions": 496,
+   "papers": [
+    "M22",
+    "J22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "J25",
+    "M26",
+    "N26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "July 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "July 2025",
+    "March 2026",
+    "June 2026"
+   ],
+   "repeated": [
+    {
+     "times": 5,
+     "chapter": 6,
+     "q": "(किन्हीं चार के पारिभाषिक शब्द लिखिए) Output"
+    },
+    {
+     "times": 4,
+     "chapter": 6,
+     "q": "(किन्हीं चार के पारिभाषिक शब्द लिखिए) Balance"
+    },
+    {
+     "times": 4,
+     "chapter": 6,
+     "q": "(किन्हीं चार के पारिभाषिक शब्द लिखिए) Speed"
+    },
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "(कोई दो में से, ८० से १०० शब्दों में) पाठ “सुनो किशोरी”: ‘सुनो किशोरी’ पाठ के आधार पर रूढ़ि-परंपरा तथा मूल्यों के बारे में लेखिका के विचार स्पष्ट कीजिए।"
+    },
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "(कोई दो में से, ८० से १०० शब्दों में) पाठ “ओजोन विघटन”: ओजोन विघटन संकट से बचने के लिए किए गए अंतर्राष्ट्रीय प्रयासों को संक्षेप में लिखिए।"
+    },
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "(कोई दो में से, एक वाक्य में उत्तर) ‘कोखजाया’ कहानी के हिंदी अनुवादक का नाम लिखिए।"
+    },
+    {
+     "times": 3,
+     "chapter": 1,
+     "q": "(कोई दो में से, ८० से १०० शब्दों में) पाठ “निराला भाई”: निराला जी की चारित्रिक विशेषताएँ लिखिए।"
+    },
+    {
+     "times": 3,
+     "chapter": 3,
+     "q": "(किसी एक प्रश्न का उत्तर, ८० से १०० शब्दों में) ‘कनुप्रिया’: राधा की दृष्टि से जीवन की सार्थकता स्पष्ट कीजिए।"
+    }
+   ],
+   "pages": 30,
+   "bookStart": 147,
+   "bookEnd": 174,
+   "marks": 80
+  },
+  {
+   "slug": "marathi",
+   "pdf": "Marathi",
+   "name": "Marathi",
+   "line": "Marathi (Yuvakbharati)",
+   "lang": "mr",
+   "chapters": [
+    {
+     "no": 1,
+     "name": "गद्य (उतारा-आधारित कृती)",
+     "questions": 63
+    },
+    {
+     "no": 2,
+     "name": "पद्य (कविता-आधारित कृती)",
+     "questions": 44
+    },
+    {
+     "no": 3,
+     "name": "साहित्यप्रकार : कथा",
+     "questions": 51
+    },
+    {
+     "no": 4,
+     "name": "उपयोजित मराठी (मुलाखत, माहितीपत्रक, अहवाल, वृत्तलेख)",
+     "questions": 69
+    },
+    {
+     "no": 5,
+     "name": "व्याकरण घटक व वाक्प्रचार",
+     "questions": 89
+    },
+    {
+     "no": 6,
+     "name": "लेखन : निबंध",
+     "questions": 9
+    }
+   ],
+   "questions": 325,
+   "papers": [
+    "M22",
+    "J22",
+    "M23",
+    "J23",
+    "M24",
+    "J24",
+    "M25",
+    "N25",
+    "M26"
+   ],
+   "paperLabels": [
+    "March 2022",
+    "July 2022",
+    "March 2023",
+    "July 2023",
+    "March 2024",
+    "July 2024",
+    "March 2025",
+    "June 2025",
+    "March 2026"
+   ],
+   "repeated": [
+    {
+     "times": 3,
+     "chapter": 3,
+     "q": "(आ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) ‘शोध’ कथेच्या नायिकेचे स्वभावचित्र तुमच्या शब्दांत रेखाटा."
+    },
+    {
+     "times": 2,
+     "chapter": 2,
+     "q": "(आ) खालील ओळींचा अर्थ लिहा: कणस भरूं दे जिवस दुधानें देठ फुलांचा अरळ मधानें कंठ खगांचा मधु गानानें आणीत शहारा तृणपर्णां"
+    },
+    {
+     "times": 2,
+     "chapter": 3,
+     "q": "(आ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) ‘गढी’ या शीर्षकाची समर्पकता पटवून द्या."
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "(अ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) माहितीपत्रकाची उपयुक्तता स्पष्ट करा."
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "(आ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) खालील मुद्द्यांच्या आधारे ‘माहितीपत्रकाची गरज’ स्पष्ट करा: माहितीपत्रक म्हणजे … विविध क्षेत्रांची नावे व त्यातील गरज … लोकमत आकर्षित … वेगळेपण व वैशिष्ट्ये … ग्राहकाचा फायदा."
+    },
+    {
+     "times": 2,
+     "chapter": 4,
+     "q": "(अ) (खालीलपैकी कोणत्याही दोन कृती सोडवा) वृत्तलेखाच्या भाषेची वैशिष्ट्ये लिहा."
+    },
+    {
+     "times": 2,
+     "chapter": 5,
+     "q": "(अ) (२) (र) ‘दशदिशा’ या सामासिक शब्दातील समासाचे नाव लिहा."
+    }
+   ],
+   "pages": 22,
+   "bookStart": 175,
+   "bookEnd": 194,
+   "marks": 80
+  }
+ ]
+}

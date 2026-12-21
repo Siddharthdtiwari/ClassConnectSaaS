@@ -209,19 +209,21 @@ export default function Admin() {
       {!loggedIn && (
         <div id="login-overlay">
           <form className="login-box" onSubmit={submitLogin}>
-            <h2>System <span style={{ color: 'var(--pt)' }}>Auth</span></h2>
-            <p style={{ color: 'var(--afdd)', fontSize: '0.9rem', marginTop: 10, fontFamily: "'Space Mono',monospace" }}>SECURE ADMIN GATEWAY</p>
-            <input type="text" name="user" placeholder="Admin ID" autoComplete="username" defaultValue={creds.user} />
-            <input type="password" name="key" placeholder="••••••••••••" autoComplete="current-password" defaultValue={creds.key} />
-            <button className="btn-main" type="submit" style={{ width: '100%', padding: 15, fontFamily: "'Space Mono',monospace", fontSize: '0.9rem' }}>INITIALIZE SESSION</button>
-            {loginError && <p style={{ color: 'var(--rt)', fontSize: '0.8rem', marginTop: 15, fontFamily: "'Space Mono',monospace" }}>[!] ACCESS DENIED</p>}
+            <h1 style={{ fontSize: "1.4rem" }}>Admin <span style={{ color: "var(--purple-text)" }}>sign in</span></h1>
+            <p style={{ color: 'var(--afdd)', fontSize: '.9375rem', marginTop: '0.625rem', fontFamily: "'Space Mono',monospace" }}>SECURE ADMIN GATEWAY</p>
+            <input type="text" name="user" placeholder="Admin ID" aria-label="Admin ID" autoComplete="username" defaultValue={creds.user} />
+            <input type="password" name="key" placeholder="Admin key" aria-label="Admin key" autoComplete="current-password" defaultValue={creds.key} />
+            <button className="btn-main" type="submit" style={{ width: '100%', padding: '0.9375rem', fontFamily: "'Space Mono',monospace", fontSize: '.9375rem' }}>INITIALIZE SESSION</button>
+            <p style={{ fontSize: '.9375rem', marginTop: '0.875rem', color: 'var(--fg-dim)' }}>Lost your key? Contact the site owner. <a href="/" style={{ color: 'var(--purple-text)', textDecoration: 'underline' }}>← Back to ClassConnect</a></p>
+            {loginError && <p style={{ color: 'var(--rt)', fontSize: '.9375rem', marginTop: '0.9375rem', fontFamily: "'Space Mono',monospace" }}>[!] ACCESS DENIED</p>}
           </form>
         </div>
       )}
 
       <Nav variant="admin" />
 
-      <div className="admin-container" style={{ marginTop: 40 }}>
+      {loggedIn && (
+      <div className="admin-container" style={{ marginTop: '2.5rem' }}>
         <div className="admin-header">
           <h1><img src="/assets/logo.svg" alt="Logo" width="40" height="40" /> Class<span>Connect</span> <span className="header-badge">Admin Gateway</span></h1>
         </div>
@@ -245,11 +247,11 @@ export default function Admin() {
                   <option value="__new__">+ Create New Playlist</option>
                 </select>
                 {isNewPlaylist && (
-                  <input type="text" placeholder="e.g. NCERT Class 10 Full Course" style={{ marginTop: 10 }} value={form.newPlaylistName} onChange={set('newPlaylistName')} />
+                  <input type="text" placeholder="e.g. NCERT Class 10 Full Course" style={{ marginTop: '0.625rem' }} value={form.newPlaylistName} onChange={set('newPlaylistName')} />
                 )}
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 15 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.9375rem' }}>
                 <div className="form-group">
                   <label>Std</label>
                   <select required value={form.classLevel} onChange={set('classLevel')}>
@@ -263,7 +265,7 @@ export default function Admin() {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 15 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '0.9375rem' }}>
                 <div className="form-group">
                   <label>Chapter Number</label>
                   <input type="text" placeholder="e.g. 3" value={form.chapterNumber} onChange={set('chapterNumber')} />
@@ -279,7 +281,7 @@ export default function Admin() {
                 <input type="url" placeholder="https://youtube.com/..." value={form.youtubeLink} onChange={set('youtubeLink')} />
               </div>
 
-              <div className="form-group" style={{ marginTop: 30 }}>
+              <div className="form-group" style={{ marginTop: '1.875rem' }}>
                 <label>Deployment Format</label>
                 <select required value={form.formatType} onChange={set('formatType')}>
                   <option value="PDF">Direct PDF Upload</option>
@@ -290,49 +292,49 @@ export default function Admin() {
 
               {form.formatType === 'PDF' && (
                 <div className="format-section">
-                  <label style={{ fontSize: '0.7rem', display: 'block', marginBottom: 10, fontFamily: "'Space Mono',monospace", color: 'var(--afdd)', letterSpacing: 1 }}>ATTACH PDF DOCUMENT</label>
-                  <input type="file" ref={fileRef} accept="application/pdf" style={{ padding: 10, width: '100%', color: 'var(--afg)' }} />
+                  <label style={{ fontSize: '.9375rem', display: 'block', marginBottom: '0.625rem', fontFamily: "'Space Mono',monospace", color: 'var(--afdd)', letterSpacing: 1 }}>ATTACH PDF DOCUMENT</label>
+                  <input type="file" ref={fileRef} accept="application/pdf" style={{ padding: '0.625rem', width: '100%', color: 'var(--afg)' }} />
                   {currentPdf && (
-                    <p style={{ fontSize: '0.75rem', color: 'var(--lt)', marginTop: 10, fontFamily: "'Space Mono',monospace", wordBreak: 'break-all' }}>[CONNECTED] {currentPdf}</p>
+                    <p style={{ fontSize: '.9375rem', color: 'var(--lt)', marginTop: '0.625rem', fontFamily: "'Space Mono',monospace", wordBreak: 'break-all' }}>[CONNECTED] {currentPdf}</p>
                   )}
                 </div>
               )}
 
               {form.formatType === 'DriveLink' && (
                 <div className="format-section">
-                  <label style={{ fontSize: '0.7rem', display: 'block', marginBottom: 10, fontFamily: "'Space Mono',monospace", color: 'var(--afdd)', letterSpacing: 1 }}>DRIVE URL REFERENCE</label>
-                  <input type="url" placeholder="https://drive.google.com/.../view" style={{ width: '100%', padding: 14, background: 'var(--well-bg-strong)', border: '1px solid var(--abd)', color: 'var(--afg)', borderRadius: 8 }} value={form.driveLink} onChange={set('driveLink')} />
+                  <label style={{ fontSize: '.9375rem', display: 'block', marginBottom: '0.625rem', fontFamily: "'Space Mono',monospace", color: 'var(--afdd)', letterSpacing: 1 }}>DRIVE URL REFERENCE</label>
+                  <input type="url" placeholder="https://drive.google.com/.../view" style={{ width: '100%', padding: '0.875rem', background: 'var(--well-bg-strong)', border: '1px solid var(--abd)', color: 'var(--afg)', borderRadius: '0.5rem' }} value={form.driveLink} onChange={set('driveLink')} />
                 </div>
               )}
 
-              <button type="submit" className="btn-main" disabled={saving} style={{ width: '100%', padding: 16, marginTop: 30, fontFamily: "'Space Mono',monospace", letterSpacing: 1 }}>
+              <button type="submit" className="btn-main" disabled={saving} style={{ width: '100%', padding: '1rem', marginTop: '1.875rem', fontFamily: "'Space Mono',monospace", letterSpacing: 1 }}>
                 {saving ? 'PROCESSING...' : form.editId ? 'UPDATE RESOURCE' : 'EXECUTE DEPLOYMENT'}
               </button>
               {form.editId && (
-                <button type="button" className="btn-out" style={{ width: '100%', padding: 12, marginTop: 15, fontFamily: "'Space Mono',monospace" }} onClick={resetForm}>ABORT EDIT</button>
+                <button type="button" className="btn-out" style={{ width: '100%', padding: '0.75rem', marginTop: '0.9375rem', fontFamily: "'Space Mono',monospace" }} onClick={resetForm}>ABORT EDIT</button>
               )}
             </form>
           </div>
 
           {/* Right column: editor dock + resource table */}
           <div className="list-panel">
-            <div className="panel-glow" style={{ right: 'auto', left: -50 }}></div>
+            <div className="panel-glow" style={{ right: 'auto', left: '-3.125rem' }}></div>
 
             {/* The Rich Document Editor renders here (the wide column) when selected.
                 It stays mounted but hidden on other formats so typed content survives
                 format switching — remount only on theme change (skin swap). */}
-            <div style={{ display: form.formatType === 'HTML' ? 'block' : 'none', marginBottom: 30 }}>
+            <div style={{ display: form.formatType === 'HTML' ? 'block' : 'none', marginBottom: '1.875rem' }}>
               <div className="ai-chat-panel">
                 <div className="ai-chat-header">
                   <div className="ai-bot-avatar">✨</div>
                   <div>
-                    <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '0.75rem', color: 'var(--pt)', fontWeight: 'bold' }}>Solution Bot <span style={{ fontSize: '0.6rem', color: 'var(--afdd)', fontWeight: 'normal', marginLeft: 5 }}>online</span></div>
-                    <div style={{ fontSize: '0.65rem', color: 'var(--afdd)' }}>Automated Context Processor</div>
+                    <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '.9375rem', color: 'var(--pt)', fontWeight: 'bold' }}>Solution Bot <span style={{ fontSize: '.9375rem', color: 'var(--afdd)', fontWeight: 'normal', marginLeft: '0.3125rem' }}>online</span></div>
+                    <div style={{ fontSize: '.9375rem', color: 'var(--afdd)' }}>Automated Context Processor</div>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: 10, marginBottom: 15 }}>
-                  <div className="ai-bot-avatar" style={{ width: 24, height: 24, flexShrink: 0 }}></div>
+                <div style={{ display: 'flex', gap: '0.625rem', marginBottom: '0.9375rem' }}>
+                  <div className="ai-bot-avatar" style={{ width: '1.5rem', height: '1.5rem', flexShrink: 0 }}></div>
                   <div className="ai-chat-bubble">
                     Hello! I am ready to generate a textbook solution. I will automatically use the Title, Subject, and Chapter you entered, or you can provide extra context below!
                   </div>
@@ -340,10 +342,10 @@ export default function Admin() {
 
                 {aiBusy && (
                   <div className="ai-typing-loader">
-                    <div className="ai-bot-avatar" style={{ width: 24, height: 24, flexShrink: 0 }}></div>
-                    <div className="ai-chat-bubble" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px' }}>
-                      <span style={{ fontFamily: "'Space Mono',monospace", fontSize: '0.65rem', color: 'var(--pt)' }}>Processing context</span>
-                      <div style={{ display: 'flex', gap: 4 }}>
+                    <div className="ai-bot-avatar" style={{ width: '1.5rem', height: '1.5rem', flexShrink: 0 }}></div>
+                    <div className="ai-chat-bubble" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.5rem 0.75rem' }}>
+                      <span style={{ fontFamily: "'Space Mono',monospace", fontSize: '.9375rem', color: 'var(--pt)' }}>Processing context</span>
+                      <div style={{ display: 'flex', gap: '0.25rem' }}>
                         <div className="ai-dot"></div><div className="ai-dot"></div><div className="ai-dot"></div>
                       </div>
                     </div>
@@ -351,23 +353,23 @@ export default function Admin() {
                 )}
 
                 <div className="ai-prompt-box">
-                  <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '0.65rem', color: 'var(--pt)', marginBottom: 8, letterSpacing: 1, textTransform: 'uppercase' }}>Custom Instructions (Optional)</div>
+                  <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '.9375rem', color: 'var(--pt)', marginBottom: '0.5rem', letterSpacing: 1, textTransform: 'uppercase' }}>Custom Instructions (Optional)</div>
                   <textarea placeholder="E.g. Focus specifically on the calculus formulas, format the final answer in bold..." value={aiPrompt} onChange={e => setAiPrompt(e.target.value)} />
                   <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                    <button type="button" disabled={aiBusy} onClick={generateWithAI} style={{ background: 'var(--pt)', color: 'white', border: 'none', padding: '8px 16px', borderRadius: 6, fontSize: '0.75rem', fontFamily: "'Space Mono',monospace", cursor: 'pointer', boxShadow: '0 0 15px rgba(124,58,237,0.4)' }}>
+                    <button type="button" disabled={aiBusy} onClick={generateWithAI} style={{ background: 'var(--pt)', color: 'white', border: 'none', padding: '0.5rem 1rem', borderRadius: '0.375rem', fontSize: '.9375rem', fontFamily: "'Space Mono',monospace", cursor: 'pointer', boxShadow: '0 0 0.9375rem rgba(124,58,237,0.4)' }}>
                       {aiBusy ? 'GENERATING...' : 'INITIALIZE GENERATION'}
                     </button>
                   </div>
                 </div>
               </div>
 
-              <label style={{ fontSize: '0.7rem', marginBottom: 10, display: 'block', fontFamily: "'Space Mono',monospace", color: 'var(--afdd)', letterSpacing: 1 }}>DOCUMENT CANVAS</label>
+              <label style={{ fontSize: '.9375rem', marginBottom: '0.625rem', display: 'block', fontFamily: "'Space Mono',monospace", color: 'var(--afdd)', letterSpacing: 1 }}>DOCUMENT CANVAS</label>
               <Editor
                 key={theme}
                 tinymceScriptSrc={TINYMCE_SRC}
                 onInit={(_evt, editor) => { editorRef.current = editor }}
                 init={{
-                  height: 650,
+                  height: '40.625rem',
                   plugins: 'table lists link code',
                   toolbar: 'undo redo | bold italic | bullist numlist | code',
                   menubar: false,
@@ -375,8 +377,8 @@ export default function Admin() {
                   skin: isDark ? 'oxide-dark' : 'oxide',
                   content_css: isDark ? 'dark' : 'default',
                   content_style: isDark
-                    ? 'body { font-family: Inter, sans-serif; font-size: 14px; background: #0a0a0f; color: #fff; }'
-                    : 'body { font-family: Inter, sans-serif; font-size: 14px; background: #ffffff; color: #0C0C0C; }',
+                    ? 'body { font-family: Inter, sans-serif; font-size: 0.875rem; background: #0a0a0f; color: #fff; }'
+                    : 'body { font-family: Inter, sans-serif; font-size: 0.875rem; background: #ffffff; color: #0C0C0C; }',
                 }}
               />
             </div>
@@ -412,6 +414,7 @@ export default function Admin() {
           </div>
         </div>
       </div>
+      )}
     </div>
   )
 }

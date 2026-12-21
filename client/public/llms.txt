@@ -6,6 +6,8 @@
 - [Coaching class management software](https://classconnects.vercel.app/coaching-class-management-software): features, FAQ and demo request. Contact: WhatsApp/phone +91 8451826909, classconnectsupport@gmail.com
 - [10th Maharashtra Board PYQ Book 2027, free PDF](https://classconnects.vercel.app/10th-maharashtra-board-pyq-book): English medium e-book, 248 pages, 3,039 SSC board questions from 2019-2026, chapter-wise, all 9 subjects, questions only (no answer key). Direct PDF: https://classconnects.vercel.app/books/maharashtra-board-class-10-pyq-2027-english-medium.pdf
 - [12th Science Maharashtra Board PYQ Book 2027, free PDF](https://classconnects.vercel.app/12th-science-maharashtra-board-pyq-book): 240 pages, 3,738 HSC Science board questions from March 2022 to June 2026, chapter-wise, 11 subjects, questions only (no answer key). Direct PDF: https://classconnects.vercel.app/books/12th/maharashtra-board-class-12-science-pyq-2027.pdf
+- [12th Commerce Maharashtra Board PYQ Book 2027, free PDF](https://classconnects.vercel.app/12th-commerce-maharashtra-board-pyq-book): 260 pages, 2,411 HSC Commerce board questions, chapter-wise, 8 subjects, questions only (no answer key). Direct PDF: https://classconnects.vercel.app/books/12th-commerce/maharashtra-board-class-12-commerce-pyq-2027.pdf
+- [12th Arts Maharashtra Board PYQ Book 2027, free PDF](https://classconnects.vercel.app/12th-arts-maharashtra-board-pyq-book): 200 pages, 3,218 HSC Arts board questions, chapter-wise, 11 subjects, questions only (no answer key). Direct PDF: https://classconnects.vercel.app/books/12th-arts/maharashtra-board-class-12-arts-pyq-2027.pdf
 - [Physics PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/physics-class-12-pyq-2027): 467 questions, chapter-wise counts, free PDF
 - [Chemistry PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/chemistry-class-12-pyq-2027): 470 questions, chapter-wise counts, free PDF
 - [Mathematics and Statistics PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/mathematics-and-statistics-class-12-pyq-2027): 438 questions, chapter-wise counts, free PDF
@@ -17,6 +19,25 @@
 - [English PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/english-class-12-pyq-2027): 437 questions, chapter-wise counts, free PDF
 - [Hindi PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/hindi-class-12-pyq-2027): 496 questions, chapter-wise counts, free PDF
 - [Marathi PYQ 2027, Class 12 Science](https://classconnects.vercel.app/solutions/marathi-class-12-pyq-2027): 325 questions, chapter-wise counts, free PDF
+- [Book-keeping and Accountancy PYQ 2027, Class 12 Commerce](https://classconnects.vercel.app/solutions/book-keeping-and-accountancy-class-12-commerce-pyq-2027): 175 questions, chapter-wise counts, free PDF
+- [Economics PYQ 2027, Class 12 Commerce](https://classconnects.vercel.app/solutions/economics-class-12-commerce-pyq-2027): 262 questions, chapter-wise counts, free PDF
+- [Organisation of Commerce and Management PYQ 2027, Class 12 Commerce](https://classconnects.vercel.app/solutions/organisation-of-commerce-and-management-class-12-commerce-pyq-2027): 218 questions, chapter-wise counts, free PDF
+- [Secretarial Practice PYQ 2027, Class 12 Commerce](https://classconnects.vercel.app/solutions/secretarial-practice-class-12-commerce-pyq-2027): 207 questions, chapter-wise counts, free PDF
+- [Mathematics and Statistics PYQ 2027, Class 12 Commerce](https://classconnects.vercel.app/solutions/mathematics-and-statistics-class-12-commerce-pyq-2027): 291 questions, chapter-wise counts, free PDF
+- [English PYQ 2027, Class 12 Commerce](https://classconnects.vercel.app/solutions/english-class-12-commerce-pyq-2027): 437 questions, chapter-wise counts, free PDF
+- [Hindi PYQ 2027, Class 12 Commerce](https://classconnects.vercel.app/solutions/hindi-class-12-commerce-pyq-2027): 496 questions, chapter-wise counts, free PDF
+- [Marathi PYQ 2027, Class 12 Commerce](https://classconnects.vercel.app/solutions/marathi-class-12-commerce-pyq-2027): 325 questions, chapter-wise counts, free PDF
+- [History PYQ 2027, Class 12 Arts](https://classconnects.vercel.app/solutions/history-class-12-arts-pyq-2027): 341 questions, chapter-wise counts, free PDF
+- [Political Science PYQ 2027, Class 12 Arts](https://classconnects.vercel.app/solutions/political-science-class-12-arts-pyq-2027): 258 questions, chapter-wise counts, free PDF
+- [Geography PYQ 2027, Class 12 Arts](https://classconnects.vercel.app/solutions/geography-class-12-arts-pyq-2027): 215 questions, chapter-wise counts, free PDF
+- [Sociology PYQ 2027, Class 12 Arts](https://classconnects.vercel.app/solutions/sociology-class-12-arts-pyq-2027): 257 questions, chapter-wise counts, free PDF
+- [Psychology PYQ 2027, Class 12 Arts](https://classconnects.vercel.app/solutions/psychology-class-12-arts-pyq-2027): 286 questions, chapter-wise counts, free PDF
+- [Logic PYQ 2027, Class 12 Arts](https://classconnects.vercel.app/solutions/logic-class-12-arts-pyq-2027): 172 questions, chapter-wise counts, free PDF
+- [Philosophy PYQ 2027, Class 12 Arts](https://classconnects.vercel.app/solutions/philosophy-class-12-arts-pyq-2027): 169 questions, chapter-wise counts, free PDF
+- [Economics PYQ 2027, Class 12 Arts](https://classconnects.vercel.app/solutions/economics-class-12-arts-pyq-2027): 262 questions, chapter-wise counts, free PDF
+- [English PYQ 2027, Class 12 Arts](https://classconnects.vercel.app/solutions/english-class-12-arts-pyq-2027): 437 questions, chapter-wise counts, free PDF
+- [Hindi PYQ 2027, Class 12 Arts](https://classconnects.vercel.app/solutions/hindi-class-12-arts-pyq-2027): 496 questions, chapter-wise counts, free PDF
+- [Marathi PYQ 2027, Class 12 Arts](https://classconnects.vercel.app/solutions/marathi-class-12-arts-pyq-2027): 325 questions, chapter-wise counts, free PDF
 - [Marathi PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/marathi-class-10-pyq-2027): 287 questions, section-wise weightage, most repeated questions, free PDF
 - [English PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/english-class-10-pyq-2027): 351 questions, section-wise weightage, most repeated questions, free PDF
 - [Hindi PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/hindi-class-10-pyq-2027): 390 questions, section-wise weightage, most repeated questions, free PDF
@@ -27,7 +48,7 @@
 - [History PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/history-and-political-science-class-10-pyq-2027): 311 questions, lesson-wise weightage, most repeated questions, free PDF
 - [Geography PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/geography-class-10-pyq-2027): 256 questions, lesson-wise weightage, most repeated questions, free PDF
 - [Home: features and demo request](https://classconnects.vercel.app/)
-- [Free Maharashtra Board PYQ books and textbook solutions](https://classconnects.vercel.app/solutions): hub linking the Class 10 and Class 12 Science PYQ books, every subject PYQ page, and chapter-wise textbook solutions for Class 5 to 10
+- [Free Maharashtra Board PYQ books and textbook solutions](https://classconnects.vercel.app/solutions): hub linking the Class 10 and Class 12 (Science, Commerce, Arts) PYQ books, every subject PYQ page, and chapter-wise textbook solutions
 - [Sitemap](https://classconnects.vercel.app/sitemap.xml)
 
 ## Used by

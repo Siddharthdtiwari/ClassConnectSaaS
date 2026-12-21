@@ -20,6 +20,8 @@
       "src": "/coaching-class-management-software",
       "dest": "/ebook/software.html"
     },
+    { "src": "/privacy", "dest": "/ebook/privacy.html" },
+    { "src": "/terms", "dest": "/ebook/terms.html" },
     {
       "src": "/solutions/(marathi|english|hindi|mathematics-part-i|mathematics-part-ii|science-and-technology-part-i|science-and-technology-part-ii|history-and-political-science|geography)-class-10-pyq-2027",
       "dest": "/ebook/subjects/$1.html"
@@ -27,6 +29,22 @@
     {
       "src": "/solutions/(physics|chemistry|mathematics-and-statistics|biology|computer-science-paper-i|computer-science-paper-ii|electronics-paper-i|electronics-paper-ii|english|hindi|marathi)-class-12-pyq-2027",
       "dest": "/ebook/12th/subjects/$1.html"
+    },
+    {
+      "src": "/solutions/(book-keeping-and-accountancy|economics|organisation-of-commerce-and-management|secretarial-practice|mathematics-and-statistics|english|hindi|marathi)-class-12-commerce-pyq-2027",
+      "dest": "/ebook/12th-commerce/subjects/$1.html"
+    },
+    {
+      "src": "/solutions/(history|political-science|geography|sociology|psychology|logic|philosophy|economics|english|hindi|marathi)-class-12-arts-pyq-2027",
+      "dest": "/ebook/12th-arts/subjects/$1.html"
+    },
+    {
+      "src": "/12th-commerce-maharashtra-board-pyq-book",
+      "dest": "/ebook/12th-commerce/index.html"
+    },
+    {
+      "src": "/12th-arts-maharashtra-board-pyq-book",
+      "dest": "/ebook/12th-arts/index.html"
     },
     {
       "src": "/10th-maharashtra-board-pyq-book",

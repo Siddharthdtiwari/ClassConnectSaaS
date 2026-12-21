@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import DOMPurify from 'dompurify'
 import Nav from '../components/Nav.jsx'
 import Footer from '../components/Footer.jsx'
+import NotFound from './NotFound.jsx'
 import './viewer.css'
 
 function safeUrl(url) {
@@ -53,7 +54,7 @@ export default function ViewSolution() {
   }, [slug, searchParams])
 
   if (state === 'loading') return <div className="viewer-status">Initializing Document Environment...</div>
-  if (state === 'error') return <div className="viewer-status error">Solution not found or invalid format.</div>
+  if (state === 'error') return <NotFound what="solution" />
 
   const pdfUrl = safeUrl(sol.pdfUrl)
   const driveLink = safeUrl(sol.driveLink)

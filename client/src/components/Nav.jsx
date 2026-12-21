@@ -1,17 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTheme } from '../theme.jsx'
 
 function ThemeToggle() {
-  const { setTheme, toggleTheme } = useTheme()
+  const { theme, setTheme } = useTheme()
   return (
-    <div className="theme-toggle" onClick={toggleTheme} title="Toggle theme" role="button" tabIndex={0} aria-label="Toggle dark/light theme">
-      <button className="tt-btn" data-t="dark" onClick={e => { e.stopPropagation(); setTheme('dark') }} aria-label="Set dark mode">
+    <div className="theme-toggle" role="group" aria-label="Colour theme">
+      <button className="tt-btn" data-t="dark" type="button" onClick={() => setTheme('dark')} aria-pressed={theme === 'dark'} aria-label="Dark mode">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
       </button>
-      <button className="tt-btn" data-t="light" onClick={e => { e.stopPropagation(); setTheme('light') }} aria-label="Set light mode">
+      <button className="tt-btn" data-t="light" type="button" onClick={() => setTheme('light')} aria-pressed={theme === 'light'} aria-label="Light mode">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="5" />
           <line x1="12" y1="1" x2="12" y2="3" />
@@ -36,6 +36,30 @@ export default function Nav({ variant = 'landing' }) {
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
+  }, [menuOpen])
+
+  const hbRef = useRef(null)
+  const menuRef = useRef(null)
+  const closeRef = useRef(null)
+  const wasOpen = useRef(false)
+
+  // Escape closes, Tab stays inside the open menu, focus moves in on open and back to the button on close.
+  useEffect(() => {
+    if (menuOpen) closeRef.current?.focus()
+    else if (wasOpen.current) hbRef.current?.focus()
+    wasOpen.current = menuOpen
+    if (!menuOpen) return
+    const onKey = e => {
+      if (e.key === 'Escape') { setMenuOpen(false); return }
+      if (e.key !== 'Tab') return
+      const f = menuRef.current?.querySelectorAll('a,button')
+      if (!f || !f.length) return
+      const first = f[0], last = f[f.length - 1]
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
   const close = () => setMenuOpen(false)
@@ -65,19 +89,19 @@ export default function Nav({ variant = 'landing' }) {
 
         <div className="nav-mid">
           {variant === 'admin'
-            ? <span className="header-badge" style={{ marginLeft: 10 }}>OS / SOLUTIONS</span>
+            ? <span className="header-badge" style={{ marginLeft: '0.625rem' }}>OS / SOLUTIONS</span>
             : midLinks}
         </div>
 
         <div className="nav-cta">
           {variant === 'admin' ? (
-            <Link to="/solutions" target="_blank" className="btn-out" style={{ padding: '10px 20px', fontSize: '.58rem' }}>Launch Portal ↗</Link>
+            <Link to="/solutions" target="_blank" className="btn-out" style={{ padding: '0.625rem 1.25rem', fontSize: '.9375rem' }}>Launch Portal ↗</Link>
           ) : (
-            <a href={demoHref} className="btn-main" style={{ padding: '10px 20px', fontSize: '.58rem' }}>Request Demo →</a>
+            <a href={demoHref} className="btn-main" style={{ padding: '0.625rem 1.25rem', fontSize: '.9375rem' }}>Request Demo →</a>
           )}
           <ThemeToggle />
           {variant !== 'admin' && (
-            <button className={`hamburger${menuOpen ? ' active' : ''}`} onClick={() => setMenuOpen(o => !o)} aria-label="Open menu">
+            <button ref={hbRef} type="button" className={`hamburger${menuOpen ? ' active' : ''}`} onClick={() => setMenuOpen(o => !o)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="mobile-menu">
               <span></span><span></span><span></span>
             </button>
           )}
@@ -85,9 +109,10 @@ export default function Nav({ variant = 'landing' }) {
       </nav>
 
       {variant !== 'admin' && (
-        <div className={`mobile-menu${menuOpen ? ' open' : ''}`}>
+        <div id="mobile-menu" ref={menuRef} aria-label="Menu" aria-hidden={!menuOpen} className={`mobile-menu${menuOpen ? ' open' : ''}`}>
+          <button ref={closeRef} type="button" className="mm-close" aria-label="Close menu" onClick={close}>&#10005;</button>
           {midLinks}
-          <a href={demoHref} className="btn-main" style={{ marginTop: 20, textAlign: 'center' }} onClick={close}>Request Demo →</a>
+          <a href={demoHref} className="btn-main" style={{ marginTop: '1.25rem', textAlign: 'center' }} onClick={close}>Request Demo →</a>
         </div>
       )}
     </>

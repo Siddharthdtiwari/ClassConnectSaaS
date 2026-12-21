@@ -211,9 +211,9 @@ def book_page():
 {cards}  </div>
 
   <section class="sub" style="margin-top:40px">
-    <h3>Also free: Class 10 PYQ Book 2027</h3>
-    <p>Studying for SSC? ClassConnect also has a free Maharashtra Board Class 10 question bank for all 9 subjects.</p>
-    <div class="row"><a href="/10th-maharashtra-board-pyq-book">Get the Class 10 book</a><a href="/coaching-class-management-software">Software for coaching classes</a></div>
+    <h3>Also free: more Maharashtra Board PYQ books</h3>
+    <p>ClassConnect also has free question banks for Class 10 (all 9 subjects) and the other Class 12 streams, Commerce and Arts.</p>
+    <div class="row"><a href="/10th-maharashtra-board-pyq-book">Class 10 book</a><a href="/12th-commerce-maharashtra-board-pyq-book">Class 12 Commerce book</a><a href="/12th-arts-maharashtra-board-pyq-book">Class 12 Arts book</a><a href="/coaching-class-management-software">Software for coaching classes</a></div>
   </section>
 
   <h2>What is inside</h2>

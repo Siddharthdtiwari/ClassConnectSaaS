@@ -122,6 +122,15 @@ app.use(async (req, res, next) => {
   }
 });
 
+// One canonical URL per page: /SOLUTIONS and /solutions/ redirect to /solutions (query string kept).
+app.use((req, res, next) => {
+  if (req.method === 'GET' && /^\/solutions\/?$/i.test(req.path) && req.path !== '/solutions') {
+    const q = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    return res.redirect(301, '/solutions' + q);
+  }
+  next();
+});
+
 // --- SOLUTION DETAIL PAGES (SEO) ---
 // These are registered before express.static so they take precedence over any static
 // file that might share a path, and so Google/social crawlers see real per-solution
@@ -209,7 +218,7 @@ const CLASS10_PYQ_SLUGS = ["marathi","english","hindi","mathematics-part-i","mat
 const PAGE_META = {
   solutions: {
     title: 'Free Maharashtra Board PYQ Books & Textbook Solutions | ClassConnect',
-    description: 'Free Maharashtra Board study material: Class 10 and Class 12 Science PYQ books (PDF) with chapter-wise board questions, plus textbook solutions for Class 5 to 10. Download free on ClassConnect.',
+    description: 'Free Maharashtra Board study material: Class 10 and Class 12 (Science, Commerce, Arts) PYQ books as PDF with chapter-wise board questions, plus textbook solutions. Download free on ClassConnect.',
     canonical: '/solutions',
     ogImage: '/books/og/solutions.jpg'
   }
@@ -253,6 +262,7 @@ async function renderAppShell(res, solution, page) {
   if (pageMeta) {
     let items = '';
     const pyqLinks = [...CLASS10_PYQ_SLUGS.map(x => [x, 10]), ...CLASS12_SLUGS.map(x => [x, 12])].map(([x, c]) => `<li><a href="/solutions/${x}-class-${c}-pyq-2027">Class ${c} ${x.replace(/-/g, ' ')} PYQ 2027</a></li>`).join('');
+    const streamLinks = [...CLASS12_COMMERCE_SLUGS.map(x => [x, 'commerce', 'Commerce']), ...CLASS12_ARTS_SLUGS.map(x => [x, 'arts', 'Arts'])].map(([x, k, L]) => `<li><a href="/solutions/${x}-class-12-${k}-pyq-2027">Class 12 ${L} ${x.replace(/-/g, ' ')} PYQ 2027</a></li>`).join('');
     try {
       await connectToDatabase();
       const list = await Solution.find({ isActive: true, slug: { $nin: [null, ''] } }).select('slug title').sort({ createdAt: -1 }).lean();
@@ -261,7 +271,7 @@ async function renderAppShell(res, solution, page) {
       console.error('Solutions list for crawlers unavailable:', err.message);
     }
     html = scopeShell(html, escapeHtml(pageMeta.title),
-      `<p>${escapeHtml(pageMeta.description)}</p>\n      <ul><li><a href="/10th-maharashtra-board-pyq-book">Free 10th Maharashtra Board PYQ Book 2027</a></li><li><a href="/12th-science-maharashtra-board-pyq-book">Free 12th Science Maharashtra Board PYQ Book 2027</a></li><li><a href="/coaching-class-management-software">Coaching class management software</a></li>${pyqLinks}</ul>\n      <ul>${items}</ul>`);
+      `<p>${escapeHtml(pageMeta.description)}</p>\n      <ul><li><a href="/10th-maharashtra-board-pyq-book">Free 10th Maharashtra Board PYQ Book 2027</a></li><li><a href="/12th-science-maharashtra-board-pyq-book">Free 12th Science Maharashtra Board PYQ Book 2027</a></li><li><a href="/12th-commerce-maharashtra-board-pyq-book">Free 12th Commerce Maharashtra Board PYQ Book 2027</a></li><li><a href="/12th-arts-maharashtra-board-pyq-book">Free 12th Arts Maharashtra Board PYQ Book 2027</a></li><li><a href="/coaching-class-management-software">Coaching class management software</a></li>${pyqLinks}${streamLinks}</ul>\n      <ul>${items}</ul>`);
     const t = escapeHtml(pageMeta.title);
     const d = escapeHtml(pageMeta.description);
     const c = escapeHtml(SITE_URL + pageMeta.canonical);
@@ -285,6 +295,8 @@ async function renderAppShell(res, solution, page) {
 }
 
 app.get('/coaching-class-management-software', (req, res) => res.sendFile(path.join(__dirname, 'ebook', 'software.html')));
+app.get('/privacy', (req, res) => res.sendFile(path.join(__dirname, 'ebook', 'privacy.html')));
+app.get('/terms', (req, res) => res.sendFile(path.join(__dirname, 'ebook', 'terms.html')));
 
 // Class 10 PYQ subject pages are static HTML (text a crawler can read without JavaScript).
 app.get(/^\/solutions\/(marathi|english|hindi|mathematics-part-i|mathematics-part-ii|science-and-technology-part-i|science-and-technology-part-ii|history-and-political-science|geography)-class-10-pyq-2027\/?$/, (req, res) => {
@@ -294,6 +306,16 @@ app.get(/^\/solutions\/(marathi|english|hindi|mathematics-part-i|mathematics-par
 // Class 12 Science PYQ subject pages are static HTML too.
 app.get(/^\/solutions\/(physics|chemistry|mathematics-and-statistics|biology|computer-science-paper-i|computer-science-paper-ii|electronics-paper-i|electronics-paper-ii|english|hindi|marathi)-class-12-pyq-2027\/?$/, (req, res) => {
   res.sendFile(path.join(__dirname, 'ebook', '12th', 'subjects', `${req.params[0]}.html`));
+});
+
+// Class 12 Commerce and Arts PYQ books and subject pages are static HTML as well.
+const CLASS12_COMMERCE_SLUGS = ["book-keeping-and-accountancy", "economics", "organisation-of-commerce-and-management", "secretarial-practice", "mathematics-and-statistics", "english", "hindi", "marathi"];
+const CLASS12_ARTS_SLUGS = ["history", "political-science", "geography", "sociology", "psychology", "logic", "philosophy", "economics", "english", "hindi", "marathi"];
+app.get(new RegExp('^/solutions/(' + CLASS12_COMMERCE_SLUGS.join('|') + ')-class-12-commerce-pyq-2027/?$'), (req, res) => {
+  res.sendFile(path.join(__dirname, 'ebook', '12th-commerce', 'subjects', `${req.params[0]}.html`));
+});
+app.get(new RegExp('^/solutions/(' + CLASS12_ARTS_SLUGS.join('|') + ')-class-12-arts-pyq-2027/?$'), (req, res) => {
+  res.sendFile(path.join(__dirname, 'ebook', '12th-arts', 'subjects', `${req.params[0]}.html`));
 });
 
 // Canonical, crawlable solution detail page.
@@ -329,9 +351,15 @@ app.get('/sitemap.xml', async (req, res) => {
     const solutions = await Solution.find({ isActive: true, slug: { $nin: [null, ''] } }).select('slug updatedAt');
     const staticUrls = [
       { loc: `${SITE_URL}/coaching-class-management-software`, lastmod: '2026-12-06', changefreq: 'monthly', priority: '0.9' },
+      { loc: `${SITE_URL}/privacy`, lastmod: '2026-12-21', changefreq: 'yearly', priority: '0.3' },
+      { loc: `${SITE_URL}/terms`, lastmod: '2026-12-21', changefreq: 'yearly', priority: '0.3' },
       { loc: `${SITE_URL}/10th-maharashtra-board-pyq-book`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '0.9' },
       { loc: `${SITE_URL}/12th-science-maharashtra-board-pyq-book`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '0.9' },
       ...CLASS12_SLUGS.map(s => ({ loc: `${SITE_URL}/solutions/${s}-class-12-pyq-2027`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '0.7' })),
+      { loc: `${SITE_URL}/12th-commerce-maharashtra-board-pyq-book`, lastmod: '2026-12-21', changefreq: 'weekly', priority: '0.9' },
+      { loc: `${SITE_URL}/12th-arts-maharashtra-board-pyq-book`, lastmod: '2026-12-21', changefreq: 'weekly', priority: '0.9' },
+      ...CLASS12_COMMERCE_SLUGS.map(s => ({ loc: `${SITE_URL}/solutions/${s}-class-12-commerce-pyq-2027`, lastmod: '2026-12-21', changefreq: 'weekly', priority: '0.7' })),
+      ...CLASS12_ARTS_SLUGS.map(s => ({ loc: `${SITE_URL}/solutions/${s}-class-12-arts-pyq-2027`, lastmod: '2026-12-21', changefreq: 'weekly', priority: '0.7' })),
       { loc: `${SITE_URL}/`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '1.0' },
       { loc: `${SITE_URL}/solutions`, lastmod: new Date().toISOString().slice(0, 10), changefreq: 'daily', priority: '0.8' }
     ];
@@ -358,6 +386,8 @@ ${u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : ''}    <changefreq>${u.c
 const EBOOK_DIR = path.join(__dirname, 'ebook');
 app.get('/10th-maharashtra-board-pyq-book', (req, res) => res.sendFile(path.join(EBOOK_DIR, 'index.html')));
 app.get('/12th-science-maharashtra-board-pyq-book', (req, res) => res.sendFile(path.join(EBOOK_DIR, '12th', 'index.html')));
+app.get('/12th-commerce-maharashtra-board-pyq-book', (req, res) => res.sendFile(path.join(EBOOK_DIR, '12th-commerce', 'index.html')));
+app.get('/12th-arts-maharashtra-board-pyq-book', (req, res) => res.sendFile(path.join(EBOOK_DIR, '12th-arts', 'index.html')));
 app.use('/books', express.static(EBOOK_DIR, { index: false, maxAge: '1d' }));
 
 // Serve the built React app's static files. Vite emits content-hashed filenames under
@@ -487,7 +517,7 @@ transporter.verify(function (error, success) {
 const EMAIL_FORMAT_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 app.post('/api/contact', contactLimiter, async (req, res) => {
-  let { name, phone, email, institute } = req.body;
+  let { name, phone, email, institute, students, callTime } = req.body;
 
   // Basic validation
   if (!name || !email || !institute) {
@@ -503,6 +533,15 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
   phone = clean(phone);
   email = clean(email);
   institute = clean(institute);
+  // Optional context for the demo call, accepted only from a fixed list so nothing free-form reaches the email.
+  const STUDENT_BANDS = ['Under 50', '50 to 100', '100 to 300', 'Over 300'];
+  const CALL_TIMES = ['Morning (9 to 12)', 'Afternoon (12 to 4)', 'Evening (4 to 8)'];
+  students = STUDENT_BANDS.includes(students) ? students : '';
+  callTime = CALL_TIMES.includes(callTime) ? callTime : '';
+  // A phone number, when given, must be a valid 10-digit Indian mobile number (optional +91 / 0 prefix).
+  if (phone && !/^(?:\+?91[\s-]?|0)?[6-9]\d{9}$/.test(phone.replace(/[\s-]+/g, ''))) {
+    return res.status(400).json({ error: 'Please enter a valid 10-digit mobile number.' });
+  }
   if (!name || !institute) {
     return res.status(400).json({ error: 'Name, email, and institute are required fields.' });
   }
@@ -521,7 +560,7 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
       replyTo: email,
       to: process.env.ADMIN_EMAIL, // Who should receive the leads
       subject: `New Lead: ${name} (${institute}) - ClassConnect`,
-      text: `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nInstitute: ${institute}`,
+      text: `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nInstitute: ${institute}\nStudents: ${students || 'not given'}\nBest time to call: ${callTime || 'not given'}`,
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333333; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="border-bottom: 2px solid #7c3aed; padding-bottom: 15px; margin-bottom: 20px;">
@@ -544,6 +583,14 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
             <tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #eeeeee; color: #666666;"><strong>Institute</strong></td>
               <td style="padding: 10px 0; border-bottom: 1px solid #eeeeee;">${safeInstitute}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px 0; border-bottom: 1px solid #eeeeee; color: #666666;"><strong>Students</strong></td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #eeeeee;">${escapeHtml(students) || 'Not given'}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px 0; border-bottom: 1px solid #eeeeee; color: #666666;"><strong>Best time</strong></td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #eeeeee;">${escapeHtml(callTime) || 'Not given'}</td>
             </tr>
           </table>
         </div>
