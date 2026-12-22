@@ -54,7 +54,8 @@ function matchesSearch(sol, search) {
   const h = hay(sol)
   // every typed word must match (directly, or through its alias phrase)
   const padded = ` ${h} `
-  return words.every(w => h.includes(w) || (ALIASES[w] && padded.includes(` ${ALIASES[w]} `)))
+  // a number must match a whole word ("6" is Class 6, not the 6 inside "467 questions"); text matches anywhere
+  return words.every(w => (/^\d+$/.test(w) ? padded.includes(` ${w} `) : h.includes(w)) || (ALIASES[w] && padded.includes(` ${ALIASES[w]} `)))
 }
 const uniq = arr => [...new Set(arr.filter(Boolean))]
 const byClassThenName = (a, b) => (parseInt(a, 10) || 0) - (parseInt(b, 10) || 0) || String(a).localeCompare(String(b))
@@ -177,6 +178,9 @@ export default function Solutions() {
       </section>
 
       <h2 className="sr-only">All resources</h2>
+      {solutions !== null && !error && (
+        <p className="results-count" role="status" aria-live="polite">{solutions.length} {solutions.length === 1 ? 'resource' : 'resources'}{anyFilter || query.search ? ' found' : ''}</p>
+      )}
       <div className="solutions-grid">
         {error ? (
           <div className="no-results" style={{ color: 'var(--rt)', borderColor: 'var(--rt)' }}>System Error: Failed to retrieve resources.</div>

@@ -1,6 +1,6 @@
 {
  "pages": 260,
- "total": 2411,
+ "total": 2420,
  "subjects": [
   {
    "slug": "book-keeping-and-accountancy",
@@ -12,7 +12,7 @@
     {
      "no": 1,
      "name": "Partnership: Final Accounts",
-     "questions": 61
+     "questions": 62
     },
     {
      "no": 2,
@@ -50,7 +50,7 @@
      "questions": 11
     }
    ],
-   "questions": 175,
+   "questions": 176,
    "papers": [
     "M24",
     "J24",
@@ -89,9 +89,9 @@
      "q": "Notary Public, Drawer, Drawee, Payee."
     }
    ],
-   "pages": 58,
+   "pages": 60,
    "bookStart": 5,
-   "bookEnd": 60,
+   "bookEnd": 62,
    "marks": 80
   },
   {
@@ -222,8 +222,8 @@
     }
    ],
    "pages": 22,
-   "bookStart": 61,
-   "bookEnd": 80,
+   "bookStart": 63,
+   "bookEnd": 82,
    "marks": 80
   },
   {
@@ -334,8 +334,8 @@
     }
    ],
    "pages": 14,
-   "bookStart": 81,
-   "bookEnd": 92,
+   "bookStart": 83,
+   "bookEnd": 94,
    "marks": 80
   },
   {
@@ -446,8 +446,8 @@
     }
    ],
    "pages": 14,
-   "bookStart": 93,
-   "bookEnd": 104,
+   "bookStart": 95,
+   "bookEnd": 106,
    "marks": 80
   },
   {
@@ -465,7 +465,7 @@
     {
      "no": 2,
      "name": "Matrices",
-     "questions": 16
+     "questions": 17
     },
     {
      "no": 3,
@@ -480,7 +480,7 @@
     {
      "no": 5,
      "name": "Integration",
-     "questions": 74
+     "questions": 76
     },
     {
      "no": 6,
@@ -490,7 +490,7 @@
     {
      "no": 7,
      "name": "Differential Equations",
-     "questions": 22
+     "questions": 24
     },
     {
      "no": 8,
@@ -520,15 +520,15 @@
     {
      "no": 13,
      "name": "Assignment Problem and Sequencing",
-     "questions": 7
+     "questions": 8
     },
     {
      "no": 14,
      "name": "Probability Distribution",
-     "questions": 21
+     "questions": 23
     }
    ],
-   "questions": 291,
+   "questions": 299,
    "papers": [
     "M24",
     "J24",
@@ -547,8 +547,8 @@
    ],
    "repeated": [],
    "pages": 64,
-   "bookStart": 105,
-   "bookEnd": 166,
+   "bookStart": 107,
+   "bookEnd": 168,
    "marks": 80
   },
   {
@@ -616,8 +616,8 @@
    ],
    "repeated": [],
    "pages": 42,
-   "bookStart": 167,
-   "bookEnd": 206,
+   "bookStart": 169,
+   "bookEnd": 208,
    "marks": 80
   },
   {
@@ -731,8 +731,8 @@
     }
    ],
    "pages": 30,
-   "bookStart": 207,
-   "bookEnd": 234,
+   "bookStart": 209,
+   "bookEnd": 236,
    "marks": 80
   },
   {
@@ -834,8 +834,8 @@
     }
    ],
    "pages": 22,
-   "bookStart": 235,
-   "bookEnd": 254,
+   "bookStart": 237,
+   "bookEnd": 256,
    "marks": 80
   }
  ]

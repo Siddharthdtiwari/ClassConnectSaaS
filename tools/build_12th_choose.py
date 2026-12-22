@@ -4,7 +4,7 @@ usage: py -I -X utf8 tools/build_12th_choose.py"""
 import os, re, sys, html, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); REPO = os.path.dirname(HERE); EBOOK = os.path.join(REPO, 'ebook')
 import site_chrome
-SITE = 'https://classconnects.vercel.app'; E = html.escape
+SITE = 'https://classconnect.madebygrads.me'; E = html.escape
 src = open(os.path.join(EBOOK, 'subjects', 'marathi.html'), encoding='utf-8').read().replace('\r\n', '\n')
 STYLE = re.search(r'<style>.*?</style>', src, re.S).group(0)
 EXTRA = '''<style>.streams{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:clamp(1.5rem,4vw,3rem);margin:2.25rem 0 3rem}
@@ -21,8 +21,8 @@ html[data-theme=dark] .bk .go{background:#7c3aed}
 .bk:focus-visible{outline:.2rem solid var(--pm);outline-offset:.5rem;border-radius:1rem}
 .faq details{background:var(--card);border:1px solid var(--bd2);border-radius:1rem;padding:.9rem 1.2rem;margin:.6rem 0}.faq summary{cursor:pointer;font-weight:600}.faq p{margin:.6rem 0 0;color:var(--fd)}</style>'''
 CARDS = [('Science', '/12th-science-maharashtra-board-pyq-book', 11, '3,738', 240, 'Physics, Chemistry, Maths and Statistics, Biology, Computer Science, Electronics, English, Hindi, Marathi.'),
-         ('Commerce', '/12th-commerce-maharashtra-board-pyq-book', 8, '2,411', 260, 'Book-keeping and Accountancy, Economics, Organisation of Commerce and Management, Secretarial Practice, Maths and Statistics, English, Hindi, Marathi.'),
-         ('Arts', '/12th-arts-maharashtra-board-pyq-book', 11, '3,218', 200, 'History, Geography, Political Science, Economics, Psychology, Sociology, Philosophy, Logic, English, Hindi, Marathi.')]
+         ('Commerce', '/12th-commerce-maharashtra-board-pyq-book', 8, '2,420', 260, 'Book-keeping and Accountancy, Economics, Organisation of Commerce and Management, Secretarial Practice, Maths and Statistics, English, Hindi, Marathi.'),
+         ('Arts', '/12th-arts-maharashtra-board-pyq-book', 11, '3,061', 216, 'History, Geography, Political Science, Economics, Psychology, Sociology, Philosophy, Logic, English, Hindi, Marathi.')]
 title = 'Class 12 Maharashtra Board PYQ Books: Choose Your Stream | ClassConnect'
 desc = 'Free Class 12 Maharashtra Board previous-year question books. Choose Science, Commerce or Arts.'
 COVER = {'Science': '/books/12th/cover.jpg', 'Commerce': '/books/12th-commerce/cover.jpg', 'Arts': '/books/12th-arts/cover.jpg'}
@@ -34,7 +34,7 @@ cards = ''.join(card(*c) for c in CARDS)
 FAQ = [
  ('Which Class 12 streams have a free Maharashtra Board PYQ book on ClassConnect?', 'Science, Commerce and Arts. Each stream has one free e-book with its board questions arranged chapter by chapter, plus a separate PDF for every subject.'),
  ('Are the Class 12 PYQ books free?', 'Yes. Every book and every subject PDF can be downloaded or read online for free, with no sign-up.'),
- ('Which years do the Class 12 PYQ books cover?', 'Board papers from March 2022 to June 2026. A question that repeated is printed once with every year it appeared.'),
+ ('Which years do the Class 12 PYQ books cover?', 'Board papers from March 2022 to June 2026 for Science and Arts. Commerce core subjects start in March 2024; only its language papers go back to 2022. A question that repeated is printed once with every year it appeared.'),
  ('Do the books include answers?', 'No. They contain questions only, grouped by chapter. They are not an answer key.'),
  ('Is this the official Maharashtra Board question paper?', 'No. These are independent study aids compiled by ClassConnect from past papers. They are not published or endorsed by the Maharashtra State Board of Secondary and Higher Secondary Education.'),
 ]
@@ -57,7 +57,7 @@ out = f'''<!doctype html>
 <link rel="canonical" href="{SITE}/12th-maharashtra-board-pyq-book">
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <link rel="icon" href="/favicon.ico" sizes="any">
-{site_chrome.og_block(title, desc, "/12th-maharashtra-board-pyq-book", "/books/og/12th-pyq-book.jpg", "Class 12 Maharashtra Board PYQ books: Science, Commerce and Arts")}
+{site_chrome.og_block(title, desc, "/12th-maharashtra-board-pyq-book", "/books/og/12th-streams.jpg", "Class 12 Maharashtra Board PYQ books: Science, Commerce and Arts")}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=optional" rel="stylesheet">
@@ -69,7 +69,7 @@ out = f'''<!doctype html>
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">ClassConnect</a> › Class 12 PYQ</nav>
   <h1><span class="o">Class 12</span> PYQ books</h1>
-  <p>ClassConnect publishes three free Class 12 Maharashtra Board PYQ books, one each for Science, Commerce and Arts: 9,367 HSC board questions from March 2022 to June 2026, grouped chapter by chapter, with a separate PDF for every subject. The books contain questions only, with no answer key. Which stream are you in?</p>
+  <p>ClassConnect publishes three free Class 12 Maharashtra Board PYQ books, one each for Science, Commerce and Arts: 9,219 HSC board questions from papers set between March 2022 and June 2026 (the Commerce core subjects start in March 2024), grouped chapter by chapter, with a separate PDF for every subject. The books contain questions only, with no answer key. Which stream are you in?</p>
   <h2 class="sr-only">Choose your stream</h2><div class="streams">{cards}</div>
   {faq_html}
 </main>

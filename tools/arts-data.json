@@ -1,6 +1,6 @@
 {
- "pages": 200,
- "total": 3218,
+ "pages": 216,
+ "total": 3061,
  "subjects": [
   {
    "slug": "history",
@@ -244,7 +244,7 @@
     {
      "no": 1,
      "name": "Population",
-     "questions": 47
+     "questions": 45
     },
     {
      "no": 2,
@@ -254,17 +254,17 @@
     {
      "no": 3,
      "name": "Agriculture and Primary Activities",
-     "questions": 37
+     "questions": 35
     },
     {
      "no": 4,
      "name": "Industries and Resources",
-     "questions": 39
+     "questions": 36
     },
     {
      "no": 5,
      "name": "Transport, Communication and Trade",
-     "questions": 15
+     "questions": 16
     },
     {
      "no": 6,
@@ -274,15 +274,15 @@
     {
      "no": 7,
      "name": "Regional Development, Tourism and Maps",
-     "questions": 17
+     "questions": 16
     },
     {
      "no": 8,
      "name": "Other topics",
-     "questions": 35
+     "questions": 29
     }
    ],
-   "questions": 215,
+   "questions": 202,
    "papers": [
     "M22",
     "M23",
@@ -342,9 +342,9 @@
      "q": "Hunting and loss of ecosystem"
     }
    ],
-   "pages": 12,
+   "pages": 14,
    "bookStart": 37,
-   "bookEnd": 46,
+   "bookEnd": 48,
    "marks": 80
   },
   {
@@ -457,8 +457,8 @@
     }
    ],
    "pages": 14,
-   "bookStart": 47,
-   "bookEnd": 58,
+   "bookStart": 49,
+   "bookEnd": 60,
    "marks": 80
   },
   {
@@ -471,32 +471,32 @@
     {
      "no": 1,
      "name": "Personality",
-     "questions": 22
+     "questions": 20
     },
     {
      "no": 2,
      "name": "Intelligence and Cognitive Processes",
-     "questions": 72
+     "questions": 69
     },
     {
      "no": 3,
      "name": "Motivation and Emotion",
-     "questions": 24
+     "questions": 23
     },
     {
      "no": 4,
      "name": "Stress and Coping",
-     "questions": 36
+     "questions": 33
     },
     {
      "no": 5,
      "name": "Psychological Disorders and Therapies",
-     "questions": 25
+     "questions": 24
     },
     {
      "no": 6,
      "name": "Social Psychology and Attitudes",
-     "questions": 17
+     "questions": 10
     },
     {
      "no": 7,
@@ -509,7 +509,7 @@
      "questions": 71
     }
    ],
-   "questions": 286,
+   "questions": 269,
    "papers": [
     "M22",
     "M23",
@@ -552,6 +552,11 @@
     {
      "times": 2,
      "chapter": 2,
+     "q": "Explain the steps in problem solving. Points : (i) Defining the problem (ii) Generating alternative solutions (iii) Selecting a solution (iv) Implementing and follow up on the solution"
+    },
+    {
+     "times": 2,
+     "chapter": 2,
      "q": "Explain the applications of intelligence testing in various areas."
     },
     {
@@ -563,16 +568,11 @@
      "times": 2,
      "chapter": 4,
      "q": "Post Traumatic Stress Disorder"
-    },
-    {
-     "times": 2,
-     "chapter": 4,
-     "q": "Explain the nature of Post Traumatic Stress Disorder — Points : (i) Meaning (ii) Shock stage (iii) Suggestible stage (iv) Recovery stage"
     }
    ],
-   "pages": 14,
-   "bookStart": 59,
-   "bookEnd": 70,
+   "pages": 16,
+   "bookStart": 61,
+   "bookEnd": 74,
    "marks": 80
   },
   {
@@ -585,17 +585,17 @@
     {
      "no": 1,
      "name": "Introduction: Basic Concepts of Logic",
-     "questions": 68
+     "questions": 3
     },
     {
      "no": 2,
      "name": "Propositions and the Square of Opposition",
-     "questions": 51
+     "questions": 3
     },
     {
      "no": 3,
      "name": "Syllogism",
-     "questions": 12
+     "questions": 6
     },
     {
      "no": 4,
@@ -605,20 +605,20 @@
     {
      "no": 5,
      "name": "Symbolic Logic and Truth Tables",
-     "questions": 3
+     "questions": 25
     },
     {
      "no": 6,
      "name": "Induction and Scientific Method",
-     "questions": 25
+     "questions": 5
     },
     {
      "no": 7,
      "name": "Other topics",
-     "questions": 11
+     "questions": 1
     }
    ],
-   "questions": 172,
+   "questions": 45,
    "papers": [
     "M24",
     "J24",
@@ -629,31 +629,10 @@
     "July 2024",
     "March 2025"
    ],
-   "repeated": [
-    {
-     "times": 2,
-     "chapter": 1,
-     "q": "A tentative solution to the problem."
-    },
-    {
-     "times": 2,
-     "chapter": 1,
-     "q": "Formal ground of Induction"
-    },
-    {
-     "times": 2,
-     "chapter": 1,
-     "q": "A term cannot be distributed in the conclusion unless it is distributed in the premise."
-    },
-    {
-     "times": 2,
-     "chapter": 7,
-     "q": "Explain ‘Independent variable’ with an example."
-    }
-   ],
-   "pages": 10,
-   "bookStart": 71,
-   "bookEnd": 78,
+   "repeated": [],
+   "pages": 22,
+   "bookStart": 75,
+   "bookEnd": 94,
    "marks": 80
   },
   {
@@ -730,8 +709,8 @@
     }
    ],
    "pages": 10,
-   "bookStart": 79,
-   "bookEnd": 86,
+   "bookStart": 95,
+   "bookEnd": 102,
    "marks": 80
   },
   {
@@ -862,8 +841,8 @@
     }
    ],
    "pages": 22,
-   "bookStart": 87,
-   "bookEnd": 106,
+   "bookStart": 103,
+   "bookEnd": 122,
    "marks": 80
   },
   {
@@ -931,8 +910,8 @@
    ],
    "repeated": [],
    "pages": 42,
-   "bookStart": 107,
-   "bookEnd": 146,
+   "bookStart": 123,
+   "bookEnd": 162,
    "marks": 80
   },
   {
@@ -1046,8 +1025,8 @@
     }
    ],
    "pages": 30,
-   "bookStart": 147,
-   "bookEnd": 174,
+   "bookStart": 163,
+   "bookEnd": 190,
    "marks": 80
   },
   {
@@ -1149,8 +1128,8 @@
     }
    ],
    "pages": 22,
-   "bookStart": 175,
-   "bookEnd": 194,
+   "bookStart": 191,
+   "bookEnd": 210,
    "marks": 80
   }
  ]

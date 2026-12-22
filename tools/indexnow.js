@@ -1,6 +1,6 @@
 // Run after a deployment:  node tools/indexnow.js
 // Sends every URL in the live sitemap to IndexNow (Bing and others). Google does not use IndexNow.
-const HOST = 'classconnects.vercel.app';
+const HOST = 'classconnect.madebygrads.me';
 const KEY = 'dbf3202a10f591d2a05167a6a243cfa7';
 
 (async () => {

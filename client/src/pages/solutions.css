@@ -96,3 +96,5 @@
 
 [data-theme="light"] .sol-tag-playlist, [data-theme="light"] .btn-sol-main { color: #43266f; }
 [data-theme="dark"] .sol-tag-playlist, [data-theme="dark"] .btn-sol-main { color: #c4b5fd; }
+
+.results-count { max-width: 75rem; margin: 0 auto .75rem; padding: 0 1.5rem; font-size: .9375rem; color: var(--fg-dim); }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 // Floating "chat on WhatsApp" button shown on every public page (the static pages carry the same one from tools/site_chrome.py).
-const NUMBER = '918451826909'
+const NUMBER = '919324633166'
 const TEXT = encodeURIComponent("Hi ClassConnect, I'd like a demo for my coaching class.")
 
 export default function WhatsAppButton() {

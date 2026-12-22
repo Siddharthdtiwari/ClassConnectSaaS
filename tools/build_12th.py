@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 import sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); REPO = os.path.dirname(HERE); EBOOK = os.path.join(REPO, 'ebook')
 PDFS = r'D:/Tuition/2026-27/08 12th Science Board Papers/10. 12th Pyqs'
-SITE = 'https://classconnects.vercel.app'
+SITE = 'https://classconnect.madebygrads.me'
 DATE = '2026-12-06'
 BOOK_URL = '/12th-science-maharashtra-board-pyq-book'
 BOOK_PDF = '/books/12th/maharashtra-board-class-12-science-pyq-2027.pdf'
@@ -21,6 +21,13 @@ TITLE = {'physics': 'Physics', 'chemistry': 'Chemistry', 'mathematics-and-statis
          'computer-science-paper-i': 'Computer Science Paper I', 'computer-science-paper-ii': 'Computer Science Paper II',
          'electronics-paper-i': 'Electronics Paper I', 'electronics-paper-ii': 'Electronics Paper II', 'english': 'English', 'hindi': 'Hindi', 'marathi': 'Marathi'}
 SHORT = {'mathematics-and-statistics': 'Maths', 'computer-science-paper-i': 'Computer Sci 1', 'computer-science-paper-ii': 'Computer Sci 2', 'electronics-paper-i': 'Electronics 1', 'electronics-paper-ii': 'Electronics 2'}
+def sub_line(title, line):
+    """Secondary label under a subject heading, without repeating the heading ("English" + "English (Yuvakbharati)" -> "(Yuvakbharati)")."""
+    n = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
+    if n(line) == n(title): return ''
+    if line.lower().startswith(title.lower()): line = line[len(title):].strip(' ,-:')
+    return line
+
 def surl(s): return f'/solutions/{s["slug"]}-class-12-pyq-2027'
 def spdf(s): return f'/books/12th/{s["slug"]}-pyq-2027.pdf'
 def num(n): return f'{n:,}'
@@ -144,7 +151,7 @@ def subject_page(s):
   <section class="sub" style="margin-top:40px">
     <h3>Run a coaching class?</h3>
     <p>ClassConnect also makes software for coaching and tuition classes: attendance, fees with PDF receipts, tests and a parent portal. Set up within a day.</p>
-    <div class="row"><a href="/coaching-class-management-software">See the software</a><a href="https://wa.me/918451826909?text=Hi%2C%20I%20want%20a%20ClassConnect%20demo%20for%20my%20coaching%20class." rel="noopener">WhatsApp for a demo</a></div>
+    <div class="row"><a href="/coaching-class-management-software">See the software</a><a href="https://wa.me/919324633166?text=Hi%2C%20I%20want%20a%20ClassConnect%20demo%20for%20my%20coaching%20class." rel="noopener">WhatsApp for a demo</a></div>
   </section>
 
   <h2>Other Class 12 Science subjects</h2>
@@ -183,7 +190,7 @@ def book_page():
         unit = 'sections' if s['slug'] in ('english', 'hindi', 'marathi') else 'chapters'
         lst = ''.join(f'<li>{E(c["name"])}</li>' for c in s['chapters'])
         cards += f'''    <article class="sub" id="{s['slug']}">
-      <h3>{E(TITLE[s['slug']])}{('' if re.sub(r'[^a-z0-9]', '', s['line'].lower()) == re.sub(r'[^a-z0-9]', '', TITLE[s['slug']].lower()) else ' <span>' + E(s['line']) + '</span>')}</h3>
+      <h3>{E(TITLE[s['slug']])}{(' <span>' + E(sub_line(TITLE[s['slug']], s['line'])) + '</span>' if sub_line(TITLE[s['slug']], s['line']) else '')}</h3>
       <p class="meta"><span><b>{s['questions']}</b>questions</span><span><b>{len(s['papers'])}</b>papers</span><span><b>{s['bookStart']}–{s['bookEnd']}</b>pages</span></p>
       <details><summary>{len(s['chapters'])} {unit} covered</summary><ol lang="{s['lang']}">{lst}</ol></details>
       <div class="row"><a class="go" href="{surl(s)}">Questions by {unit[:-1]} →</a><a href="{BOOK_PDF}#page={s['bookStart']}">Open in full book</a></div>
@@ -272,7 +279,7 @@ def card(path, kicker, l1, l2, foot):
     d.text((70, 250), l2.upper(), font=font(UNB, 78, 900), fill=(93, 58, 155))
     d.rounded_rectangle([70, 480, 1130, 560], 40, fill=(255, 255, 255, 235), outline=(215, 207, 232), width=2)
     d.text((110, 500), foot, font=font(INT, 32, 600), fill=(12, 12, 12))
-    d.text((1130 - 20, 500), 'classconnects.vercel.app', font=font(INT, 30, 500), fill=(93, 58, 155), anchor='ra')
+    d.text((1130 - 20, 500), 'classconnect.madebygrads.me', font=font(INT, 30, 500), fill=(93, 58, 155), anchor='ra')
     im.save(path, quality=90)
 OG = os.path.join(EBOOK, 'og')
 card(os.path.join(OG, '12th-pyq-book.jpg'), 'Maharashtra Board · HSC', '12th Science', 'PYQ Book 2027', f'{num(TOTAL)} questions · {len(S)} subjects · Free PDF')

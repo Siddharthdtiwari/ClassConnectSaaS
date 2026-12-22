@@ -341,7 +341,7 @@ export default function Landing() {
                 <div className="free-body">
                   <div className="free-kicker">Class 12 Commerce · HSC · March 2027</div>
                   <h3>12th Commerce PYQ Book</h3>
-                  <p>2,411 board questions · 8 subjects · English medium</p>
+                  <p>2,420 board questions · 8 subjects · English medium</p>
                   <span className="free-cta">Download free PDF →</span>
                 </div>
               </a>
@@ -350,7 +350,7 @@ export default function Landing() {
                 <div className="free-body">
                   <div className="free-kicker">Class 12 Arts · HSC · March 2027</div>
                   <h3>12th Arts PYQ Book</h3>
-                  <p>3,218 board questions · 11 subjects · English medium</p>
+                  <p>3,061 board questions · 11 subjects · English medium</p>
                   <span className="free-cta">Download free PDF →</span>
                 </div>
               </a>
@@ -442,7 +442,7 @@ export default function Landing() {
                 <h3>Get in Touch</h3>
                 <p>Reach us directly or submit a request and we will respond within one business day with a personalised demo.</p>
                 <div className="contact-list">
-                  <div><span>Phone / WhatsApp</span>8451826909</div>
+                  <div><span>Phone / WhatsApp</span>9324633166</div>
                   <div><span>Email</span>classconnectsupport@gmail.com</div>
                   <div><span>Location</span>Andheri East, Mumbai</div>
                 </div>

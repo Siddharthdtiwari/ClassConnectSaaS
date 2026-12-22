@@ -10,7 +10,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); REPO = os.path.dirname(HERE); EBOOK = os.path.join(REPO, 'ebook')
 from stream_config import STREAMS
 STREAM = sys.argv[1]; C = STREAMS[STREAM]; LAB = C['Label']
-SITE = 'https://classconnects.vercel.app'
+SITE = 'https://classconnect.madebygrads.me'
 DATE = '2026-12-21'
 BOOK_URL = C['book_url']
 DIRN = C['dir']
@@ -20,11 +20,31 @@ E = html.escape
 D = json.load(open(os.path.join(HERE, f'{STREAM}-data.json'), encoding='utf-8'))
 S = D['subjects']
 TITLE = {s['slug']: s['name'] for s in S}
+def sub_line(title, line):
+    """Secondary label under a subject heading, without repeating the heading ("English" + "English (Yuvakbharati)" -> "(Yuvakbharati)")."""
+    n = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
+    if n(line) == n(title): return ''
+    if line.lower().startswith(title.lower()): line = line[len(title):].strip(' ,-:')
+    return line
+
 def surl(s): return f'/solutions/{s["slug"]}-{C["suffix"]}'
 def spdf(s): return f'/books/{DIRN}/{s["slug"]}-pyq-2027.pdf'
 def num(n): return f'{n:,}'
 TOTAL = D['total']; PAGES = D['pages']
 PAPER_MIN = min(len(s['papers']) for s in S); PAPER_MAX = max(len(s['papers']) for s in S)
+# the real span of the papers in this bank (Commerce starts in March 2024), never a fixed range
+_ORD = {'M': 3, 'N': 6, 'J': 7}; _MN = {'M': 'March', 'N': 'June', 'J': 'July'}
+_key = lambda t: (int(t[1:]), _ORD[t[0]])
+_tags = sorted({t for s_ in S for t in s_['papers']}, key=_key)
+# headline range = where most subjects start; subjects that go further back are named in EARLIER_NOTE
+import collections as _c
+_firsts = _c.Counter(min(s_['papers'], key=_key) for s_ in S)
+_core = max(_firsts, key=lambda t: (_firsts[t], -_key(t)[0]))
+_early = [s_ for s_ in S if _key(min(s_['papers'], key=_key)) < _key(_core)]
+EARLIER_NOTE = (' Only the language subjects (' + ', '.join(TITLE[s_['slug']] for s_ in _early) + f') go further back, to {_MN[min(_tags, key=_key)[0]]} 20{min(_tags, key=_key)[1:]}.') if _early else ''
+_tags = [t for t in _tags if _key(t) >= _key(_core)]
+FIRST_TXT = f'{_MN[_tags[0][0]]} 20{_tags[0][1:]}'; LAST_TXT = f'{_MN[_tags[-1][0]]} 20{_tags[-1][1:]}'
+RANGE_TXT = f'{FIRST_TXT} to {LAST_TXT}'; YEARS_TXT = f'20{_tags[0][1:]}–20{_tags[-1][1:]}'
 LANG_SLUGS = ('english', 'hindi', 'marathi')
 OTHERS = [(k, v) for k, v in STREAMS.items() if k != STREAM]
 
@@ -147,7 +167,7 @@ def subject_page(s):
   <section class="sub" style="margin-top:40px">
     <h3>Run a coaching class?</h3>
     <p>ClassConnect also makes software for coaching and tuition classes: attendance, fees with PDF receipts, tests and a parent portal. Set up within a day.</p>
-    <div class="row"><a href="/coaching-class-management-software">See the software</a><a href="https://wa.me/918451826909?text=Hi%2C%20I%20want%20a%20ClassConnect%20demo%20for%20my%20coaching%20class." rel="noopener">WhatsApp for a demo</a></div>
+    <div class="row"><a href="/coaching-class-management-software">See the software</a><a href="https://wa.me/919324633166?text=Hi%2C%20I%20want%20a%20ClassConnect%20demo%20for%20my%20coaching%20class." rel="noopener">WhatsApp for a demo</a></div>
   </section>
 
   <h2>Other Class 12 {LAB} subjects</h2>
@@ -164,12 +184,12 @@ def subject_page(s):
 # ---------- book page ----------
 def book_page():
     title = f'12th {LAB} Maharashtra Board PYQ Book PDF 2027 – Free Download'
-    desc = f'Free HSC Class 12 {LAB} PYQ e-book for March 2027: {num(TOTAL)} Maharashtra Board questions from March 2022 to June 2026, chapter-wise, {len(S)} subjects. PDF download.'
+    desc = f'Free HSC Class 12 {LAB} PYQ e-book for March 2027: {num(TOTAL)} Maharashtra Board questions from {RANGE_TXT}, chapter-wise, {len(S)} subjects. PDF download.'
     SUBJ_LIST = ', '.join(TITLE[x['slug']] for x in S if x['slug'] not in LANG_SLUGS)
     faq = [
         (f'Is this Class 12 {LAB} PYQ book free?', f'Yes. The full {PDF_MB} MB PDF can be read online or downloaded free from ClassConnect. No sign-up is needed.'),
         ('Which board and stream is the book for?', f'Maharashtra State Board (HSC), Standard 12, {LAB} stream, English medium. It covers {SUBJ_LIST}, plus the English, Hindi and Marathi language papers.'),
-        ('Which years of board papers are covered?', f'Questions come from HSC {LAB} board papers from March 2022 to June 2026. The number of papers differs by subject ({PAPER_MIN} to {PAPER_MAX}), because some sittings were not available.'),
+        ('Which years of board papers are covered?', f'Questions come from HSC {LAB} board papers from {RANGE_TXT}. The number of papers differs by subject ({PAPER_MIN} to {PAPER_MAX}), because some sittings were not available.{EARLIER_NOTE}'),
         ('Does the book include answers?', 'No. It is a question bank without an answer key. Check your answers with your textbook and your teacher.'),
         ('Is it the official board question paper?', 'No. It is an independent study aid. Questions are compiled by chapter from past papers and a repeated question is printed once with every year it appeared. The official papers belong to the Maharashtra State Board.'),
         ('Can I download a single subject?', 'Yes. Each subject has its own page and PDF, for example Physics, Chemistry, Maths and Biology. See the list on this page.'),
@@ -187,7 +207,7 @@ def book_page():
         unit = 'sections' if s['slug'] in ('english', 'hindi', 'marathi') else 'chapters'
         lst = ''.join(f'<li>{E(c["name"])}</li>' for c in s['chapters'])
         cards += f'''    <article class="sub" id="{s['slug']}">
-      <h3>{E(TITLE[s['slug']])}{('' if re.sub(r'[^a-z0-9]', '', s['line'].lower()) == re.sub(r'[^a-z0-9]', '', TITLE[s['slug']].lower()) else ' <span>' + E(s['line']) + '</span>')}</h3>
+      <h3>{E(TITLE[s['slug']])}{(' <span>' + E(sub_line(TITLE[s['slug']], s['line'])) + '</span>' if sub_line(TITLE[s['slug']], s['line']) else '')}</h3>
       <p class="meta"><span><b>{s['questions']}</b>questions</span><span><b>{len(s['papers'])}</b>papers</span><span><b>{s['bookStart']}–{s['bookEnd']}</b>pages</span></p>
       <details><summary>{len(s['chapters'])} {unit} covered</summary><ol lang="{s['lang']}">{lst}</ol></details>
       <div class="row"><a class="go" href="{surl(s)}">Questions by {unit[:-1]} →</a><a href="{BOOK_PDF}#page={s['bookStart']}">Open in full book</a></div>
@@ -201,12 +221,12 @@ def book_page():
   <section class="hero">
     <div>
       <h1>{first_word(h1)}</h1>
-      <p>The HSC <strong>Previous Year Question Bank for March 2027</strong>: {num(TOTAL)} board questions from March 2022 to June 2026 papers, arranged chapter by chapter, for {len(S)} Standard 12 {LAB} subjects. Compiled by ClassConnect.</p>
+      <p>The HSC <strong>Previous Year Question Bank for March 2027</strong>: {num(TOTAL)} board questions from {RANGE_TXT} papers, arranged chapter by chapter, for {len(S)} Standard 12 {LAB} subjects. Compiled by ClassConnect.</p>
       <div class="btns">
         <a class="btn main" href="{BOOK_PDF}" download>Download free e-book (PDF, {PDF_MB:g} MB)</a>
         <a class="btn" href="{BOOK_PDF}">Read online</a>
       </div>
-      <ul class="facts"><li>{PAGES} pages</li><li>{num(TOTAL)} questions</li><li>{len(S)} subjects</li><li>2022–2026 papers</li><li>Year tags on every question</li></ul>
+      <ul class="facts"><li>{PAGES} pages</li><li>{num(TOTAL)} questions</li><li>{len(S)} subjects</li><li>{YEARS_TXT} papers</li><li>Year tags on every question</li></ul>
     </div>
     <figure style="margin:0"><a href="{BOOK_PDF}"><img src="/books/{DIRN}/cover.jpg" width="909" height="1287" alt="Cover of the Std XII {LAB} Previous Year Question Bank 2027, Maharashtra State Board, by ClassConnect"></a></figure>
   </section>
@@ -277,7 +297,7 @@ def card(path, kicker, l1, l2, foot):
     d.text((70, 250), l2.upper(), font=font(UNB, 78, 900), fill=(93, 58, 155))
     d.rounded_rectangle([70, 480, 1130, 560], 40, fill=(255, 255, 255, 235), outline=(215, 207, 232), width=2)
     d.text((110, 500), foot, font=font(INT, 32, 600), fill=(12, 12, 12))
-    d.text((1130 - 20, 500), 'classconnects.vercel.app', font=font(INT, 30, 500), fill=(93, 58, 155), anchor='ra')
+    d.text((1130 - 20, 500), 'classconnect.madebygrads.me', font=font(INT, 30, 500), fill=(93, 58, 155), anchor='ra')
     im.save(path, quality=90)
 OG = os.path.join(EBOOK, 'og')
 card(os.path.join(OG, f'{DIRN}-pyq-book.jpg'), 'Maharashtra Board · HSC', f'12th {LAB}', 'PYQ Book 2027', f'{num(TOTAL)} questions · {len(S)} subjects · Free PDF')

@@ -13,12 +13,13 @@ const helmet = require('helmet');
 const cors = require('cors');
 const compression = require('compression');
 const rateLimit = require('express-rate-limit');
+const PageView = require('./models/PageView');
 const sanitizeHtml = require('sanitize-html');
 const mongoSanitize = require('express-mongo-sanitize');
 const Solution = require('./models/Solution');
 
 const app = express();
-const SITE_URL = process.env.SITE_URL || 'https://classconnects.vercel.app';
+const SITE_URL = process.env.SITE_URL || 'https://classconnect.madebygrads.me';
 const PORT = process.env.PORT || 3000;
 
 // Vercel sits one hop in front of this app — trust its proxy so req.ip / the
@@ -50,6 +51,16 @@ const SOLUTION_HTML_SANITIZE_OPTIONS = {
   }
 };
 
+// Old address -> new domain (permanent redirect). Off until REDIRECT_OLD_HOST=1 is set on the host,
+// so it can only be switched on once the new domain's DNS is already working.
+const OLD_HOSTS = ['classconnects.vercel.app'];
+app.use((req, res, next) => {
+  if (process.env.REDIRECT_OLD_HOST === '1' && OLD_HOSTS.includes(req.hostname)) {
+    return res.redirect(301, SITE_URL + req.originalUrl);
+  }
+  next();
+});
+
 // Security & Performance Middleware
 app.use(helmet({
   contentSecurityPolicy: false, // Disabled to prevent blocking inline scripts/styles (TinyMCE, fonts)
@@ -57,7 +68,7 @@ app.use(helmet({
 }));
 // Restrict cross-origin access to known front-end origins (same-origin requests from
 // this app's own pages are unaffected by CORS regardless of this list).
-const defaultAllowedOrigins = ['https://classconnects.vercel.app', 'http://localhost:3000'];
+const defaultAllowedOrigins = ['https://classconnect.madebygrads.me', 'https://classconnects.vercel.app', 'http://localhost:3000'];
 const allowedOrigins = process.env.ALLOWED_ORIGINS
   ? process.env.ALLOWED_ORIGINS.split(',').map(o => o.trim()).filter(Boolean)
   : defaultAllowedOrigins;
@@ -426,6 +437,40 @@ const adminLimiter = rateLimit({
   message: { success: false, message: 'Too many requests, please try again later.' }
 });
 
+// ---- Anonymous view counter -------------------------------------------------------------
+const hitLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 120, standardHeaders: true, legacyHeaders: false, message: { ok: false } });
+const BOT_RE = /bot|crawl|spider|slurp|facebookexternalhit|preview|headless|lighthouse|pingdom|uptime|curl|wget|python-requests|node-fetch/i;
+const KEY_PREFIX = process.env.NODE_ENV === 'production' ? '' : 'dev:';
+const istDay = () => new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+const getTotalViews = async () => {
+  const t = await PageView.findOne({ key: KEY_PREFIX + 'total' }).lean();
+  return t ? t.count : 0;
+};
+
+app.post('/api/hit', hitLimiter, async (req, res) => {
+  try {
+    let p = typeof req.body?.path === 'string' ? req.body.path.split('?')[0].split('#')[0] : '/';
+    if (!/^\/[A-Za-z0-9\-_/.]{0,150}$/.test(p)) p = '/';
+    if (p.length > 1) p = p.replace(/\/+$/, '');
+    const isBot = BOT_RE.test(req.get('user-agent') || '');
+    if (!isBot && !p.startsWith('/admin')) {
+      const keys = [KEY_PREFIX + 'total', KEY_PREFIX + 'd:' + istDay(), KEY_PREFIX + 'p:' + p];
+      await PageView.bulkWrite(keys.map(key => ({ updateOne: { filter: { key }, update: { $inc: { count: 1 } }, upsert: true } })));
+    }
+    res.set('Cache-Control', 'no-store').json({ ok: true, total: await getTotalViews() });
+  } catch (err) {
+    res.status(200).json({ ok: false });
+  }
+});
+
+app.get('/api/views', globalApiLimiter, async (req, res) => {
+  try {
+    res.set('Cache-Control', 'public, max-age=60').json({ ok: true, total: await getTotalViews() });
+  } catch (err) {
+    res.status(200).json({ ok: false });
+  }
+});
+
 // Setup Cloudinary Configuration
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -674,6 +719,21 @@ const requireAdmin = (req, res, next) => {
   }
   next();
 };
+
+// Owner-only breakdown: last 30 days and the most viewed pages.
+app.get('/api/admin/views', adminLimiter, requireAdmin, async (req, res) => {
+  try {
+    const rows = await PageView.find({ key: new RegExp('^' + KEY_PREFIX + '(total$|d:|p:)') }).lean();
+    const strip = k => k.slice(KEY_PREFIX.length);
+    const total = (rows.find(r => strip(r.key) === 'total') || {}).count || 0;
+    const days = rows.filter(r => strip(r.key).startsWith('d:')).map(r => ({ day: strip(r.key).slice(2), views: r.count })).sort((a, b) => b.day.localeCompare(a.day)).slice(0, 30);
+    const pages = rows.filter(r => strip(r.key).startsWith('p:')).map(r => ({ path: strip(r.key).slice(2), views: r.count })).sort((a, b) => b.views - a.views).slice(0, 25);
+    res.json({ success: true, total, days, pages });
+  } catch (err) {
+    res.status(500).json({ success: false, message: 'Could not read view counts.' });
+  }
+});
+
 
 // --- SOLUTIONS PUBLIC API ---
 // Escapes regex metacharacters so user search input can't be used to build an arbitrary/catastrophic regex

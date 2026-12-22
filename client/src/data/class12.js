@@ -70,7 +70,7 @@ export const CLASS12_PYQ = [
   "stream": "Commerce",
   "slug": "book-keeping-and-accountancy-class-12-commerce-pyq-2027",
   "subject": "Book-keeping and Accountancy",
-  "questions": 175
+  "questions": 176
  },
  {
   "stream": "Commerce",
@@ -94,7 +94,7 @@ export const CLASS12_PYQ = [
   "stream": "Commerce",
   "slug": "mathematics-and-statistics-class-12-commerce-pyq-2027",
   "subject": "Mathematics and Statistics",
-  "questions": 291
+  "questions": 299
  },
  {
   "stream": "Commerce",
@@ -130,7 +130,7 @@ export const CLASS12_PYQ = [
   "stream": "Arts",
   "slug": "geography-class-12-arts-pyq-2027",
   "subject": "Geography",
-  "questions": 215
+  "questions": 202
  },
  {
   "stream": "Arts",
@@ -142,13 +142,13 @@ export const CLASS12_PYQ = [
   "stream": "Arts",
   "slug": "psychology-class-12-arts-pyq-2027",
   "subject": "Psychology",
-  "questions": 286
+  "questions": 269
  },
  {
   "stream": "Arts",
   "slug": "logic-class-12-arts-pyq-2027",
   "subject": "Logic",
-  "questions": 172
+  "questions": 45
  },
  {
   "stream": "Arts",

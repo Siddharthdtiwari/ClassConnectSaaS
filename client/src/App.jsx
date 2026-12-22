@@ -8,6 +8,7 @@ import ViewSolution from './pages/ViewSolution.jsx'
 import Admin from './pages/Admin.jsx'
 import NotFound from './pages/NotFound.jsx'
 import WhatsAppButton from './components/WhatsAppButton.jsx'
+import { trackView } from './viewCounter.js'
 
 // Scrolls to top on route change, but honors in-page #anchors.
 function ScrollManager() {
@@ -24,6 +25,7 @@ function ScrollManager() {
 
 export default function App() {
   const { pathname } = useLocation()
+  useEffect(() => { trackView(pathname) }, [pathname])
   return (
     <ThemeProvider>
       <Cursor />
