@@ -37,7 +37,7 @@
   color: var(--afg); font-weight: 700; display: flex; align-items: center; gap: 0.9375rem;
 }
 .admin-header h1 span { color: var(--pt); }
-.header-badge { font-family: 'Space Mono', monospace; font-size: .75rem; background: rgba(124,58,237,0.2); padding: 0.3125rem 0.625rem; border-radius: 1.25rem; color: var(--pt); border: 1px solid var(--bd-focus); letter-spacing: 2px; }
+.header-badge { font-family: 'Space Mono', monospace; font-size: .9375rem; background: rgba(124,58,237,0.2); padding: 0.3125rem 0.625rem; border-radius: 1.25rem; color: var(--fg); border: 1px solid var(--bd-focus); letter-spacing: 2px; }
 
 #login-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); backdrop-filter: blur(0.9375rem); display: flex; align-items: center; justify-content: center; z-index: 9999; }
 .login-box { background: var(--abg-card); padding: 3.125rem; border-radius: 1rem; border: 1px solid var(--abd); text-align: center; width: 28.125rem; box-shadow: 0 1.25rem 3.75rem rgba(0,0,0,0.8); }

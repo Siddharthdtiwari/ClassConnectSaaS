@@ -214,7 +214,7 @@ export default function Admin() {
             <input type="text" name="user" placeholder="Admin ID" aria-label="Admin ID" autoComplete="username" defaultValue={creds.user} />
             <input type="password" name="key" placeholder="Admin key" aria-label="Admin key" autoComplete="current-password" defaultValue={creds.key} />
             <button className="btn-main" type="submit" style={{ width: '100%', padding: '0.9375rem', fontFamily: "'Space Mono',monospace", fontSize: '.9375rem' }}>INITIALIZE SESSION</button>
-            <p style={{ fontSize: '.9375rem', marginTop: '0.875rem', color: 'var(--fg-dim)' }}>Lost your key? Contact the site owner. <a href="/" style={{ color: 'var(--purple-text)', textDecoration: 'underline' }}>← Back to ClassConnect</a></p>
+            <p style={{ fontSize: '.9375rem', marginTop: '0.875rem', color: 'var(--fg-dim)' }}>Lost your key? Contact the site owner. <a href="/" style={{ color: 'var(--fg)', fontWeight: 600, textDecoration: 'underline' }}>← Back to ClassConnect</a></p>
             {loginError && <p style={{ color: 'var(--rt)', fontSize: '.9375rem', marginTop: '0.9375rem', fontFamily: "'Space Mono',monospace" }}>[!] ACCESS DENIED</p>}
           </form>
         </div>

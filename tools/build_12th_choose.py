@@ -40,7 +40,7 @@ out = f'''<!doctype html>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">ClassConnect</a> › Class 12 PYQ</nav>
   <h1><span class="o">Class 12</span> PYQ books</h1>
   <p>Which stream are you in? Pick one and we'll take you to its free Maharashtra Board previous-year question book.</p>
-  <div class="streams">{cards}</div>
+  <h2 class="sr-only">Choose your stream</h2><div class="streams">{cards}</div>
 </main>
 {site_chrome.footer()}
 </body>

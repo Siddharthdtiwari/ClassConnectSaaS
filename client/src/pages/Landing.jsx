@@ -232,7 +232,7 @@ export default function Landing() {
                 ['04', '📈', 'Optimize', 'Make strategic decisions based on real-time data. Better insights. Higher student success rates.', 'rgba(189,224,69,.12)'],
               ].map(([num, icon, title, desc, bg]) => (
                 <div className="how-card" key={num}>
-                  <div className="how-step-num">{num}</div>
+                  <div className="how-step-num" aria-hidden="true">{num}</div>
                   <div className="how-icon" style={{ background: bg }}>{icon}</div>
                   <div className="how-title">{title}</div>
                   <div className="how-desc">{desc}</div>
