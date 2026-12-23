@@ -172,7 +172,7 @@ def book_page():
     ]
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': ['Book', 'LearningResource'], '@id': BOOK_ID, 'name': 'Std XII Science Previous Year Question Bank, March 2027 (Maharashtra State Board)', 'alternateName': ['12th Science Maharashtra Board PYQ Book', 'HSC Science PYQ Question Bank 2027'],
-         'url': f'{SITE}{BOOK_URL}', 'image': f'{SITE}/books/12th/cover.jpg', 'description': desc, 'bookEdition': 'Second Edition, December 2026', 'bookFormat': 'https://schema.org/EBook', 'numberOfPages': PAGES,
+         'url': f'{SITE}{BOOK_URL}', 'image': f'{SITE}/books/12th/cover.jpg', 'description': desc, 'bookEdition': 'Second Edition, December 2026', 'dateModified': '2026-12-22', 'bookFormat': 'https://schema.org/EBook', 'numberOfPages': PAGES,
          'inLanguage': ['en', 'mr', 'hi'], 'isAccessibleForFree': True, 'educationalLevel': 'Class 12 Science (HSC)', 'learningResourceType': 'Question bank', 'about': [TITLE[s['slug']] for s in S],
          'author': ORG, 'publisher': ORG, 'encoding': {'@type': 'MediaObject', 'contentUrl': f'{SITE}{BOOK_PDF}', 'encodingFormat': 'application/pdf', 'contentSize': f'{PDF_MB} MB'},
          'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock', 'url': f'{SITE}{BOOK_URL}'}},
@@ -183,8 +183,8 @@ def book_page():
         unit = 'sections' if s['slug'] in ('english', 'hindi', 'marathi') else 'chapters'
         lst = ''.join(f'<li>{E(c["name"])}</li>' for c in s['chapters'])
         cards += f'''    <article class="sub" id="{s['slug']}">
-      <h3>{E(TITLE[s['slug']])}{('' if s['line'] == TITLE[s['slug']] else ' <span>' + E(s['line']) + '</span>')}</h3>
-      <p class="meta"><span><b>{s['questions']}</b>questions</span><span><b>{len(s['papers'])}</b>papers</span><span><b>{s['bookStart']}–{s['bookEnd']}</b>book pages</span></p>
+      <h3>{E(TITLE[s['slug']])}{('' if re.sub(r'[^a-z0-9]', '', s['line'].lower()) == re.sub(r'[^a-z0-9]', '', TITLE[s['slug']].lower()) else ' <span>' + E(s['line']) + '</span>')}</h3>
+      <p class="meta"><span><b>{s['questions']}</b>questions</span><span><b>{len(s['papers'])}</b>papers</span><span><b>{s['bookStart']}–{s['bookEnd']}</b>pages</span></p>
       <details><summary>{len(s['chapters'])} {unit} covered</summary><ol lang="{s['lang']}">{lst}</ol></details>
       <div class="row"><a class="go" href="{surl(s)}">Questions by {unit[:-1]} →</a><a href="{BOOK_PDF}#page={s['bookStart']}">Open in full book</a></div>
     </article>

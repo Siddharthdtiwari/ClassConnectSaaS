@@ -40,7 +40,7 @@ for slug, (title, desc, h1, secs) in PAGES.items():
 <link rel="canonical" href="{SITE}/{slug}">
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<meta property="og:type" content="website"><meta property="og:site_name" content="ClassConnect"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc, quote=True)}"><meta property="og:url" content="{SITE}/{slug}">
+{site_chrome.og_block(title, desc, "/" + slug, "/books/og/home.jpg", "ClassConnect: coaching class management software and free Maharashtra Board PYQ books")}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=optional" rel="stylesheet">

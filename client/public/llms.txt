@@ -1,6 +1,6 @@
 # ClassConnect
 
-> ClassConnect is coaching-institute management software from Mumbai. It handles attendance, tests and scores, fee collection and receipts, study materials and parent communication in one platform, replacing spreadsheets and WhatsApp-group admin. It also hosts free textbook chapter solutions for school students.
+> ClassConnect is software for coaching and tuition classes, built in Mumbai. Each institute gets its own branded portal with attendance, test scores and ranks, fee collection with PDF receipts, study materials and a parent view of fees and marks; setup takes a day or less. ClassConnect also publishes free Maharashtra Board previous-year question (PYQ) books for Class 10 (SSC) and Class 12 (HSC Science, Commerce, Arts). The books contain questions only, with no answer key, and are independent study aids not endorsed by the Maharashtra State Board.
 
 ## Pages
 - [Coaching class management software](https://classconnects.vercel.app/coaching-class-management-software): features, FAQ and demo request. Contact: WhatsApp/phone +91 8451826909, classconnectsupport@gmail.com
@@ -48,7 +48,9 @@
 - [History PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/history-and-political-science-class-10-pyq-2027): 311 questions, lesson-wise weightage, most repeated questions, free PDF
 - [Geography PYQ 2027, Class 10](https://classconnects.vercel.app/solutions/geography-class-10-pyq-2027): 256 questions, lesson-wise weightage, most repeated questions, free PDF
 - [Home: features and demo request](https://classconnects.vercel.app/)
+- [Class 12 Maharashtra Board PYQ books: choose Science, Commerce or Arts](https://classconnects.vercel.app/12th-maharashtra-board-pyq-book): stream chooser for the three free Class 12 e-books (9,367 board questions in total, questions only, no answer key)
 - [Free Maharashtra Board PYQ books and textbook solutions](https://classconnects.vercel.app/solutions): hub linking the Class 10 and Class 12 (Science, Commerce, Arts) PYQ books, every subject PYQ page, and chapter-wise textbook solutions
+- [Privacy policy](https://classconnects.vercel.app/privacy) and [Terms of use](https://classconnects.vercel.app/terms)
 - [Sitemap](https://classconnects.vercel.app/sitemap.xml)
 
 ## Used by
