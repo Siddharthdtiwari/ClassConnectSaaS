@@ -133,6 +133,12 @@ app.use(async (req, res, next) => {
   }
 });
 
+// /index.html is the home page under a second address: send it to / (same on Vercel, see vercel.json).
+app.use((req, res, next) => {
+  if ((req.method === 'GET' || req.method === 'HEAD') && req.path === '/index.html') return res.redirect(301, '/');
+  next();
+});
+
 // One canonical URL per page: /SOLUTIONS and /solutions/ redirect to /solutions (query string kept).
 app.use((req, res, next) => {
   if (req.method === 'GET' && /^\/solutions\/?$/i.test(req.path) && req.path !== '/solutions') {
@@ -299,7 +305,11 @@ async function renderAppShell(res, solution, page) {
   }
   // Admin and unknown paths must never be indexed (unknown paths render the landing page with a 200).
   if (page === 'noindex' || page === 'notfound') res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-  if (page === 'notfound') res.status(404);
+  if (page === 'notfound') {
+    // An error page must not name the home page as its canonical address.
+    html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/?>\s*/, '').replace(/<meta property="og:url" content="[^"]*"\s*\/?>\s*/, '');
+    res.status(404);
+  }
 
   res.type('html').setHeader('Cache-Control', 'no-cache');
   res.send(html);
@@ -384,9 +394,7 @@ app.get('/sitemap.xml', async (req, res) => {
     }));
     const entries = [...staticUrls, ...solutionUrls].map(u => `  <url>
     <loc>${escapeHtml(u.loc)}</loc>
-${u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : ''}    <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
-  </url>`).join('\n');
+${u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : ''}  </url>`).join('\n');
     res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`);
   } catch (err) {
     console.error('Sitemap generation error:', err.message);

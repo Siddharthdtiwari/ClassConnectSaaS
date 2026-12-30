@@ -1,42 +1,54 @@
+# ClassConnect - https://classconnect.madebygrads.me
+# Everything public is open to search engines and AI answer engines. The only closed areas are the JSON API
+# (no pages in it) and nothing else: /admin is NOT blocked here on purpose. It sends "noindex", and a crawler can only
+# obey noindex if it is allowed to fetch the page. Blocking it in robots.txt could leave a bare listing in Google.
+#
+# Search and answer crawlers (decide whether pages can be cited): Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot.
+# Model-training crawlers: GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot. User-triggered fetchers: ChatGPT-User.
+# All of them are allowed. Change a group to "Disallow: /" to opt that crawler out.
+
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /admin.html
 Disallow: /api/
 
-# AI search / answer-engine crawlers: the public site and solutions are welcome to be cited.
-User-agent: GPTBot
+User-agent: Googlebot
 Allow: /
-Disallow: /admin
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /admin
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /admin
+Disallow: /api/
 
-User-agent: PerplexityBot
+User-agent: GPTBot
 Allow: /
-Disallow: /admin
-
-User-agent: ClaudeBot
-Allow: /
-Disallow: /admin
+Disallow: /api/
 
 User-agent: Claude-SearchBot
 Allow: /
-Disallow: /admin
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /admin
 Disallow: /api/
 
 User-agent: Applebot-Extended
 Allow: /
-Disallow: /admin
 Disallow: /api/
 
 Sitemap: https://classconnect.madebygrads.me/sitemap.xml
