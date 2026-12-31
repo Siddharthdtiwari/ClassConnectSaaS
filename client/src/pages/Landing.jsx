@@ -8,7 +8,8 @@ const FAQS = [
   ['How do parents access the portal?', "Parents sign in with their child's student login to see attendance, test scores and fee status on a phone or computer."],
   ['How is my institute’s data protected?', 'Teachers, admins and owners have separate roles, passwords are stored hashed, and staff actions are recorded in an audit log.'],
   ['What does pricing look like?', 'We offer flexible plans tailored to your institute size and needs. Request a demo and our team will walk you through the options — there are zero hidden charges.'],
-  ['Can teachers use it on their phones?', 'Yes. ClassConnect is fully responsive and works seamlessly on mobile, tablet, and desktop. Teachers can mark attendance, publish results, and manage their dashboard from anywhere.'],
+  ['Can teachers use it on their phones?', 'Yes. ClassConnect works on mobile, tablet and desktop in the browser, and there is also an Android app. Teachers can mark attendance, enter marks, record fees and upload materials from their phones.'],
+  ['Is there a mobile app?', 'Yes. We provide an Android app set up with your institute’s name and logo. Students and teachers sign in with the same ID they use on the website, and screens they have already opened stay available without internet. There is no iPhone app; iPhone users use the website.'],
 ]
 
 const MARQUEE = [
@@ -305,12 +306,65 @@ export default function Landing() {
           </div>
         </section>
 
+        {/* ═══ MOBILE APP ═══ */}
+        <section className="base-section platform-section" id="app">
+          <BgWord>APP</BgWord>
+          <div className="base-glow"></div>
+          <div className="base-content">
+            <div className="section-number">06 — Mobile App</div>
+            <h2 className="base-title">
+              <span className="stroke">Also On</span><br />
+              <span className="purple">Their Phones.</span>
+            </h2>
+            <p className="base-sub">Along with the website, we provide an Android app for your institute, set up with your name and logo. Students and teachers sign in with the ID they already have.</p>
+
+            <div className="platform-grid" style={{ maxWidth: '87.5rem', margin: '0 auto', textAlign: 'left' }}>
+              <div className="platform-card">
+                <div className="platform-card-glow" style={{ background: 'radial-gradient(circle at 30% 30%, rgba(189,224,69,.1) 0%, transparent 60%)' }}></div>
+                <div className="platform-role" style={{ color: 'var(--lime-text)' }}>Students & Parents</div>
+                <span className="platform-icon">📱</span>
+                <div className="platform-title">Everything in one app</div>
+                <div className="platform-features">
+                  <div className="pf-item lime-dot">Test scores, rank and leaderboard</div>
+                  <div className="pf-item lime-dot">Attendance calendar</div>
+                  <div className="pf-item lime-dot">Fees, payments and PDF receipts</div>
+                  <div className="pf-item lime-dot">Study materials and syllabus tracker</div>
+                  <div className="pf-item lime-dot">Question papers for class tests</div>
+                </div>
+              </div>
+
+              <div className="platform-card">
+                <div className="platform-card-glow"></div>
+                <div className="platform-role">For Teachers</div>
+                <span className="platform-icon">✅</span>
+                <div className="platform-title">Run the class from your phone</div>
+                <div className="platform-features">
+                  <div className="pf-item">Mark attendance in seconds</div>
+                  <div className="pf-item">Create tests and enter marks</div>
+                  <div className="pf-item">Record fee payments</div>
+                  <div className="pf-item">Upload study materials</div>
+                  <div className="pf-item">Keeps working without internet and sends changes when you are back online</div>
+                </div>
+              </div>
+
+              <div className="platform-card">
+                <div className="platform-card-glow"></div>
+                <div className="platform-role">Your Institute</div>
+                <span className="platform-icon">🏷️</span>
+                <div className="platform-title">Your name, your logo</div>
+                <div className="platform-desc">The app comes with the same data as your website portal, so there is nothing extra to maintain. Android only; iPhone users can use the website.</div>
+                <a href="#contact" className="platform-cta btn-main">Ask about the app →</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ═══ FREE SOLUTIONS ═══ */}
         <section className="base-section problem-section" id="free-solutions">
           <BgWord>FREE</BgWord>
           <div className="base-glow"></div>
           <div className="base-content" style={{ maxWidth: '68.75rem', margin: '0 auto' }}>
-            <div className="section-number">06 — Free resources</div>
+            <div className="section-number">07 — Free resources</div>
             <h2 className="base-title">
               <span className="stroke">Free for</span><br />
               <span className="purple">students</span>
@@ -405,7 +459,7 @@ export default function Landing() {
           <BgWord>ANSWERS</BgWord>
           <div className="base-glow"></div>
           <div className="base-content">
-            <div className="section-number">07 — FAQ</div>
+            <div className="section-number">08 — FAQ</div>
             <h2 className="base-title">
               <span className="stroke">Got</span><br />
               <span className="purple">Questions?</span>
