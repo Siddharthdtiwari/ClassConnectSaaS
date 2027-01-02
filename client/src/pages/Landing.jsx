@@ -197,8 +197,8 @@ export default function Landing() {
               {[
                 ['📊', 'Smart Dashboard', 'Centralized control. See your entire batch performance, fee status, and scheduling at a single commanding glance.', 'purple'],
                 ['📝', 'Test Management', 'High-fidelity results. Publish scores instantly and track progress trends with surgical accuracy.', 'lime'],
-                ['📅', 'Attendance Tracking', 'Zero-miss attendance. Automated logs that keep your operations lean, your data airtight, and parents informed in real time.', 'purple'],
-                ['💰', 'Fee Management', 'Transparent finance. Automated reminders that protect your cash flow and keep parents informed without the friction.', 'lime'],
+                ['📅', 'Attendance Tracking', 'Zero-miss attendance. Clear daily logs that keep your operations lean, your data airtight, and parents informed.', 'purple'],
+                ['💰', 'Fee Management', 'Transparent finance. One-tap reminders that protect your cash flow and keep parents informed without the friction.', 'lime'],
                 ['📚', 'Study Materials', 'Organized, accessible, instant. Upload subject-specific notes and assignments that students can reach from anywhere.', 'purple'],
                 ['🏆', 'Live Leaderboards', 'Engineered competition. Live rankings and performance milestones that motivate students to consistently raise their game.', 'lime'],
               ].map(([icon, name, desc, tone]) => (
@@ -229,7 +229,7 @@ export default function Landing() {
               {[
                 ['01', '🏫', 'Onboard', 'Bulk-upload your students and institute structure. Define batches, subjects, and fee schedules in one session.', 'rgba(124,58,237,.12)'],
                 ['02', '🔗', 'Integrate', 'Sync your tests and attendance workflow. Students get clean dashboards. Parents get immediate visibility.', 'rgba(189,224,69,.12)'],
-                ['03', '⚡', 'Automate', 'Let the system handle reminders, notifications, and fee alerts. Your admin overhead drops to near zero.', 'rgba(124,58,237,.12)'],
+                ['03', '⚡', 'Automate', 'Send reminders, notices and fee alerts in a tap. Your admin overhead drops sharply.', 'rgba(124,58,237,.12)'],
                 ['04', '📈', 'Optimize', 'Make strategic decisions based on real-time data. Better insights. Higher student success rates.', 'rgba(189,224,69,.12)'],
               ].map(([num, icon, title, desc, bg]) => (
                 <div className="how-card" key={num}>
@@ -503,6 +503,7 @@ export default function Landing() {
               </div>
 
               <form className="contact-card contact-form" onSubmit={submitContact} noValidate={false}>
+                <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}><label>Leave this empty<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
                 <p className="form-req"><span aria-hidden="true">*</span> Required</p>
                 <div className="form-row">
                   <div>

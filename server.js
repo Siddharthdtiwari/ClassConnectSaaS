@@ -304,7 +304,12 @@ async function renderAppShell(res, solution, page) {
       .replace(/<meta name="twitter:description" content="[^"]*"/, () => `<meta name="twitter:description" content="${d}"`);
   }
   // Admin and unknown paths must never be indexed (unknown paths render the landing page with a 200).
-  if (page === 'noindex' || page === 'notfound') res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  if (page === 'noindex' || page === 'notfound') {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    // Also in the page itself, in case a proxy drops the header.
+    html = html.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, nofollow">');
+    if (!/name="robots"/.test(html)) html = html.replace('</head>', '<meta name="robots" content="noindex, nofollow"></head>');
+  }
   if (page === 'notfound') {
     // An error page must not name the home page as its canonical address.
     html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/?>\s*/, '').replace(/<meta property="og:url" content="[^"]*"\s*\/?>\s*/, '');
@@ -355,7 +360,7 @@ app.get('/solutions/:slug', async (req, res) => {
 // consolidate ranking signals onto one URL per solution instead of splitting them.
 app.get('/view_solution', async (req, res) => {
   try {
-    const solution = req.query.id ? await Solution.findById(req.query.id) : null;
+    const solution = req.query.id ? await Solution.findOne({ _id: req.query.id, isActive: true }) : null;
     if (solution && solution.slug) return res.redirect(301, `/solutions/${solution.slug}`);
   } catch (err) {
     // Malformed/missing id — fall through to the generic page below.
@@ -370,27 +375,29 @@ const isPyqSlug = (slug) => /-class-10-pyq-2027$/.test(slug);
 // index each one directly, instead of relying on crawling the JS-rendered hub page.
 app.get('/sitemap.xml', async (req, res) => {
   try {
-    const solutions = await Solution.find({ isActive: true, slug: { $nin: [null, ''] } }).select('slug updatedAt');
+    // If the database is slow the sitemap still lists every fixed page instead of disappearing.
+    let solutions = [];
+    try { solutions = await Solution.find({ isActive: true, slug: { $nin: [null, ''] } }).select('slug updatedAt'); }
+    catch (e) { console.error('Sitemap: database unavailable, serving fixed pages only:', e.message); }
     const staticUrls = [
-      { loc: `${SITE_URL}/coaching-class-management-software`, lastmod: '2026-12-06', changefreq: 'monthly', priority: '0.9' },
-      { loc: `${SITE_URL}/12th-maharashtra-board-pyq-book`, lastmod: '2026-12-21', changefreq: 'monthly', priority: '0.8' },
-      { loc: `${SITE_URL}/privacy`, lastmod: '2026-12-21', changefreq: 'yearly', priority: '0.3' },
-      { loc: `${SITE_URL}/terms`, lastmod: '2026-12-21', changefreq: 'yearly', priority: '0.3' },
-      { loc: `${SITE_URL}/10th-maharashtra-board-pyq-book`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '0.9' },
-      { loc: `${SITE_URL}/12th-science-maharashtra-board-pyq-book`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '0.9' },
-      ...CLASS12_SLUGS.map(s => ({ loc: `${SITE_URL}/solutions/${s}-class-12-pyq-2027`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '0.7' })),
-      { loc: `${SITE_URL}/12th-commerce-maharashtra-board-pyq-book`, lastmod: '2026-12-21', changefreq: 'weekly', priority: '0.9' },
-      { loc: `${SITE_URL}/12th-arts-maharashtra-board-pyq-book`, lastmod: '2026-12-21', changefreq: 'weekly', priority: '0.9' },
-      ...CLASS12_COMMERCE_SLUGS.map(s => ({ loc: `${SITE_URL}/solutions/${s}-class-12-commerce-pyq-2027`, lastmod: '2026-12-21', changefreq: 'weekly', priority: '0.7' })),
-      ...CLASS12_ARTS_SLUGS.map(s => ({ loc: `${SITE_URL}/solutions/${s}-class-12-arts-pyq-2027`, lastmod: '2026-12-21', changefreq: 'weekly', priority: '0.7' })),
-      { loc: `${SITE_URL}/`, lastmod: '2026-12-06', changefreq: 'weekly', priority: '1.0' },
-      { loc: `${SITE_URL}/solutions`, lastmod: new Date().toISOString().slice(0, 10), changefreq: 'daily', priority: '0.8' }
+      { loc: `${SITE_URL}/coaching-class-management-software` },
+      { loc: `${SITE_URL}/12th-maharashtra-board-pyq-book` },
+      { loc: `${SITE_URL}/privacy` },
+      { loc: `${SITE_URL}/terms` },
+      { loc: `${SITE_URL}/10th-maharashtra-board-pyq-book` },
+      { loc: `${SITE_URL}/12th-science-maharashtra-board-pyq-book` },
+      ...CLASS12_SLUGS.map(s => ({ loc: `${SITE_URL}/solutions/${s}-class-12-pyq-2027` })),
+      { loc: `${SITE_URL}/12th-commerce-maharashtra-board-pyq-book` },
+      { loc: `${SITE_URL}/12th-arts-maharashtra-board-pyq-book` },
+      ...CLASS12_COMMERCE_SLUGS.map(s => ({ loc: `${SITE_URL}/solutions/${s}-class-12-commerce-pyq-2027` })),
+      ...CLASS12_ARTS_SLUGS.map(s => ({ loc: `${SITE_URL}/solutions/${s}-class-12-arts-pyq-2027` })),
+      { loc: `${SITE_URL}/` },
+      { loc: `${SITE_URL}/solutions`, lastmod: new Date().toISOString().slice(0, 10) }
     ];
     const solutionUrls = solutions.map(s => ({
       loc: `${SITE_URL}/solutions/${s.slug}`,
-      lastmod: isPyqSlug(s.slug) ? '2026-12-01' : s.updatedAt.toISOString().slice(0, 10),
-      changefreq: 'weekly',
-      priority: '0.6'
+      // Only a real change date is stated; the fixed PYQ pages have no date we can vouch for, so they carry none.
+      lastmod: isPyqSlug(s.slug) ? undefined : s.updatedAt.toISOString().slice(0, 10)
     }));
     const entries = [...staticUrls, ...solutionUrls].map(u => `  <url>
     <loc>${escapeHtml(u.loc)}</loc>
@@ -460,9 +467,13 @@ app.post('/api/hit', hitLimiter, async (req, res) => {
     let p = typeof req.body?.path === 'string' ? req.body.path.split('?')[0].split('#')[0] : '/';
     if (!/^\/[A-Za-z0-9\-_/.]{0,150}$/.test(p)) p = '/';
     if (p.length > 1) p = p.replace(/\/+$/, '');
-    const isBot = BOT_RE.test(req.get('user-agent') || '');
+    const ua = req.get('user-agent') || '';
+    const isBot = !ua || BOT_RE.test(ua);
     if (!isBot && !p.startsWith('/admin')) {
-      const keys = [KEY_PREFIX + 'total', KEY_PREFIX + 'd:' + istDay(), KEY_PREFIX + 'p:' + p];
+      // Only real pages get their own counter, so typed-in junk paths cannot create endless documents.
+      const knownPage = p === '/' || /^\/(solutions(\/[a-z0-9-]{1,120})?|[a-z0-9-]{1,80}-(pyq-book|software)|privacy|terms)$/.test(p);
+      const keys = [KEY_PREFIX + 'total', KEY_PREFIX + 'd:' + istDay()];
+      if (knownPage) keys.push(KEY_PREFIX + 'p:' + p);
       await PageView.bulkWrite(keys.map(key => ({ updateOne: { filter: { key }, update: { $inc: { count: 1 } }, upsert: true } })));
     }
     res.set('Cache-Control', 'no-store').json({ ok: true, total: await getTotalViews() });
@@ -573,6 +584,10 @@ const EMAIL_FORMAT_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 app.post('/api/contact', contactLimiter, async (req, res) => {
   let { name, phone, email, institute, students, callTime } = req.body;
+  // Hidden field that real visitors never fill: a bot that does gets a normal-looking reply and no emails are sent.
+  if (req.body && typeof req.body.website === 'string' && req.body.website.trim()) {
+    return res.status(200).json({ success: true, message: 'Message sent successfully' });
+  }
 
   // Basic validation
   if (!name || !email || !institute) {
@@ -855,7 +870,7 @@ app.get('/api/solutions/slug/:slug', globalApiLimiter, async (req, res) => {
 
 app.get('/api/solutions/:id', globalApiLimiter, async (req, res) => {
   try {
-    const solution = await Solution.findById(req.params.id);
+    const solution = await Solution.findOne({ _id: req.params.id, isActive: true }); // drafts and withdrawn items are not public
     if (!solution) return res.status(404).json({ success: false, message: 'Not found' });
     res.json({ success: true, data: solution });
   } catch (err) {

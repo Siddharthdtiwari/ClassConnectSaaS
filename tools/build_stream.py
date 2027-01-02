@@ -109,6 +109,7 @@ def subject_page(s):
     url = surl(s); lang = s['lang']; pdf = spdf(s)
     pr = f'{s["bookStart"]}–{s["bookEnd"]}'
     title = f'12th {T} ({LAB}) PYQ 2027 PDF – HSC Maharashtra Board'
+    if len(title) > 62: title = title.replace(' PYQ 2027 PDF – HSC Maharashtra Board', ' PYQ 2027 | HSC Board')  # Google cuts titles near 60 characters
     desc = f'{T} PYQ for Maharashtra Board Class 12 {LAB} (2027): {n} past board questions, {unit}-wise question count and repeated questions. Free PDF.'
     kw = f'12th {T} PYQ, HSC {T} question bank, Maharashtra Board 12th {T} previous year question papers, {T} PYQ 2027'
     rep = [] if s['slug'] in ('english', 'hindi', 'marathi') else list(s['repeated'])   # language papers repeat fixed instruction lines, not useful questions

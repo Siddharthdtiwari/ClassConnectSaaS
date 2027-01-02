@@ -40,7 +40,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="sf-base">
-          <p>© 2026 ClassConnect · 🏆 Best Mini Project, VPPCOE 2025–26{views !== null && <span className="vc"> · {views.toLocaleString('en-IN')} views</span>}</p>
+          <p>© {new Date().getFullYear()} ClassConnect · 🏆 Best Mini Project, VPPCOE 2025–26{views !== null && <span className="vc"> · {views.toLocaleString('en-IN')} views</span>}</p>
           <p className="sf-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></p>
         </div>
         <p className="sf-note">Independent study aids, not endorsed by the Maharashtra State Board of Secondary and Higher Secondary Education.</p>

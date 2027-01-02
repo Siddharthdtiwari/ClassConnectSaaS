@@ -171,11 +171,12 @@ def footer():
       {lst('Free resources', FREE)}
       <div><h3>Contact</h3><ul class="sf-contact"><li>WhatsApp or call <a href="tel:+919324633166">9324633166</a></li><li><a href="mailto:classconnectsupport@gmail.com">classconnectsupport@gmail.com</a></li><li>Andheri East, Mumbai</li></ul></div>
     </div>
-    <div class="sf-base"><p>© 2026 ClassConnect · 🏆 Best Mini Project, VPPCOE 2025–26<span id="vc" class="vc" hidden></span></p><p class="sf-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></p></div>
+    <div class="sf-base"><p>© <span class="yr">2026</span> ClassConnect · 🏆 Best Mini Project, VPPCOE 2025–26<span id="vc" class="vc" hidden></span></p><p class="sf-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></p></div>
     <p class="sf-note">Independent study aids, not endorsed by the Maharashtra State Board of Secondary and Higher Secondary Education.</p>
   </div>
 </footer>
 {WA}
+<script>document.querySelectorAll(".yr").forEach(function(e){{e.textContent=new Date().getFullYear()}})</script>
 <!--/site:footer-->'''
 
 def here_of(rel):
